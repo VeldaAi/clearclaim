@@ -1,0 +1,88 @@
+slug: heart-and-soul-billing-solutions
+name: "Heart & Soul Billing Solutions"
+sample: false
+tier: standard
+verified: false
+tagline: Medical and mental health billing specialists for psychiatry and counseling practices
+summary: >-
+  Heart & Soul Billing Solutions specializes in medical and mental health billing, from
+  psychiatry to counseling, and says it was founded in 2021 with a focus on mental health.
+  Its services include insurance claim submission, eligibility verification, payment
+  posting, denial management, patient billing, reporting and analytics, behavioral health
+  coding updates and credentialing. It publishes fees of typically 5-8% of collections
+  with minimal setup fees and 30-day notice terms after the first 90 days, and its office
+  is in Lovettsville, Virginia.
+website: "https://hnsbilling.com/"
+founded_year: 2021
+headquarters_city: Lovettsville
+headquarters_state: VA
+levels_of_care: []
+services:
+  - claims_submission
+  - eligibility
+  - payment_posting
+  - denial_management
+  - patient_billing
+  - reporting
+  - credentialing
+  - ehr_integration
+emrs: []
+states: []
+nationwide: null
+pricing:
+  model: percent_of_collections
+  fee_percent_min: 5
+  fee_percent_max: 8
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: 0
+  setup_fee_usd: null
+  notes: "Published FAQ: percentage of collections, typically 5-8% depending on practice size, specialty and complexity; minimal setup fees; no monthly minimums."
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: 30
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://hnsbilling.com/"
+  - "https://hnsbilling.com/services"
+  - "https://hnsbilling.com/about"
+  - "https://hnsbilling.com/faq"
+  - "https://hnsbilling.com/contact"
+last_updated: "2026-12-20"

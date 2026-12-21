@@ -1,0 +1,87 @@
+slug: mental-health-management-inc
+name: "Mental Health Management, Inc."
+sample: false
+tier: standard
+verified: false
+tagline: Behavioral health billing and credentialing for mental health clinicians
+summary: >-
+  Mental Health Management, Inc. (MHMI) has provided psychiatrists, psychologists, social
+  workers and other mental health therapists with medical billing and credentialing
+  services since it was created in 2003 in Utah, and has since expanded nationally. Its
+  billing service includes insurance and patient billing, patient setup and insurance
+  verification, accounts receivable management, follow-up on past-due claims, patient
+  collections and monthly reports, and it integrates with Sessions Health, SimplePractice
+  and TherapyNotes. It is located in Sandy, Utah.
+website: "https://mhmi.net/"
+founded_year: 2003
+headquarters_city: Sandy
+headquarters_state: UT
+levels_of_care: []
+services:
+  - claims_submission
+  - patient_billing
+  - eligibility
+  - payment_posting
+  - reporting
+  - credentialing
+  - ehr_integration
+emrs: []
+states: []
+nationwide: true
+pricing:
+  model: percent_of_collections
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: "Published FAQ: clients pay only a set percentage determined by the level of service chosen, and pay nothing until money is received from the patient or insurer; percentage not published. Credentialing offered for a fee / flat monthly fee."
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://mhmi.net/"
+  - "https://mhmi.net/billing-services/"
+  - "https://mhmi.net/about-us/"
+  - "https://mhmi.net/faq-2/"
+  - "https://mhmi.net/contact/"
+last_updated: "2026-12-20"

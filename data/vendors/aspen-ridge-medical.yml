@@ -1,0 +1,87 @@
+slug: aspen-ridge-medical
+name: Aspen Ridge Medical
+sample: false
+tier: standard
+verified: false
+tagline: "Behavioral health billing for residential treatment, rehab, detox and recovery centers"
+summary: >-
+  Aspen Ridge Medical provides behavioral health billing for recovery centers, substance
+  abuse programs, residential treatment facilities, rehabilitation centers, detox
+  programs, eating disorder programs and mental health providers. Its services include
+  verification of benefits, prior authorization, utilization management, insurance billing
+  and claims follow-up, in-house transitional billing and consulting, and it offers a la
+  carte or full-service packages. Its office is in Layton, Utah.
+website: "https://www.behavioralhealthbillingsolutions.com/"
+founded_year: null
+headquarters_city: Layton
+headquarters_state: UT
+levels_of_care:
+  - detox
+  - residential
+services:
+  - eligibility
+  - prior_auth
+  - utilization_review_support
+  - claims_submission
+emrs: []
+states: []
+nationwide: null
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://www.behavioralhealthbillingsolutions.com/"
+  - "https://www.behavioralhealthbillingsolutions.com/about-us/"
+  - "https://www.behavioralhealthbillingsolutions.com/how-we-work/"
+  - "https://www.behavioralhealthbillingsolutions.com/overview/"
+  - "https://www.behavioralhealthbillingsolutions.com/utilization-management/"
+  - "https://www.behavioralhealthbillingsolutions.com/a-la-carte-full-service-something-in-between/"
+  - "https://www.behavioralhealthbillingsolutions.com/contact-us-medical-billing-ut/"
+last_updated: "2026-12-20"

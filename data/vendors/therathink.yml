@@ -1,0 +1,87 @@
+slug: therathink
+name: TheraThink
+sample: false
+tier: standard
+verified: false
+tagline: Mental health insurance billing service for therapists and psychiatrists
+summary: >-
+  TheraThink is a mental health insurance billing service for therapists and
+  psychiatrists, established in March 2014 and located in Seattle, Washington, serving
+  therapists across the United States. Its services include daily claims filing,
+  eligibility and benefits verification, EOB and payment accounting, appeals and denials,
+  EAP, Medicare, Medicaid and TriCare billing, and credentialing. It charges a percentage
+  of the allowed amount on paid claims plus a $35 monthly clearinghouse fee per tax ID and
+  rendering NPI, on a month-by-month contract.
+website: "https://therathink.com/"
+founded_year: 2014
+headquarters_city: Seattle
+headquarters_state: WA
+levels_of_care: []
+services:
+  - claims_submission
+  - eligibility
+  - payment_posting
+  - denial_management
+  - credentialing
+emrs: []
+states: []
+nationwide: true
+pricing:
+  model: hybrid
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: 35
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: 0
+  notes: "Published: percentage of the allowed amount per paid claim (percentage not published) plus a $35/month fee per unique tax ID + rendering NPI; no start-up fee, no per-claim submission fee; month-by-month contract."
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported:
+  - commercial
+  - medicaid
+  - medicare
+  - tricare
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://therathink.com/"
+  - "https://therathink.com/faq/"
+  - "https://therathink.com/billing-service"
+last_updated: "2026-12-20"

@@ -1,0 +1,87 @@
+slug: mint-billing
+name: Mint Billing
+sample: false
+tier: standard
+verified: false
+tagline: Behavioral health billing for substance abuse and mental health treatment facilities
+summary: >-
+  Mint Billing offers billing services exclusively for behavioral health facilities,
+  including substance abuse programs, primary mental health facilities and residential
+  treatment centers, across California and beyond. Its services include verification of
+  benefits, pre-authorization, utilization review with a clinician-based utilization
+  department, billing and collections, insurance reporting, appeals and audits, compliance
+  monitoring, and training and consulting. Its contact address is in Mission Viejo,
+  California.
+website: "https://mintbilling.com/"
+founded_year: null
+headquarters_city: Mission Viejo
+headquarters_state: CA
+levels_of_care:
+  - residential
+services:
+  - eligibility
+  - prior_auth
+  - utilization_review_support
+  - claims_submission
+  - denial_management
+  - reporting
+emrs: []
+states: []
+nationwide: null
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://mintbilling.com/"
+  - "https://mintbilling.com/about-us/"
+  - "https://mintbilling.com/services/"
+  - "https://mintbilling.com/billing-faqs/"
+  - "https://mintbilling.com/contact-us/"
+last_updated: "2026-12-20"

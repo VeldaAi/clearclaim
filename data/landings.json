@@ -233,6 +233,78 @@
       "title": "Delaware behavioral health billing companies · ClearClaim",
       "description": "Behavioral health billing companies that list Delaware coverage or are headquartered in Delaware.",
       "context": "Delaware is a smaller market, so vendor choice is often a nationwide biller plus any firm headquartered in the state. ClearClaim includes vendors headquartered in Delaware and nationwide vendors that list Delaware. Confirm Medicaid and commercial authorization practice for the levels of care you operate."
+    },
+    {
+      "slug": "michigan",
+      "state": "MI",
+      "name": "Michigan",
+      "title": "Michigan behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Michigan coverage or are headquartered in Michigan.",
+      "context": "Michigan operators typically bill commercial plans and Michigan Medicaid managed care. ClearClaim includes vendors headquartered in Michigan and nationwide vendors that list Michigan. Confirm Medicaid plan enrollment and authorization workflow rather than relying on a generic nationwide statement. This page does not invent market-share or denial-rate statistics."
+    },
+    {
+      "slug": "illinois",
+      "state": "IL",
+      "name": "Illinois",
+      "title": "Illinois behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Illinois coverage or are headquartered in Illinois.",
+      "context": "Illinois facilities commonly bill commercial plans and Illinois Medicaid managed-care organizations. ClearClaim includes vendors headquartered in Illinois and nationwide vendors that list Illinois. Ask how each vendor handles Illinois authorizations, credentialing, and timely filing. No fabricated performance metrics are shown."
+    },
+    {
+      "slug": "georgia",
+      "state": "GA",
+      "name": "Georgia",
+      "title": "Georgia behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Georgia coverage or are headquartered in Georgia.",
+      "context": "Georgia treatment programs often bill commercial plans and Georgia Medicaid care-management organizations. ClearClaim includes vendors headquartered in Georgia and nationwide vendors that list Georgia. Confirm which Georgia payer types a vendor actually bills every week. ClearClaim does not publish unverified Georgia denial statistics."
+    },
+    {
+      "slug": "washington",
+      "state": "WA",
+      "name": "Washington",
+      "title": "Washington behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Washington coverage or are headquartered in Washington.",
+      "context": "Washington operators often work with commercial plans and Apple Health managed care. ClearClaim includes vendors headquartered in Washington and nationwide vendors that list Washington. Confirm Medicaid plan enrollment and authorization workflow rather than relying on a generic “we bill all 50 states” statement."
+    },
+    {
+      "slug": "minnesota",
+      "state": "MN",
+      "name": "Minnesota",
+      "title": "Minnesota behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Minnesota coverage or are headquartered in Minnesota.",
+      "context": "Minnesota facilities typically bill commercial plans and Minnesota Medicaid programs. ClearClaim includes vendors headquartered in Minnesota and nationwide vendors that list Minnesota. Ask whether the vendor’s staff know Minnesota payer portals and appeal timelines. This page does not invent census or reimbursement figures."
+    },
+    {
+      "slug": "colorado",
+      "state": "CO",
+      "name": "Colorado",
+      "title": "Colorado behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Colorado coverage or are headquartered in Colorado.",
+      "context": "Colorado operators commonly bill commercial plans and Health First Colorado. ClearClaim includes vendors headquartered in Colorado and nationwide vendors that list Colorado. Confirm Medicaid and commercial authorization practice for the levels of care you operate."
+    },
+    {
+      "slug": "virginia",
+      "state": "VA",
+      "name": "Virginia",
+      "title": "Virginia behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Virginia coverage or are headquartered in Virginia.",
+      "context": "Virginia facilities often bill commercial plans and Cardinal Care managed care. ClearClaim includes vendors headquartered in Virginia and nationwide vendors that list Virginia. Ask each vendor which Virginia payer types it actually bills every week. ClearClaim does not publish unverified Virginia denial statistics."
+    },
+    {
+      "slug": "oregon",
+      "state": "OR",
+      "name": "Oregon",
+      "title": "Oregon behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Oregon coverage or are headquartered in Oregon.",
+      "context": "Oregon operators typically bill commercial plans and Oregon Health Plan coordinated care organizations. ClearClaim includes vendors headquartered in Oregon and nationwide vendors that list Oregon. Confirm Medicaid plan enrollment and authorization workflow rather than relying on a generic nationwide statement."
+    },
+    {
+      "slug": "new-york",
+      "state": "NY",
+      "name": "New York",
+      "title": "New York behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list New York coverage or are headquartered in New York.",
+      "context": "New York treatment programs commonly bill commercial plans and Medicaid managed care. ClearClaim includes vendors headquartered in New York and nationwide vendors that list New York. Ask how each vendor handles New York authorizations, credentialing, and timely filing. No fabricated performance metrics are shown."
     }
   ]
 }

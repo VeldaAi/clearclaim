@@ -54,6 +54,33 @@ function vendorMatchesState(vendor, state) {
   return (vendor.states ?? []).includes(state);
 }
 
+function applyVendorCounts(count) {
+  const files = [
+    path.join(ROOT, "site/index.html"),
+    path.join(ROOT, "site/methodology.html"),
+    path.join(ROOT, "newsletter/welcome.md"),
+  ];
+  const pattern = /lists \d+ real behavioral health billing companies/g;
+  const replacement = `lists ${count} real behavioral health billing companies`;
+  for (const file of files) {
+    if (!fs.existsSync(file)) continue;
+    const current = fs.readFileSync(file, "utf8");
+    const next = current.replace(pattern, replacement);
+    if (next !== current) fs.writeFileSync(file, next);
+  }
+}
+
+function stateSlugMap(landings) {
+  return Object.fromEntries((landings.states ?? []).map((item) => [item.state, item.slug]));
+}
+
+function stateIndexDescription(landings) {
+  const names = (landings.states ?? []).map((item) => item.name);
+  if (!names.length) return "Behavioral health billing companies by headquarters state.";
+  if (names.length === 1) return `Behavioral health billing companies for ${names[0]}.`;
+  return `Behavioral health billing companies for ${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}.`;
+}
+
 function featuredVendors(vendors) {
   return vendors.filter((vendor) => vendor.tier === "featured").sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -113,7 +140,7 @@ function pricingDetail(vendor) {
   return `${summary}. ${notes}`;
 }
 
-function renderVendorBody(vendor, base) {
+function renderVendorBody(vendor, base, landings) {
   const metrics = Object.entries(vendor.metrics ?? {})
     .map(([key, metric]) => {
       const badge = metricBadge(metric);
@@ -164,14 +191,7 @@ function renderVendorBody(vendor, base) {
       return `<a href="${base}/levels/${slug}.html">${escapeHtml(label("level_of_care", level))}</a>`;
     })
     .join(", ");
-  const stateSlug = {
-    FL: "florida",
-    CA: "california",
-    TN: "tennessee",
-    UT: "utah",
-    NV: "nevada",
-    DE: "delaware",
-  }[vendor.headquarters_state];
+  const stateSlug = stateSlugMap(landings)[vendor.headquarters_state];
 
   return `${breadcrumbHtml(base, [
     { label: "Directory", href: "index.html" },
@@ -257,7 +277,7 @@ function vendorJsonLd(vendor) {
   return org;
 }
 
-function generateVendorPages(vendors) {
+function generateVendorPages(vendors, landings) {
   const pages = [];
   for (const vendor of vendors) {
     const canonicalPath = `/vendors/${vendor.slug}.html`;
@@ -267,7 +287,7 @@ function generateVendorPages(vendors) {
       title,
       description,
       canonicalPath,
-      body: renderVendorBody(vendor, ".."),
+      body: renderVendorBody(vendor, "..", landings),
       jsonLd: [
         vendorJsonLd(vendor),
         breadcrumbJsonLd([
@@ -555,7 +575,7 @@ function generateLandingPages(vendors, landings) {
     "states/index.html",
     pageShell({
       title: "State behavioral health billing pages · ClearClaim",
-      description: "Behavioral health billing companies for Florida, California, Tennessee, Utah, Nevada, and Delaware.",
+      description: stateIndexDescription(landings),
       canonicalPath: "/states/index.html",
       body: `${breadcrumbHtml("..", [
         { label: "Directory", href: "index.html" },
@@ -631,9 +651,10 @@ export function generateSite(vendors) {
   const denialData = readJson("data/denial-codes.json");
   const hcpcs = readJson("data/hcpcs-bh.json");
   const landings = readJson("data/landings.json");
+  applyVendorCounts(vendors.length);
   writeOgAssets();
   const pages = [
-    ...generateVendorPages(vendors),
+    ...generateVendorPages(vendors, landings),
     ...generateDenialPages(denialData),
     ...generateHcpcsPages(hcpcs),
     ...generateLandingPages(vendors, landings),

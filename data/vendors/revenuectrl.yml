@@ -1,0 +1,142 @@
+slug: revenuectrl
+name: RevenueCTRL
+sample: false
+tier: standard
+verified: false
+tagline: "Psychiatry, PMHNP and behavioral health billing and credentialing in all 50 states"
+summary: >-
+  RevenueCTRL is a billing and credentialing company based in Atlanta, Georgia, focused on
+  psychiatry, PMHNPs and behavioral health, with pages for therapists, psychologists,
+  group practices and substance use and IOP billing. Its services include claim
+  submission, denial management, A/R recovery, charge entry, revenue cycle management,
+  patient billing support and insurance credentialing. It publishes billing at 2.5% of
+  collections, with flat monthly fee options, no setup fee and no long-term contract, and
+  says it works with practices in all 50 states.
+website: "https://revenuectrl.com/"
+founded_year: 2025
+headquarters_city: Atlanta
+headquarters_state: GA
+levels_of_care:
+  - iop
+  - php
+  - outpatient
+services:
+  - claims_submission
+  - denial_management
+  - payment_posting
+  - patient_billing
+  - credentialing
+  - reporting
+  - ehr_integration
+emrs: []
+states:
+  - AL
+  - AK
+  - AZ
+  - AR
+  - CA
+  - CO
+  - CT
+  - DE
+  - DC
+  - FL
+  - GA
+  - HI
+  - ID
+  - IL
+  - IN
+  - IA
+  - KS
+  - KY
+  - LA
+  - ME
+  - MD
+  - MA
+  - MI
+  - MN
+  - MS
+  - MO
+  - MT
+  - NE
+  - NV
+  - NH
+  - NJ
+  - NM
+  - NY
+  - NC
+  - ND
+  - OH
+  - OK
+  - OR
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VT
+  - VA
+  - WA
+  - WV
+  - WI
+  - WY
+nationwide: true
+pricing:
+  model: percent_of_collections
+  fee_percent_min: 2.5
+  fee_percent_max: 2.5
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: 0
+  setup_fee_usd: 0
+  notes: "Published: billing is 2.5% of collections; flat monthly fee or dedicated staff also available; credentialing $80 per payer; no setup fee, no monthly minimum, no long-term contract."
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://revenuectrl.com/"
+  - "https://revenuectrl.com/about"
+  - "https://revenuectrl.com/pricing"
+  - "https://revenuectrl.com/ehr-billing"
+  - "https://revenuectrl.com/specialties/substance-use-billing"
+  - "https://revenuectrl.com/contact"
+last_updated: "2026-12-20"

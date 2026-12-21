@@ -1,0 +1,142 @@
+slug: therapeutic-billing
+name: Therapeutic Billing
+sample: false
+tier: standard
+verified: false
+tagline: Flat-rate credentialing and billing for mental health providers nationwide
+summary: >-
+  Therapeutic Billing (Therapeutic Billing for Mental Health Providers LLC, offering
+  FastTrack Credentialing) provides credentialing, medical billing and practice solutions
+  exclusively for mental health practices nationwide and says it has supported mental
+  health providers since 2011. Its billing services include claims submission, payment
+  posting, denial management, accounts receivable management, patient billing and
+  insurance verification, with U.S.-only staff. It publishes flat-rate monthly plans
+  starting at $800 per month for solo providers and $1,500 per month for small groups, and
+  lists offices in several states, the first being Jersey City, New Jersey.
+website: "https://www.therapeuticbillingco.com/"
+founded_year: 2011
+headquarters_city: null
+headquarters_state: null
+levels_of_care: []
+services:
+  - claims_submission
+  - payment_posting
+  - denial_management
+  - patient_billing
+  - eligibility
+  - reporting
+  - credentialing
+emrs: []
+states:
+  - AL
+  - AK
+  - AZ
+  - AR
+  - CA
+  - CO
+  - CT
+  - DE
+  - DC
+  - FL
+  - GA
+  - HI
+  - ID
+  - IL
+  - IN
+  - IA
+  - KS
+  - KY
+  - LA
+  - ME
+  - MD
+  - MA
+  - MI
+  - MN
+  - MS
+  - MO
+  - MT
+  - NE
+  - NV
+  - NH
+  - NJ
+  - NM
+  - NY
+  - NC
+  - ND
+  - OH
+  - OK
+  - OR
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VT
+  - VA
+  - WA
+  - WV
+  - WI
+  - WY
+nationwide: true
+pricing:
+  model: flat_monthly
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: 800
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: "Published: solo provider plan $800/month; small group (2-5 providers) starting at $1,500/month; large group (6+) custom, listed at $2,500; flat-rate, no percentage-based fees."
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported:
+  - commercial
+  - medicare
+  - medicaid
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://www.therapeuticbillingco.com/"
+  - "https://www.therapeuticbillingco.com/about-us"
+  - "https://www.therapeuticbillingco.com/services"
+  - "https://www.therapeuticbillingco.com/billing-pricing"
+  - "https://www.therapeuticbillingco.com/contact"
+last_updated: "2026-12-20"

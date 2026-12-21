@@ -1,0 +1,92 @@
+slug: prosperity-behavioral-health
+name: Prosperity Behavioral Health
+sample: false
+tier: standard
+verified: false
+tagline: "Behavioral health revenue cycle services for recovery, SUD and mental health practices"
+summary: >-
+  Prosperity Behavioral Health provides technology-enhanced revenue cycle services for
+  recovery and substance use disorder treatment centers and for outpatient mental health,
+  psychiatry, psychology and therapy practices. Its services include billing, insurance
+  verification, prior authorization, claim denial management, accounts receivable
+  management, utilization review, payer and provider contracting, credentialing, payer
+  relationship management, analytics and consulting. Its rehab billing covers detox,
+  residential, PHP, IOP and MAT services.
+website: "https://www.prosperitybh.com/"
+founded_year: null
+headquarters_city: null
+headquarters_state: null
+levels_of_care:
+  - detox
+  - residential
+  - php
+  - iop
+  - outpatient
+  - mat
+services:
+  - eligibility
+  - prior_auth
+  - claims_submission
+  - denial_management
+  - utilization_review_support
+  - credentialing
+  - reporting
+emrs: []
+states: []
+nationwide: null
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://www.prosperitybh.com/"
+  - "https://www.prosperitybh.com/who-we-are/"
+  - "https://www.prosperitybh.com/rehab-medical-billing-services/"
+  - "https://www.prosperitybh.com/contact-us/"
+last_updated: "2026-12-20"
