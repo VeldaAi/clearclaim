@@ -30,7 +30,13 @@ export function validateVendors(vendors, schema = readJson("data/schema.json")) 
       if (slugs.has(record.slug)) errors.push(`${label}: duplicate slug ${record.slug}`);
       slugs.add(record.slug);
     }
-    if (record?.monthly_claim_volume && record.monthly_claim_volume.max < record.monthly_claim_volume.min) {
+    const volume = record?.monthly_claim_volume;
+    if (
+      volume &&
+      typeof volume.min === "number" &&
+      typeof volume.max === "number" &&
+      volume.max < volume.min
+    ) {
       errors.push(`${label}: monthly_claim_volume.max must be >= min`);
     }
     if (record?.tier === "featured" && record?.sample !== true && record?.verified !== true) {
@@ -90,10 +96,7 @@ function main() {
   const errors = [...vendorResult.errors, ...scoringResult.errors];
   if (!schemaExists) errors.push("data/schema.json is missing");
 
-  const samples = vendors.filter((v) => v.data?.sample === true).length;
-  const featured = vendors.filter((v) => v.data?.tier === "featured").length;
-  if (samples < 5) errors.push("Need at least 5 sample vendor profiles");
-  if (featured < 1) errors.push("Need at least 1 featured vendor to demonstrate the Featured Partner badge");
+  if (vendors.length < 1) errors.push("Need at least 1 valid vendor profile");
 
   if (errors.length) {
     console.error("Validation failed:");

@@ -7,7 +7,25 @@ function rangesOverlap(aMin, aMax, bMin, bMax) {
 }
 
 function unique(list) {
-  return [...new Set(list.filter(Boolean))];
+  return [...new Set((list ?? []).filter(Boolean))];
+}
+
+function asList(value) {
+  return Array.isArray(value) ? value : [];
+}
+
+function hasItems(value) {
+  return asList(value).length > 0;
+}
+
+function volumeBounds(volume) {
+  if (!volume || typeof volume !== "object") return null;
+  if (typeof volume.min !== "number" || typeof volume.max !== "number") return null;
+  return volume;
+}
+
+function neutral(weight) {
+  return Math.round((weight / 2) * 100) / 100;
 }
 
 export function scoreVendor(vendor, answers, scoring) {
@@ -17,70 +35,97 @@ export function scoreVendor(vendor, answers, scoring) {
   const parts = {};
 
   const level = answers.level_of_care;
-  const levelHit = vendor.levels_of_care.includes(level);
-  parts.level_of_care = levelHit ? weights.level_of_care : 0;
-  if (levelHit) {
-    reasons.push(scoring.templates.reasons.level_of_care.replace("{level}", labelFor(scoring, "level_of_care", level)));
+  const levels = asList(vendor.levels_of_care);
+  if (!hasItems(levels)) {
+    parts.level_of_care = neutral(weights.level_of_care);
   } else {
-    drawbacks.push(scoring.templates.drawbacks.level_of_care.replace("{level}", labelFor(scoring, "level_of_care", level)));
+    const levelHit = levels.includes(level);
+    parts.level_of_care = levelHit ? weights.level_of_care : 0;
+    if (levelHit) {
+      reasons.push(scoring.templates.reasons.level_of_care.replace("{level}", labelFor(scoring, "level_of_care", level)));
+    } else {
+      drawbacks.push(scoring.templates.drawbacks.level_of_care.replace("{level}", labelFor(scoring, "level_of_care", level)));
+    }
   }
 
-  const sizeHit = vendor.facility_sizes.includes(answers.facility_size);
+  const sizes = asList(vendor.facility_sizes);
+  const sizeKnown = hasItems(sizes);
+  const sizeHit = sizeKnown && sizes.includes(answers.facility_size);
   const band = scoring.volume_bands[answers.monthly_volume] ?? { min: 0, max: 100000 };
-  const volumeHit = rangesOverlap(
-    vendor.monthly_claim_volume.min,
-    vendor.monthly_claim_volume.max,
-    band.min,
-    band.max
-  );
-  const sizeScore = (sizeHit ? 0.6 : 0) + (volumeHit ? 0.4 : 0);
-  parts.facility_size = Math.round(weights.facility_size * sizeScore * 100) / 100;
+  const volume = volumeBounds(vendor.monthly_claim_volume);
+  const volumeKnown = Boolean(volume);
+  const volumeHit = volumeKnown && rangesOverlap(volume.min, volume.max, band.min, band.max);
+  const sizePart = sizeKnown ? (sizeHit ? 0.6 : 0) : 0.3;
+  const volumePart = volumeKnown ? (volumeHit ? 0.4 : 0) : 0.2;
+  parts.facility_size = Math.round(weights.facility_size * (sizePart + volumePart) * 100) / 100;
   const sizeLabel = labelFor(scoring, "facility_size", answers.facility_size);
-  if (sizeHit && volumeHit) {
-    reasons.push(scoring.templates.reasons.facility_size.replace("{size}", sizeLabel));
-  } else {
-    drawbacks.push(scoring.templates.drawbacks.facility_size.replace("{size}", sizeLabel));
+  if (sizeKnown || volumeKnown) {
+    if ((sizeKnown ? sizeHit : true) && (volumeKnown ? volumeHit : true) && (sizeHit || volumeHit)) {
+      reasons.push(scoring.templates.reasons.facility_size.replace("{size}", sizeLabel));
+    } else if ((sizeKnown && !sizeHit) || (volumeKnown && !volumeHit)) {
+      drawbacks.push(scoring.templates.drawbacks.facility_size.replace("{size}", sizeLabel));
+    }
   }
 
   const selectedPayers = unique(answers.payer_mix ?? []);
-  const payerHits = selectedPayers.filter((payer) => vendor.payer_mix_supported.includes(payer));
-  const payerRatio = selectedPayers.length ? payerHits.length / selectedPayers.length : 0;
-  parts.payer_mix = Math.round(weights.payer_mix * payerRatio * 100) / 100;
-  const payerText = selectedPayers.map((payer) => labelFor(scoring, "payer_mix", payer)).join(", ");
-  if (payerRatio === 1) {
-    reasons.push(scoring.templates.reasons.payer_mix.replace("{payers}", payerText));
+  const supportedPayers = asList(vendor.payer_mix_supported);
+  if (!hasItems(supportedPayers)) {
+    parts.payer_mix = neutral(weights.payer_mix);
   } else {
-    drawbacks.push(scoring.templates.drawbacks.payer_mix.replace("{payers}", payerText));
+    const payerHits = selectedPayers.filter((payer) => supportedPayers.includes(payer));
+    const payerRatio = selectedPayers.length ? payerHits.length / selectedPayers.length : 0;
+    parts.payer_mix = Math.round(weights.payer_mix * payerRatio * 100) / 100;
+    const payerText = selectedPayers.map((payer) => labelFor(scoring, "payer_mix", payer)).join(", ");
+    if (payerRatio === 1) {
+      reasons.push(scoring.templates.reasons.payer_mix.replace("{payers}", payerText));
+    } else {
+      drawbacks.push(scoring.templates.drawbacks.payer_mix.replace("{payers}", payerText));
+    }
   }
 
-  const modelHit = vendor.pricing.model === answers.billing_model;
-  parts.billing_model = modelHit ? weights.billing_model : 0;
-  const modelLabel = labelFor(scoring, "billing_model", answers.billing_model);
-  if (modelHit) {
-    reasons.push(scoring.templates.reasons.billing_model.replace("{model}", modelLabel));
+  const model = vendor.pricing?.model ?? null;
+  if (model == null) {
+    parts.billing_model = neutral(weights.billing_model);
   } else {
-    drawbacks.push(scoring.templates.drawbacks.billing_model.replace("{model}", modelLabel));
+    const modelHit = model === answers.billing_model;
+    parts.billing_model = modelHit ? weights.billing_model : 0;
+    const modelLabel = labelFor(scoring, "billing_model", answers.billing_model);
+    if (modelHit) {
+      reasons.push(scoring.templates.reasons.billing_model.replace("{model}", modelLabel));
+    } else {
+      drawbacks.push(scoring.templates.drawbacks.billing_model.replace("{model}", modelLabel));
+    }
   }
 
-  const emrHit = vendor.emrs.includes(answers.emr);
-  parts.emr = emrHit ? weights.emr : 0;
-  const emrLabel = labelFor(scoring, "emr", answers.emr);
-  if (emrHit) {
-    reasons.push(scoring.templates.reasons.emr.replace("{emr}", emrLabel));
+  const emrs = asList(vendor.emrs);
+  if (!hasItems(emrs)) {
+    parts.emr = neutral(weights.emr);
   } else {
-    drawbacks.push(scoring.templates.drawbacks.emr.replace("{emr}", emrLabel));
+    const emrHit = emrs.includes(answers.emr);
+    parts.emr = emrHit ? weights.emr : 0;
+    const emrLabel = labelFor(scoring, "emr", answers.emr);
+    if (emrHit) {
+      reasons.push(scoring.templates.reasons.emr.replace("{emr}", emrLabel));
+    } else {
+      drawbacks.push(scoring.templates.drawbacks.emr.replace("{emr}", emrLabel));
+    }
   }
 
   const pains = unique(answers.pain_points ?? []).slice(0, 2);
-  const painHits = pains.filter((pain) => vendor.pain_points_addressed.includes(pain));
-  const painRatio = pains.length ? painHits.length / pains.length : 0;
-  parts.pain_points = Math.round(weights.pain_points * painRatio * 100) / 100;
-  for (const pain of pains) {
-    const painLabel = labelFor(scoring, "pain_points", pain);
-    if (vendor.pain_points_addressed.includes(pain)) {
-      reasons.push(scoring.templates.reasons.pain_points.replace("{pain}", painLabel).replace(" ,", ","));
-    } else {
-      drawbacks.push(scoring.templates.drawbacks.pain_points.replace("{pain}", painLabel));
+  const addressed = asList(vendor.pain_points_addressed);
+  if (!hasItems(addressed)) {
+    parts.pain_points = neutral(weights.pain_points);
+  } else {
+    const painHits = pains.filter((pain) => addressed.includes(pain));
+    const painRatio = pains.length ? painHits.length / pains.length : 0;
+    parts.pain_points = Math.round(weights.pain_points * painRatio * 100) / 100;
+    for (const pain of pains) {
+      const painLabel = labelFor(scoring, "pain_points", pain);
+      if (addressed.includes(pain)) {
+        reasons.push(scoring.templates.reasons.pain_points.replace("{pain}", painLabel).replace(" ,", ","));
+      } else {
+        drawbacks.push(scoring.templates.drawbacks.pain_points.replace("{pain}", painLabel));
+      }
     }
   }
 

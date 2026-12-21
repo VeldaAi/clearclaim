@@ -1,0 +1,147 @@
+slug: revenant-care
+name: Revenant Care
+sample: false
+tier: standard
+verified: false
+tagline: Specialty-aware RCM for behavioral health, ABA and SUD providers
+summary: >-
+  Revenant Care offers revenue cycle management for behavioral health, ABA, SUD, and physician
+  groups, with a dedicated substance abuse billing service. For SUD it bills detox, residential,
+  PHP, IOP, and outpatient care and handles verification of benefits, concurrent utilization review,
+  denials and appeals. It lists Claymont, Delaware, says it serves all 50 states, and says account
+  managers are US-based while production runs offshore.
+website: https://revenantcare.com/
+founded_year: 2012
+headquarters_city: Claymont
+headquarters_state: DE
+levels_of_care:
+  - detox
+  - residential
+  - php
+  - iop
+  - outpatient
+  - mat
+services:
+  - eligibility
+  - prior_auth
+  - utilization_review_support
+  - claims_submission
+  - denial_management
+  - ehr_integration
+emrs:
+  - kipu
+  - eclinicalworks
+  - other
+states:
+  - AL
+  - AK
+  - AZ
+  - AR
+  - CA
+  - CO
+  - CT
+  - DE
+  - DC
+  - FL
+  - GA
+  - HI
+  - ID
+  - IL
+  - IN
+  - IA
+  - KS
+  - KY
+  - LA
+  - ME
+  - MD
+  - MA
+  - MI
+  - MN
+  - MS
+  - MO
+  - MT
+  - NE
+  - NV
+  - NH
+  - NJ
+  - NM
+  - NY
+  - NC
+  - ND
+  - OH
+  - OK
+  - OR
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VT
+  - VA
+  - WA
+  - WV
+  - WI
+  - WY
+nationwide: true
+pricing:
+  model: percent_of_collections
+  fee_percent_min: 4
+  fee_percent_max: 8
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: >-
+    Published homepage pricing: 4-8% of net collections depending on provider count; no setup fees,
+    no long-term contracts.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported:
+  - commercial
+  - medicaid
+  - medicare
+  - cash
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - https://revenantcare.com/
+  - https://revenantcare.com/substance-abuse-billing-services/
+last_updated: "2026-12-20"

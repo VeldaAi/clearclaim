@@ -1,0 +1,93 @@
+slug: health-revenue-intelligence
+name: Health Revenue Intelligence (HRI)
+sample: false
+tier: standard
+verified: false
+tagline: Full-service behavioral health billing for RTC, detox, PHP and IOP
+summary: >-
+  Health Revenue Intelligence is a full-service behavioral health billing and revenue cycle
+  management company focused on RTC, detox, PHP, and IOP programs. It handles benefits and
+  eligibility, authorization and utilization review, claim submission and follow-up, payment
+  posting, denials and appeals, credentialing for new programs, and reporting. Its listed address is
+  in Salt Lake City, Utah.
+website: https://healthrevenueintelligence.com/
+founded_year: null
+headquarters_city: Salt Lake City
+headquarters_state: UT
+levels_of_care:
+  - detox
+  - residential
+  - php
+  - iop
+  - outpatient
+services:
+  - eligibility
+  - utilization_review_support
+  - prior_auth
+  - claims_submission
+  - payment_posting
+  - denial_management
+  - credentialing
+  - reporting
+emrs: []
+states: []
+nationwide: null
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported:
+  - medicaid
+  - medicare
+  - commercial
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - https://healthrevenueintelligence.com/
+  - https://healthrevenueintelligence.com/who-we-serve/
+  - https://healthrevenueintelligence.com/about/
+  - https://healthrevenueintelligence.com/contact/
+last_updated: "2026-12-20"

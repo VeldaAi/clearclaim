@@ -1,7 +1,12 @@
 import {
   escapeHtml,
   featuredBadge,
+  formatCoverage,
+  formatList,
+  formatLocation,
   formatMetric,
+  formatNoticeDays,
+  formatText,
   introMailto,
   label,
   loadJson,
@@ -56,17 +61,18 @@ function render(vendors, selected) {
   root.innerHTML = `<div class="table-wrap"><table class="compare-table">
     <thead><tr><th scope="col">Field</th>${headers}</tr></thead>
     <tbody>
+      ${row("Headquarters", (vendor) => escapeHtml(formatLocation(vendor)))}
       ${row("Pricing", (vendor) => escapeHtml(pricingSummary(vendor)))}
-      ${row("Model", (vendor) => escapeHtml(label("pricing", vendor.pricing.model)))}
-      ${row("Levels of care", (vendor) => escapeHtml(vendor.levels_of_care.map((item) => label("level_of_care", item)).join(", ")))}
-      ${row("EMRs", (vendor) => escapeHtml(vendor.emrs.map((item) => label("emr", item)).join(", ")))}
-      ${row("States", (vendor) => (vendor.nationwide ? "Nationwide" : escapeHtml(vendor.states.join(", "))))}
-      ${row("Collection rate", (vendor) => `${formatMetric("collection_rate_pct", vendor.metrics.collection_rate_pct.value)} ${metricBadge(vendor.metrics.collection_rate_pct)}`)}
-      ${row("Denial rate", (vendor) => `${formatMetric("denial_rate_pct", vendor.metrics.denial_rate_pct.value)} ${metricBadge(vendor.metrics.denial_rate_pct)}`)}
-      ${row("Days in AR", (vendor) => `${formatMetric("days_in_ar", vendor.metrics.days_in_ar.value)} ${metricBadge(vendor.metrics.days_in_ar)}`)}
-      ${row("Termination notice", (vendor) => `${vendor.contract.termination_notice_days} days`)}
-      ${row("Tail fees", (vendor) => escapeHtml(vendor.contract.tail_fees))}
-      ${row("Data ownership", (vendor) => escapeHtml(vendor.contract.data_ownership))}
+      ${row("Model", (vendor) => escapeHtml(label("pricing", vendor.pricing?.model)))}
+      ${row("Levels of care", (vendor) => escapeHtml(formatList(vendor.levels_of_care, "level_of_care")))}
+      ${row("EMRs", (vendor) => escapeHtml(formatList(vendor.emrs, "emr")))}
+      ${row("States", (vendor) => escapeHtml(formatCoverage(vendor)))}
+      ${row("Collection rate", (vendor) => `${escapeHtml(formatMetric("collection_rate_pct", vendor.metrics?.collection_rate_pct?.value))} ${metricBadge(vendor.metrics?.collection_rate_pct)}`)}
+      ${row("Denial rate", (vendor) => `${escapeHtml(formatMetric("denial_rate_pct", vendor.metrics?.denial_rate_pct?.value))} ${metricBadge(vendor.metrics?.denial_rate_pct)}`)}
+      ${row("Days in AR", (vendor) => `${escapeHtml(formatMetric("days_in_ar", vendor.metrics?.days_in_ar?.value))} ${metricBadge(vendor.metrics?.days_in_ar)}`)}
+      ${row("Termination notice", (vendor) => escapeHtml(formatNoticeDays(vendor.contract?.termination_notice_days)))}
+      ${row("Tail fees", (vendor) => escapeHtml(formatText(vendor.contract?.tail_fees)))}
+      ${row("Data ownership", (vendor) => escapeHtml(formatText(vendor.contract?.data_ownership)))}
       ${row("Intro", (vendor) => `<a class="button" href="${introMailto(vendor.name)}">Request Intro</a>`)}
     </tbody>
   </table></div>

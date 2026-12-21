@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-21T00:54:43.747Z",
-  "count": 5,
+  "generated_at": "2026-12-21T01:17:32.587Z",
+  "count": 10,
   "vendors": [
     {
-      "slug": "atlas-behavioral-billing",
-      "name": "Atlas Behavioral Billing",
-      "sample": true,
+      "slug": "capture-rcm",
+      "name": "Capture RCM (Capture RCM Operations)",
+      "sample": false,
       "tier": "standard",
       "verified": false,
-      "tagline": "Nationwide hybrid billing for multi-state treatment networks",
-      "summary": "ILLUSTRATIVE SAMPLE. Atlas Behavioral Billing is a fictional nationwide listing that mixes a lower percent of collections with a monthly platform fee. It covers every listed level of care and several EMRs used by larger networks. Not a live vendor and not verified.\n",
-      "website": "https://example.com/atlas-behavioral-billing",
-      "founded_year": 2009,
-      "headquarters_city": "Nashville",
-      "headquarters_state": "TN",
+      "tagline": "Behavioral health and SUD revenue cycle management at every level of care",
+      "summary": "Capture RCM provides billing, utilization review, credentialing, and denial management for behavioral health and substance use disorder treatment programs, and says it works only with those programs. It covers detox, residential, PHP, IOP, outpatient, MAT, and dual-diagnosis programs and says it partners with providers in all 50 states. The founder and CEO is Susan Wenner.",
+      "website": "https://capturercmoperations.com/",
+      "founded_year": null,
+      "headquarters_city": null,
+      "headquarters_state": null,
       "levels_of_care": [
         "detox",
         "residential",
@@ -21,104 +21,118 @@
         "iop",
         "outpatient",
         "mat",
-        "adolescent",
         "dual_diagnosis"
       ],
       "services": [
-        "claims_submission",
-        "denial_management",
-        "payment_posting",
-        "credentialing",
-        "patient_billing",
         "eligibility",
-        "prior_auth",
         "utilization_review_support",
-        "reporting",
-        "ehr_integration"
+        "prior_auth",
+        "credentialing",
+        "claims_submission",
+        "payment_posting",
+        "denial_management",
+        "reporting"
       ],
-      "emrs": [
-        "kipu",
-        "sunwave",
-        "alleva",
-        "netsmart",
-        "qualifacts",
-        "eclinicalworks",
-        "other"
-      ],
+      "emrs": [],
       "states": [
         "AL",
+        "AK",
         "AZ",
+        "AR",
         "CA",
         "CO",
+        "CT",
+        "DE",
+        "DC",
         "FL",
         "GA",
+        "HI",
+        "ID",
         "IL",
-        "NC",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
         "NY",
+        "NC",
+        "ND",
         "OH",
+        "OK",
+        "OR",
         "PA",
+        "RI",
+        "SC",
+        "SD",
         "TN",
         "TX",
+        "UT",
+        "VT",
         "VA",
-        "WA"
+        "WA",
+        "WV",
+        "WI",
+        "WY"
       ],
       "nationwide": true,
       "pricing": {
-        "model": "hybrid",
-        "fee_percent_min": 3.5,
-        "fee_percent_max": 5,
-        "monthly_flat_usd": 4200,
+        "model": null,
+        "fee_percent_min": null,
+        "fee_percent_max": null,
+        "monthly_flat_usd": null,
         "per_claim_usd": null,
-        "monthly_minimum_usd": 4200,
-        "setup_fee_usd": 2500,
-        "notes": "Sample hybrid of a platform fee plus a lower percent of collections. Implementation fee shown for illustration."
+        "monthly_minimum_usd": null,
+        "setup_fee_usd": null,
+        "notes": "Not publicly disclosed on the official website."
       },
-      "facility_sizes": [
-        "medium",
-        "large"
-      ],
+      "facility_sizes": [],
       "monthly_claim_volume": {
-        "min": 800,
-        "max": 20000
+        "min": null,
+        "max": null
       },
       "payer_mix_supported": [
         "commercial",
-        "medicaid",
         "medicare",
-        "tricare",
-        "workers_comp"
+        "medicaid"
       ],
-      "pain_points_addressed": [
-        "payer_mix_complexity",
-        "credentialing",
-        "reporting",
-        "denials",
-        "contract_lock_in"
-      ],
+      "pain_points_addressed": [],
       "metrics": {
         "collection_rate_pct": {
-          "value": 94.1,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "denial_rate_pct": {
-          "value": 6.8,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "days_in_ar": {
-          "value": 29,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "first_pass_acceptance_pct": {
-          "value": 94,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
@@ -126,122 +140,382 @@
         }
       },
       "contract": {
-        "termination_notice_days": 120,
-        "auto_renew": true,
-        "auto_renew_term_months": 12,
-        "tail_fees": "Sample terms bill residual collections for 120 days and keep the platform fee through the notice window.",
-        "data_ownership": "Sample terms give the network a full export; Atlas retains de-identified operational logs.",
-        "data_export_format": "CSV, PDF, and SFTP dump",
-        "exclusivity": true,
-        "red_flags": [
-          "120-day termination notice",
-          "Exclusive billing clause during the term",
-          "Platform fee continues through the notice window"
-        ]
+        "termination_notice_days": null,
+        "auto_renew": null,
+        "auto_renew_term_months": null,
+        "tail_fees": null,
+        "data_ownership": null,
+        "data_export_format": null,
+        "exclusivity": null,
+        "red_flags": []
       },
-      "reviews": [
-        {
-          "id": "atlas-r1",
-          "facility_label": "Multi-state residential network (sample)",
-          "level_of_care": "residential",
-          "rating": 3,
-          "title": "Strong reporting, heavy contract",
-          "body": "Sample review for layout only. A fictional network praised dashboards and flagged the exclusive term. Not a verified facility review.",
-          "verified": false,
-          "verified_by": null,
-          "verified_date": null,
-          "submitted_month": "2025-09"
-        }
+      "reviews": [],
+      "source_urls": [
+        "https://capturercmoperations.com/",
+        "https://capturercmoperations.com/about-us/",
+        "https://capturercmoperations.com/about-us/areas-we-serve/",
+        "https://capturercmoperations.com/services/billing/substance-use-disorder/"
       ],
-      "last_updated": "2026-12-01"
+      "last_updated": "2026-12-20"
     },
     {
-      "slug": "cedar-pine-rcm",
-      "name": "Cedar & Pine RCM",
-      "sample": true,
+      "slug": "cipher-billing",
+      "name": "Cipher Billing",
+      "sample": false,
       "tier": "standard",
       "verified": false,
-      "tagline": "Per-claim billing for PHP, IOP, and cash-pay outpatient",
-      "summary": "ILLUSTRATIVE SAMPLE. Cedar & Pine RCM is a fictional West Coast listing that prices per submitted claim. It covers PHP, IOP, and outpatient programs on Alleva and Lightning Step, with a commercial and cash-pay mix. Not a live vendor and not verified.\n",
-      "website": "https://example.com/cedar-pine-rcm",
-      "founded_year": 2016,
-      "headquarters_city": "Portland",
-      "headquarters_state": "OR",
+      "tagline": "Behavioral health RCM for addiction and dual-diagnosis treatment facilities",
+      "summary": "Cipher Billing provides behavioral health revenue cycle management for addiction, behavioral health, and dual-diagnosis programs, covering eligibility and VOB, daily utilization review, claims, denial management and appeals, payment posting, and A/R follow-up. It bills detox, residential, PHP, and IOP facilities and says solo therapists and standalone psychiatry offices are outside its scope. It is based in Costa Mesa, California.",
+      "website": "https://cipherbilling.com/",
+      "founded_year": null,
+      "headquarters_city": "Costa Mesa",
+      "headquarters_state": "CA",
       "levels_of_care": [
+        "detox",
+        "residential",
+        "php",
+        "iop",
+        "dual_diagnosis"
+      ],
+      "services": [
+        "eligibility",
+        "prior_auth",
+        "utilization_review_support",
+        "claims_submission",
+        "denial_management",
+        "payment_posting",
+        "reporting"
+      ],
+      "emrs": [
+        "kipu",
+        "sunwave",
+        "other"
+      ],
+      "states": [],
+      "nationwide": true,
+      "pricing": {
+        "model": null,
+        "fee_percent_min": null,
+        "fee_percent_max": null,
+        "monthly_flat_usd": null,
+        "per_claim_usd": null,
+        "monthly_minimum_usd": null,
+        "setup_fee_usd": null,
+        "notes": "Not publicly disclosed; Cipher says pricing is scoped after a free billing audit."
+      },
+      "facility_sizes": [],
+      "monthly_claim_volume": {
+        "min": null,
+        "max": null
+      },
+      "payer_mix_supported": [],
+      "pain_points_addressed": [],
+      "metrics": {
+        "collection_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "denial_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "days_in_ar": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "first_pass_acceptance_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        }
+      },
+      "contract": {
+        "termination_notice_days": null,
+        "auto_renew": null,
+        "auto_renew_term_months": null,
+        "tail_fees": null,
+        "data_ownership": null,
+        "data_export_format": null,
+        "exclusivity": null,
+        "red_flags": []
+      },
+      "reviews": [],
+      "source_urls": [
+        "https://cipherbilling.com/behavioral-health-revenue-cycle-management",
+        "https://cipherbilling.com/our-company/",
+        "https://cipherbilling.com/detox-billing-services",
+        "https://cipherbilling.com/"
+      ],
+      "last_updated": "2026-12-20"
+    },
+    {
+      "slug": "datapro-billing-service",
+      "name": "Datapro Billing Service",
+      "sample": false,
+      "tier": "standard",
+      "verified": false,
+      "tagline": "Third-party billing for mental health and substance abuse providers",
+      "summary": "Datapro Billing Service is a third-party medical billing company founded in 1994 that specializes in behavioral health and serves mental health and substance abuse providers and facilities throughout the US. Its services include benefit verification, utilization review, billing and follow-up, insurance appeals, financial reporting, and consulting and training. It is based in Simi Valley, California.",
+      "website": "https://www.dataprobillingservice.com/",
+      "founded_year": 1994,
+      "headquarters_city": "Simi Valley",
+      "headquarters_state": "CA",
+      "levels_of_care": [],
+      "services": [
+        "eligibility",
+        "utilization_review_support",
+        "claims_submission",
+        "denial_management",
+        "reporting"
+      ],
+      "emrs": [],
+      "states": [],
+      "nationwide": true,
+      "pricing": {
+        "model": null,
+        "fee_percent_min": null,
+        "fee_percent_max": null,
+        "monthly_flat_usd": null,
+        "per_claim_usd": null,
+        "monthly_minimum_usd": null,
+        "setup_fee_usd": null,
+        "notes": "Not publicly disclosed on the official website."
+      },
+      "facility_sizes": [],
+      "monthly_claim_volume": {
+        "min": null,
+        "max": null
+      },
+      "payer_mix_supported": [],
+      "pain_points_addressed": [],
+      "metrics": {
+        "collection_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "denial_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "days_in_ar": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "first_pass_acceptance_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        }
+      },
+      "contract": {
+        "termination_notice_days": null,
+        "auto_renew": null,
+        "auto_renew_term_months": null,
+        "tail_fees": null,
+        "data_ownership": null,
+        "data_export_format": null,
+        "exclusivity": null,
+        "red_flags": []
+      },
+      "reviews": [],
+      "source_urls": [
+        "https://www.dataprobillingservice.com/",
+        "https://www.dataprobillingservice.com/about-us",
+        "https://www.dataprobillingservice.com/solutions",
+        "https://www.dataprobillingservice.com/contact"
+      ],
+      "last_updated": "2026-12-20"
+    },
+    {
+      "slug": "hansei-solutions",
+      "name": "Hansei Solutions",
+      "sample": false,
+      "tier": "standard",
+      "verified": false,
+      "tagline": "Behavioral health RCM partner for mental health and substance use treatment providers",
+      "summary": "Hansei Solutions is a behavioral health revenue cycle management partner for mental health and substance use treatment providers, operating since 2016. Its services include verification of benefits, utilization review, claims and appeals management, denial management, credentialing and payer enrollment, aged receivables management, and payer contracting. It is headquartered in Franklin, Tennessee.",
+      "website": "https://hanseisolutions.com/",
+      "founded_year": 2016,
+      "headquarters_city": "Franklin",
+      "headquarters_state": "TN",
+      "levels_of_care": [],
+      "services": [
+        "eligibility",
+        "utilization_review_support",
+        "claims_submission",
+        "denial_management",
+        "credentialing",
+        "reporting"
+      ],
+      "emrs": [],
+      "states": [],
+      "nationwide": true,
+      "pricing": {
+        "model": null,
+        "fee_percent_min": null,
+        "fee_percent_max": null,
+        "monthly_flat_usd": null,
+        "per_claim_usd": null,
+        "monthly_minimum_usd": null,
+        "setup_fee_usd": null,
+        "notes": "Not publicly disclosed on the official website."
+      },
+      "facility_sizes": [],
+      "monthly_claim_volume": {
+        "min": null,
+        "max": null
+      },
+      "payer_mix_supported": [],
+      "pain_points_addressed": [],
+      "metrics": {
+        "collection_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "denial_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "days_in_ar": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "first_pass_acceptance_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        }
+      },
+      "contract": {
+        "termination_notice_days": null,
+        "auto_renew": null,
+        "auto_renew_term_months": null,
+        "tail_fees": null,
+        "data_ownership": null,
+        "data_export_format": null,
+        "exclusivity": null,
+        "red_flags": []
+      },
+      "reviews": [],
+      "source_urls": [
+        "https://hanseisolutions.com/",
+        "https://hanseisolutions.com/behavioral-health-solutions/",
+        "https://hanseisolutions.com/medical-billing/",
+        "https://hanseisolutions.com/about/",
+        "https://hanseisolutions.com/contact/"
+      ],
+      "last_updated": "2026-12-20"
+    },
+    {
+      "slug": "health-revenue-intelligence",
+      "name": "Health Revenue Intelligence (HRI)",
+      "sample": false,
+      "tier": "standard",
+      "verified": false,
+      "tagline": "Full-service behavioral health billing for RTC, detox, PHP and IOP",
+      "summary": "Health Revenue Intelligence is a full-service behavioral health billing and revenue cycle management company focused on RTC, detox, PHP, and IOP programs. It handles benefits and eligibility, authorization and utilization review, claim submission and follow-up, payment posting, denials and appeals, credentialing for new programs, and reporting. Its listed address is in Salt Lake City, Utah.",
+      "website": "https://healthrevenueintelligence.com/",
+      "founded_year": null,
+      "headquarters_city": "Salt Lake City",
+      "headquarters_state": "UT",
+      "levels_of_care": [
+        "detox",
+        "residential",
         "php",
         "iop",
         "outpatient"
       ],
       "services": [
-        "claims_submission",
-        "denial_management",
-        "payment_posting",
         "eligibility",
-        "patient_billing",
+        "utilization_review_support",
+        "prior_auth",
+        "claims_submission",
+        "payment_posting",
+        "denial_management",
+        "credentialing",
         "reporting"
       ],
-      "emrs": [
-        "alleva",
-        "lightning_step"
-      ],
-      "states": [
-        "CA",
-        "OR",
-        "WA"
-      ],
-      "nationwide": false,
+      "emrs": [],
+      "states": [],
+      "nationwide": null,
       "pricing": {
-        "model": "per_claim",
+        "model": null,
         "fee_percent_min": null,
         "fee_percent_max": null,
         "monthly_flat_usd": null,
-        "per_claim_usd": 6.5,
-        "monthly_minimum_usd": 1500,
-        "setup_fee_usd": 0,
-        "notes": "Sample per-claim fee with a monthly floor. Patient statements billed as a separate line in this illustration."
+        "per_claim_usd": null,
+        "monthly_minimum_usd": null,
+        "setup_fee_usd": null,
+        "notes": "Not publicly disclosed on the official website."
       },
-      "facility_sizes": [
-        "small",
-        "medium"
-      ],
+      "facility_sizes": [],
       "monthly_claim_volume": {
-        "min": 120,
-        "max": 1200
+        "min": null,
+        "max": null
       },
       "payer_mix_supported": [
-        "commercial",
-        "cash",
-        "medicare"
+        "medicaid",
+        "medicare",
+        "commercial"
       ],
-      "pain_points_addressed": [
-        "denials",
-        "emr_mismatch",
-        "reporting"
-      ],
+      "pain_points_addressed": [],
       "metrics": {
         "collection_rate_pct": {
-          "value": 91.8,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "denial_rate_pct": {
-          "value": 7.4,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "days_in_ar": {
-          "value": 31,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "first_pass_acceptance_pct": {
-          "value": 93,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
@@ -249,255 +523,158 @@
         }
       },
       "contract": {
-        "termination_notice_days": 45,
-        "auto_renew": true,
-        "auto_renew_term_months": 6,
-        "tail_fees": "Sample terms charge the per-claim fee on claims submitted in the final 45 days.",
-        "data_ownership": "Sample terms let the facility keep the EMR; billing notes export within 15 days of exit.",
-        "data_export_format": "CSV and XLSX",
-        "exclusivity": false,
-        "red_flags": [
-          "Six-month auto-renewal unless notice is sent on time",
-          "Tail charges apply to claims already in process"
-        ]
+        "termination_notice_days": null,
+        "auto_renew": null,
+        "auto_renew_term_months": null,
+        "tail_fees": null,
+        "data_ownership": null,
+        "data_export_format": null,
+        "exclusivity": null,
+        "red_flags": []
       },
-      "reviews": [
-        {
-          "id": "cedar-r1",
-          "facility_label": "IOP program in Oregon (sample)",
-          "level_of_care": "iop",
-          "rating": 4,
-          "title": "Clean claim edits before submit",
-          "body": "Sample review for layout only. A fictional program said first-pass edits reduced commercial rejections. Not a verified facility review.",
-          "verified": false,
-          "verified_by": null,
-          "verified_date": null,
-          "submitted_month": "2026-01"
-        }
+      "reviews": [],
+      "source_urls": [
+        "https://healthrevenueintelligence.com/",
+        "https://healthrevenueintelligence.com/who-we-serve/",
+        "https://healthrevenueintelligence.com/about/",
+        "https://healthrevenueintelligence.com/contact/"
       ],
-      "last_updated": "2026-12-01"
+      "last_updated": "2026-12-20"
     },
     {
-      "slug": "harbor-revenue-cycle",
-      "name": "Harbor Revenue Cycle",
-      "sample": true,
-      "tier": "featured",
+      "slug": "integrity-billing-company",
+      "name": "Integrity Billing Company",
+      "sample": false,
+      "tier": "standard",
       "verified": false,
-      "tagline": "Residential and detox billing with weekly AR huddles",
-      "summary": "ILLUSTRATIVE SAMPLE. Harbor Revenue Cycle is a fictional featured listing used to demonstrate the non-removable Featured Partner badge. It is not a live vendor, not verified, and not an endorsement. The profile shows a Southeast shop focused on detox, residential, and PHP programs that run Kipu or Sunwave.\n",
-      "website": "https://example.com/harbor-revenue-cycle",
-      "founded_year": 2012,
-      "headquarters_city": "Tampa",
+      "tagline": "Behavioral health and substance abuse facility billing and RCM",
+      "summary": "Integrity Billing Company provides billing and revenue cycle management for behavioral health and substance abuse facilities, including addiction treatment centers, detox and residential facilities, and mental health clinics. Its services include verification of benefits, billing and coding, collections, utilization review, appeals, and contracting and credentialing. It is based in Palm Springs, Florida, and says it serves organizations across all 50 states.",
+      "website": "https://integritybillingco.com/",
+      "founded_year": null,
+      "headquarters_city": "Palm Springs",
       "headquarters_state": "FL",
       "levels_of_care": [
         "detox",
         "residential",
         "php",
+        "iop",
+        "outpatient",
         "dual_diagnosis"
       ],
       "services": [
+        "eligibility",
         "claims_submission",
         "denial_management",
-        "payment_posting",
-        "credentialing",
-        "eligibility",
-        "prior_auth",
+        "reporting",
         "utilization_review_support",
-        "reporting"
+        "credentialing",
+        "payment_posting",
+        "patient_billing"
       ],
       "emrs": [
         "kipu",
-        "sunwave"
-      ],
-      "states": [
-        "FL",
-        "GA",
-        "AL",
-        "SC"
-      ],
-      "nationwide": false,
-      "pricing": {
-        "model": "percent_of_collections",
-        "fee_percent_min": 5.5,
-        "fee_percent_max": 7.5,
-        "monthly_flat_usd": null,
-        "per_claim_usd": null,
-        "monthly_minimum_usd": 3500,
-        "setup_fee_usd": 0,
-        "notes": "Sample percent-of-collections pricing with a monthly minimum. Figures are illustrative only."
-      },
-      "facility_sizes": [
-        "medium",
-        "large"
-      ],
-      "monthly_claim_volume": {
-        "min": 400,
-        "max": 4000
-      },
-      "payer_mix_supported": [
-        "commercial",
-        "medicaid",
-        "medicare",
-        "tricare"
-      ],
-      "pain_points_addressed": [
-        "denials",
-        "slow_collections",
-        "credentialing",
-        "reporting"
-      ],
-      "metrics": {
-        "collection_rate_pct": {
-          "value": 93.2,
-          "source": "vendor_claimed",
-          "verified": false,
-          "verified_by": null,
-          "verified_date": null
-        },
-        "denial_rate_pct": {
-          "value": 8.1,
-          "source": "vendor_claimed",
-          "verified": false,
-          "verified_by": null,
-          "verified_date": null
-        },
-        "days_in_ar": {
-          "value": 34,
-          "source": "vendor_claimed",
-          "verified": false,
-          "verified_by": null,
-          "verified_date": null
-        },
-        "first_pass_acceptance_pct": {
-          "value": 91,
-          "source": "vendor_claimed",
-          "verified": false,
-          "verified_by": null,
-          "verified_date": null
-        }
-      },
-      "contract": {
-        "termination_notice_days": 90,
-        "auto_renew": true,
-        "auto_renew_term_months": 12,
-        "tail_fees": "Sample terms continue billing in-process claims for 90 days at the same percent of collections.",
-        "data_ownership": "Sample terms say the facility owns the exported billing record; the vendor keeps workpapers for seven years.",
-        "data_export_format": "CSV and PDF",
-        "exclusivity": false,
-        "red_flags": [
-          "90-day termination notice paired with automatic renewal",
-          "Tail billing continues after the exit date"
-        ]
-      },
-      "reviews": [
-        {
-          "id": "harbor-r1",
-          "facility_label": "48-bed residential program (sample)",
-          "level_of_care": "residential",
-          "rating": 4,
-          "title": "Weekly AR notes helped census meetings",
-          "body": "Sample review for layout only. A fictional operator said denial packets arrived with chart citations attached. Not a verified facility review.",
-          "verified": false,
-          "verified_by": null,
-          "verified_date": null,
-          "submitted_month": "2025-11"
-        }
-      ],
-      "last_updated": "2026-12-01"
-    },
-    {
-      "slug": "magnolia-claims-group",
-      "name": "Magnolia Claims Group",
-      "sample": true,
-      "tier": "standard",
-      "verified": false,
-      "tagline": "Medicaid-heavy billing for adolescent and dual-diagnosis programs",
-      "summary": "ILLUSTRATIVE SAMPLE. Magnolia Claims Group is a fictional Southeast listing focused on adolescent residential and dual-diagnosis care. Pricing is hybrid, the primary EMR is Kipu, and the payer mix leans Medicaid. Not a live vendor and not verified.\n",
-      "website": "https://example.com/magnolia-claims-group",
-      "founded_year": 2015,
-      "headquarters_city": "Jackson",
-      "headquarters_state": "MS",
-      "levels_of_care": [
-        "adolescent",
-        "dual_diagnosis",
-        "residential",
-        "php"
-      ],
-      "services": [
-        "claims_submission",
-        "denial_management",
-        "payment_posting",
-        "credentialing",
-        "eligibility",
-        "prior_auth",
-        "utilization_review_support",
-        "reporting"
-      ],
-      "emrs": [
-        "kipu",
+        "alleva",
+        "bestnotes",
         "other"
       ],
       "states": [
-        "MS",
-        "LA",
         "AL",
+        "AK",
+        "AZ",
+        "AR",
+        "CA",
+        "CO",
+        "CT",
+        "DE",
+        "DC",
+        "FL",
+        "GA",
+        "HI",
+        "ID",
+        "IL",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "NC",
+        "ND",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "SD",
         "TN",
-        "AR"
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "WA",
+        "WV",
+        "WI",
+        "WY"
       ],
-      "nationwide": false,
+      "nationwide": true,
       "pricing": {
-        "model": "hybrid",
-        "fee_percent_min": 4.5,
-        "fee_percent_max": 6,
-        "monthly_flat_usd": 1800,
+        "model": "percent_of_collections",
+        "fee_percent_min": null,
+        "fee_percent_max": null,
+        "monthly_flat_usd": null,
         "per_claim_usd": null,
-        "monthly_minimum_usd": 2200,
-        "setup_fee_usd": 500,
-        "notes": "Sample hybrid aimed at Medicaid authorization work plus a modest collections percent."
+        "monthly_minimum_usd": null,
+        "setup_fee_usd": null,
+        "notes": "Tiered pricing based on revenue; the more the client collects, the less it pays. Percentage not publicly disclosed."
       },
-      "facility_sizes": [
-        "small",
-        "medium"
-      ],
+      "facility_sizes": [],
       "monthly_claim_volume": {
-        "min": 150,
-        "max": 1500
+        "min": null,
+        "max": null
       },
       "payer_mix_supported": [
-        "medicaid",
         "commercial",
-        "medicare"
+        "medicaid"
       ],
-      "pain_points_addressed": [
-        "payer_mix_complexity",
-        "denials",
-        "credentialing",
-        "staffing"
-      ],
+      "pain_points_addressed": [],
       "metrics": {
         "collection_rate_pct": {
-          "value": 89.5,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "denial_rate_pct": {
-          "value": 11.2,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "days_in_ar": {
-          "value": 42,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "first_pass_acceptance_pct": {
-          "value": 86,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
@@ -505,86 +682,234 @@
         }
       },
       "contract": {
-        "termination_notice_days": 60,
-        "auto_renew": true,
-        "auto_renew_term_months": 12,
-        "tail_fees": "Sample terms collect the hybrid fee on Medicaid claims pending at exit for up to 60 days.",
-        "data_ownership": "Sample terms keep authorization logs with the facility; the vendor may retain copies required by Medicaid audit rules.",
-        "data_export_format": "CSV",
-        "exclusivity": false,
-        "red_flags": [
-          "Annual auto-renewal",
-          "Tail fees on pending Medicaid claims"
-        ]
+        "termination_notice_days": null,
+        "auto_renew": null,
+        "auto_renew_term_months": null,
+        "tail_fees": null,
+        "data_ownership": null,
+        "data_export_format": null,
+        "exclusivity": null,
+        "red_flags": []
       },
-      "reviews": [
-        {
-          "id": "magnolia-r1",
-          "facility_label": "Adolescent residential campus (sample)",
-          "level_of_care": "adolescent",
-          "rating": 4,
-          "title": "Authorization follow-up was consistent",
-          "body": "Sample review for layout only. A fictional campus said prior-auth aging reports arrived twice a week. Not a verified facility review.",
-          "verified": false,
-          "verified_by": null,
-          "verified_date": null,
-          "submitted_month": "2026-03"
-        }
+      "reviews": [],
+      "source_urls": [
+        "https://integritybillingco.com/",
+        "https://integritybillingco.com/services/",
+        "https://integritybillingco.com/services/mental-health-billing/",
+        "https://integritybillingco.com/about-us/"
       ],
-      "last_updated": "2026-12-01"
+      "last_updated": "2026-12-20"
     },
     {
-      "slug": "northline-billing",
-      "name": "Northline Billing Co.",
-      "sample": true,
+      "slug": "prrs",
+      "name": "PRRS (Professional Revenue Recovery Solutions, Inc.)",
+      "sample": false,
       "tier": "standard",
       "verified": false,
-      "tagline": "Flat-fee billing for MAT clinics and outpatient groups",
-      "summary": "ILLUSTRATIVE SAMPLE. Northline Billing Co. is a fictional standard listing for medication-assisted treatment and outpatient practices. It demonstrates flat monthly pricing, BestNotes and Credible support, and a smaller claim-volume band. Not a live vendor and not verified.\n",
-      "website": "https://example.com/northline-billing",
-      "founded_year": 2018,
-      "headquarters_city": "Austin",
-      "headquarters_state": "TX",
+      "tagline": "Revenue cycle partner built only for behavioral health and SUD facilities",
+      "summary": "PRRS is a revenue cycle management firm built only for behavioral health and substance use treatment facilities. Its services include verification of benefits, utilization review, billing and collections, contracting and credentialing, audits and clinical reviews, and an out-of-network additional payments program. It is based in Sunrise, Florida, and lists work inside EHRs including Kipu, Alleva, Sunwave Lightning Step, and BestNotes.",
+      "website": "https://revenuerecoverysolutions.com/",
+      "founded_year": null,
+      "headquarters_city": "Sunrise",
+      "headquarters_state": "FL",
       "levels_of_care": [
-        "mat",
+        "detox",
+        "residential",
+        "php",
+        "iop",
         "outpatient",
-        "iop"
+        "adolescent",
+        "dual_diagnosis"
       ],
       "services": [
-        "claims_submission",
-        "payment_posting",
         "eligibility",
-        "patient_billing",
+        "utilization_review_support",
+        "claims_submission",
+        "denial_management",
         "reporting",
+        "credentialing",
+        "payment_posting"
+      ],
+      "emrs": [
+        "kipu",
+        "alleva",
+        "sunwave",
+        "lightning_step",
+        "bestnotes",
+        "other"
+      ],
+      "states": [],
+      "nationwide": null,
+      "pricing": {
+        "model": null,
+        "fee_percent_min": null,
+        "fee_percent_max": null,
+        "monthly_flat_usd": null,
+        "per_claim_usd": null,
+        "monthly_minimum_usd": null,
+        "setup_fee_usd": null,
+        "notes": "Not publicly disclosed on the official website."
+      },
+      "facility_sizes": [],
+      "monthly_claim_volume": {
+        "min": null,
+        "max": null
+      },
+      "payer_mix_supported": [
+        "commercial",
+        "medicare",
+        "medicaid"
+      ],
+      "pain_points_addressed": [],
+      "metrics": {
+        "collection_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "denial_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "days_in_ar": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "first_pass_acceptance_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        }
+      },
+      "contract": {
+        "termination_notice_days": null,
+        "auto_renew": null,
+        "auto_renew_term_months": null,
+        "tail_fees": null,
+        "data_ownership": null,
+        "data_export_format": null,
+        "exclusivity": null,
+        "red_flags": []
+      },
+      "reviews": [],
+      "source_urls": [
+        "https://revenuerecoverysolutions.com/",
+        "https://revenuerecoverysolutions.com/about",
+        "https://revenuerecoverysolutions.com/integrations"
+      ],
+      "last_updated": "2026-12-20"
+    },
+    {
+      "slug": "revenant-care",
+      "name": "Revenant Care",
+      "sample": false,
+      "tier": "standard",
+      "verified": false,
+      "tagline": "Specialty-aware RCM for behavioral health, ABA and SUD providers",
+      "summary": "Revenant Care offers revenue cycle management for behavioral health, ABA, SUD, and physician groups, with a dedicated substance abuse billing service. For SUD it bills detox, residential, PHP, IOP, and outpatient care and handles verification of benefits, concurrent utilization review, denials and appeals. It lists Claymont, Delaware, says it serves all 50 states, and says account managers are US-based while production runs offshore.",
+      "website": "https://revenantcare.com/",
+      "founded_year": 2012,
+      "headquarters_city": "Claymont",
+      "headquarters_state": "DE",
+      "levels_of_care": [
+        "detox",
+        "residential",
+        "php",
+        "iop",
+        "outpatient",
+        "mat"
+      ],
+      "services": [
+        "eligibility",
+        "prior_auth",
+        "utilization_review_support",
+        "claims_submission",
+        "denial_management",
         "ehr_integration"
       ],
       "emrs": [
-        "bestnotes",
-        "credible"
+        "kipu",
+        "eclinicalworks",
+        "other"
       ],
       "states": [
-        "TX",
+        "AL",
+        "AK",
+        "AZ",
+        "AR",
+        "CA",
+        "CO",
+        "CT",
+        "DE",
+        "DC",
+        "FL",
+        "GA",
+        "HI",
+        "ID",
+        "IL",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "NC",
+        "ND",
+        "OH",
         "OK",
-        "NM"
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "WA",
+        "WV",
+        "WI",
+        "WY"
       ],
-      "nationwide": false,
+      "nationwide": true,
       "pricing": {
-        "model": "flat_monthly",
-        "fee_percent_min": null,
-        "fee_percent_max": null,
-        "monthly_flat_usd": 2800,
+        "model": "percent_of_collections",
+        "fee_percent_min": 4,
+        "fee_percent_max": 8,
+        "monthly_flat_usd": null,
         "per_claim_usd": null,
-        "monthly_minimum_usd": 2800,
-        "setup_fee_usd": 750,
-        "notes": "Sample flat monthly fee covering a stated claim cap. Additional claims billed separately in this illustration."
+        "monthly_minimum_usd": null,
+        "setup_fee_usd": null,
+        "notes": "Published homepage pricing: 4-8% of net collections depending on provider count; no setup fees, no long-term contracts."
       },
-      "facility_sizes": [
-        "small",
-        "medium"
-      ],
+      "facility_sizes": [],
       "monthly_claim_volume": {
-        "min": 80,
-        "max": 700
+        "min": null,
+        "max": null
       },
       "payer_mix_supported": [
         "commercial",
@@ -592,35 +917,227 @@
         "medicare",
         "cash"
       ],
-      "pain_points_addressed": [
-        "staffing",
-        "reporting",
-        "slow_collections"
-      ],
+      "pain_points_addressed": [],
       "metrics": {
         "collection_rate_pct": {
-          "value": 90.4,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "denial_rate_pct": {
-          "value": 9.6,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "days_in_ar": {
-          "value": 38,
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
           "verified_date": null
         },
         "first_pass_acceptance_pct": {
-          "value": 88,
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        }
+      },
+      "contract": {
+        "termination_notice_days": null,
+        "auto_renew": null,
+        "auto_renew_term_months": null,
+        "tail_fees": null,
+        "data_ownership": null,
+        "data_export_format": null,
+        "exclusivity": null,
+        "red_flags": []
+      },
+      "reviews": [],
+      "source_urls": [
+        "https://revenantcare.com/",
+        "https://revenantcare.com/substance-abuse-billing-services/"
+      ],
+      "last_updated": "2026-12-20"
+    },
+    {
+      "slug": "revenue-logic",
+      "name": "Revenue Logic",
+      "sample": false,
+      "tier": "standard",
+      "verified": false,
+      "tagline": "Behavioral-health-exclusive revenue cycle partner for treatment centers",
+      "summary": "Revenue Logic is a behavioral-health-exclusive revenue cycle management company founded in 2023 for addiction treatment centers, mental health providers, and dual-diagnosis programs. It provides verification of benefits with its PayerLenz reimbursement benchmarking, utilization review, claims submission and follow-up, denial management, and payor contracting. It is based in the Las Vegas metro area, Nevada, and prices as a percentage of collections without publishing a rate.",
+      "website": "https://revenuelogic.io/",
+      "founded_year": 2023,
+      "headquarters_city": null,
+      "headquarters_state": "NV",
+      "levels_of_care": [
+        "detox",
+        "residential",
+        "php",
+        "iop",
+        "outpatient",
+        "mat",
+        "dual_diagnosis"
+      ],
+      "services": [
+        "eligibility",
+        "prior_auth",
+        "utilization_review_support",
+        "claims_submission",
+        "payment_posting",
+        "denial_management",
+        "reporting",
+        "credentialing"
+      ],
+      "emrs": [],
+      "states": [],
+      "nationwide": true,
+      "pricing": {
+        "model": "percent_of_collections",
+        "fee_percent_min": null,
+        "fee_percent_max": null,
+        "monthly_flat_usd": null,
+        "per_claim_usd": null,
+        "monthly_minimum_usd": null,
+        "setup_fee_usd": null,
+        "notes": "Percentage of collections, graduated by volume; rate not publicly disclosed."
+      },
+      "facility_sizes": [],
+      "monthly_claim_volume": {
+        "min": null,
+        "max": null
+      },
+      "payer_mix_supported": [],
+      "pain_points_addressed": [],
+      "metrics": {
+        "collection_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "denial_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "days_in_ar": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "first_pass_acceptance_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        }
+      },
+      "contract": {
+        "termination_notice_days": null,
+        "auto_renew": null,
+        "auto_renew_term_months": null,
+        "tail_fees": null,
+        "data_ownership": null,
+        "data_export_format": null,
+        "exclusivity": null,
+        "red_flags": []
+      },
+      "reviews": [],
+      "source_urls": [
+        "https://revenuelogic.io/",
+        "https://revenuelogic.io/about-us/",
+        "https://revenuelogic.io/ai-information/",
+        "https://revenuelogic.io/contact/"
+      ],
+      "last_updated": "2026-12-20"
+    },
+    {
+      "slug": "smart-mb-services",
+      "name": "Smart MB Services (Smart Services LLC)",
+      "sample": false,
+      "tier": "standard",
+      "verified": false,
+      "tagline": "Billing and revenue cycle management for addiction treatment centers",
+      "summary": "Smart MB Services provides medical billing and revenue cycle management for addiction treatment centers across detox, residential, PHP, and IOP. Its services include verification of benefits, utilization review and authorizations, claim submission and coding, follow-up and A/R, denials and appeals, credentialing, and patient statements. It charges a percentage of collections, requires no long-term contract, and allows either party to end the engagement on 30 days' written notice.",
+      "website": "https://smartmbservices.com/",
+      "founded_year": null,
+      "headquarters_city": null,
+      "headquarters_state": "CA",
+      "levels_of_care": [
+        "detox",
+        "residential",
+        "php",
+        "iop"
+      ],
+      "services": [
+        "eligibility",
+        "utilization_review_support",
+        "prior_auth",
+        "claims_submission",
+        "denial_management",
+        "reporting",
+        "credentialing",
+        "payment_posting",
+        "patient_billing"
+      ],
+      "emrs": [],
+      "states": [],
+      "nationwide": null,
+      "pricing": {
+        "model": "percent_of_collections",
+        "fee_percent_min": null,
+        "fee_percent_max": null,
+        "monthly_flat_usd": null,
+        "per_claim_usd": null,
+        "monthly_minimum_usd": null,
+        "setup_fee_usd": null,
+        "notes": "Fee is a percentage of collections; percentage varies and is not published."
+      },
+      "facility_sizes": [],
+      "monthly_claim_volume": {
+        "min": null,
+        "max": null
+      },
+      "payer_mix_supported": [],
+      "pain_points_addressed": [],
+      "metrics": {
+        "collection_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "denial_rate_pct": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "days_in_ar": {
+          "value": null,
+          "source": "vendor_claimed",
+          "verified": false,
+          "verified_by": null,
+          "verified_date": null
+        },
+        "first_pass_acceptance_pct": {
+          "value": null,
           "source": "vendor_claimed",
           "verified": false,
           "verified_by": null,
@@ -629,31 +1146,21 @@
       },
       "contract": {
         "termination_notice_days": 30,
-        "auto_renew": false,
-        "auto_renew_term_months": 0,
-        "tail_fees": "Sample terms include no tail fee if the clinic exports open claims at exit.",
-        "data_ownership": "Sample terms assign claim files and ERA archives to the clinic at termination.",
-        "data_export_format": "CSV",
-        "exclusivity": false,
-        "red_flags": [
-          "Setup fee is non-refundable after kickoff"
-        ]
+        "auto_renew": null,
+        "auto_renew_term_months": null,
+        "tail_fees": "Published: fee applies to collections on claims already submitted and appeals already filed, during the notice period and afterward. No time limit stated.",
+        "data_ownership": null,
+        "data_export_format": null,
+        "exclusivity": null,
+        "red_flags": []
       },
-      "reviews": [
-        {
-          "id": "northline-r1",
-          "facility_label": "Multi-site MAT clinic (sample)",
-          "level_of_care": "mat",
-          "rating": 5,
-          "title": "Predictable monthly invoice",
-          "body": "Sample review for layout only. A fictional clinic liked knowing the billing cost before collections landed. Not a verified facility review.",
-          "verified": false,
-          "verified_by": null,
-          "verified_date": null,
-          "submitted_month": "2026-02"
-        }
+      "reviews": [],
+      "source_urls": [
+        "https://smartmbservices.com/",
+        "https://smartmbservices.com/legal/",
+        "https://smartmbservices.com/privacy/"
       ],
-      "last_updated": "2026-12-01"
+      "last_updated": "2026-12-20"
     }
   ]
 }

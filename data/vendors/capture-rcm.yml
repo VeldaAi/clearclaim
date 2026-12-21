@@ -1,0 +1,145 @@
+slug: capture-rcm
+name: Capture RCM (Capture RCM Operations)
+sample: false
+tier: standard
+verified: false
+tagline: Behavioral health and SUD revenue cycle management at every level of care
+summary: >-
+  Capture RCM provides billing, utilization review, credentialing, and denial management for
+  behavioral health and substance use disorder treatment programs, and says it works only with those
+  programs. It covers detox, residential, PHP, IOP, outpatient, MAT, and dual-diagnosis programs and
+  says it partners with providers in all 50 states. The founder and CEO is Susan Wenner.
+website: https://capturercmoperations.com/
+founded_year: null
+headquarters_city: null
+headquarters_state: null
+levels_of_care:
+  - detox
+  - residential
+  - php
+  - iop
+  - outpatient
+  - mat
+  - dual_diagnosis
+services:
+  - eligibility
+  - utilization_review_support
+  - prior_auth
+  - credentialing
+  - claims_submission
+  - payment_posting
+  - denial_management
+  - reporting
+emrs: []
+states:
+  - AL
+  - AK
+  - AZ
+  - AR
+  - CA
+  - CO
+  - CT
+  - DE
+  - DC
+  - FL
+  - GA
+  - HI
+  - ID
+  - IL
+  - IN
+  - IA
+  - KS
+  - KY
+  - LA
+  - ME
+  - MD
+  - MA
+  - MI
+  - MN
+  - MS
+  - MO
+  - MT
+  - NE
+  - NV
+  - NH
+  - NJ
+  - NM
+  - NY
+  - NC
+  - ND
+  - OH
+  - OK
+  - OR
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VT
+  - VA
+  - WA
+  - WV
+  - WI
+  - WY
+nationwide: true
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported:
+  - commercial
+  - medicare
+  - medicaid
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - https://capturercmoperations.com/
+  - https://capturercmoperations.com/about-us/
+  - https://capturercmoperations.com/about-us/areas-we-serve/
+  - https://capturercmoperations.com/services/billing/substance-use-disorder/
+last_updated: "2026-12-20"

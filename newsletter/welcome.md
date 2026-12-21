@@ -7,7 +7,7 @@ summary: How facility operators can compare behavioral health billing companies 
 
 ClearClaim is an independent comparison directory for treatment facility owners and operators who need a billing partner.
 
-This first note explains how to use the directory, the match questionnaire, and the free toolkit. Every sample vendor on the site is marked as illustrative. Live listings appear only after a human review.
+This first note explains how to use the directory, the match questionnaire, and the free toolkit. The directory lists 10 real behavioral health billing companies sourced from public vendor websites. Metrics and pricing that those sites do not publish are marked “Not publicly disclosed” until vendor-verified.
 
 ## What you can do here
 

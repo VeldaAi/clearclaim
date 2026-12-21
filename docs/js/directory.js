@@ -1,6 +1,9 @@
 import {
   escapeHtml,
   featuredBadge,
+  formatCoverage,
+  formatList,
+  formatLocation,
   label,
   loadJson,
   SITE_BASE,
@@ -22,7 +25,9 @@ const state = {
 };
 
 function uniqueSorted(values) {
-  return [...new Set(values)].sort((a, b) => a.localeCompare(b));
+  return [...new Set(values.filter((value) => value != null && value !== ""))].sort((a, b) =>
+    String(a).localeCompare(String(b))
+  );
 }
 
 function fillSelect(select, values, group) {
@@ -35,11 +40,11 @@ function fillSelect(select, values, group) {
 }
 
 function matchesFilters(vendor) {
-  if (state.level && !vendor.levels_of_care.includes(state.level)) return false;
-  if (state.service && !vendor.services.includes(state.service)) return false;
-  if (state.emr && !vendor.emrs.includes(state.emr)) return false;
-  if (state.state && !vendor.nationwide && !vendor.states.includes(state.state)) return false;
-  if (state.pricing && vendor.pricing.model !== state.pricing) return false;
+  if (state.level && !(vendor.levels_of_care ?? []).includes(state.level)) return false;
+  if (state.service && !(vendor.services ?? []).includes(state.service)) return false;
+  if (state.emr && !(vendor.emrs ?? []).includes(state.emr)) return false;
+  if (state.state && vendor.nationwide !== true && !(vendor.states ?? []).includes(state.state)) return false;
+  if (state.pricing && vendor.pricing?.model !== state.pricing) return false;
   if (state.verifiedOnly && !vendor.verified) return false;
   return true;
 }
@@ -64,19 +69,20 @@ function render() {
 
   list.innerHTML = vendors
     .map((vendor) => {
-      const levels = vendor.levels_of_care.map((item) => label("level_of_care", item)).join(" · ");
+      const levels = formatList(vendor.levels_of_care, "level_of_care");
       return `<article class="vendor-card">
         <div class="card-top">
           <h2><a href="vendor.html?slug=${encodeURIComponent(vendor.slug)}">${escapeHtml(vendor.name)}</a></h2>
           <div class="badge-row">${featuredBadge(vendor)}${sampleBadge(vendor)}${verifiedBadge(vendor)}</div>
         </div>
+        <p class="muted">${escapeHtml(formatLocation(vendor))}</p>
         <p class="tagline">${escapeHtml(vendor.tagline)}</p>
         <p>${escapeHtml(vendor.summary)}</p>
         <dl class="meta-grid">
           <div><dt>Levels of care</dt><dd>${escapeHtml(levels)}</dd></div>
           <div><dt>Pricing</dt><dd>${escapeHtml(pricingSummary(vendor))}</dd></div>
-          <div><dt>EMRs</dt><dd>${escapeHtml(vendor.emrs.map((item) => label("emr", item)).join(", "))}</dd></div>
-          <div><dt>Coverage</dt><dd>${vendor.nationwide ? "Nationwide" : escapeHtml(vendor.states.join(", "))}</dd></div>
+          <div><dt>EMRs</dt><dd>${escapeHtml(formatList(vendor.emrs, "emr"))}</dd></div>
+          <div><dt>Coverage</dt><dd>${escapeHtml(formatCoverage(vendor))}</dd></div>
         </dl>
         <div class="card-actions">
           <a class="button" href="vendor.html?slug=${encodeURIComponent(vendor.slug)}">View profile</a>
@@ -112,15 +118,15 @@ async function init() {
     state.vendors = payload.vendors ?? [];
     if (window.Fuse) {
       state.fuse = new window.Fuse(state.vendors, {
-        keys: ["name", "tagline", "summary", "headquarters_city", "emrs", "states", "levels_of_care"],
+        keys: ["name", "tagline", "summary", "headquarters_city", "headquarters_state", "emrs", "states", "levels_of_care"],
         threshold: 0.35,
       });
     }
-    fillSelect(document.getElementById("filter-level"), uniqueSorted(state.vendors.flatMap((v) => v.levels_of_care)), "level_of_care");
-    fillSelect(document.getElementById("filter-service"), uniqueSorted(state.vendors.flatMap((v) => v.services)), "service");
-    fillSelect(document.getElementById("filter-emr"), uniqueSorted(state.vendors.flatMap((v) => v.emrs)), "emr");
-    fillSelect(document.getElementById("filter-state"), uniqueSorted(state.vendors.flatMap((v) => v.states)));
-    fillSelect(document.getElementById("filter-pricing"), uniqueSorted(state.vendors.map((v) => v.pricing.model)), "pricing");
+    fillSelect(document.getElementById("filter-level"), uniqueSorted(state.vendors.flatMap((v) => v.levels_of_care ?? [])), "level_of_care");
+    fillSelect(document.getElementById("filter-service"), uniqueSorted(state.vendors.flatMap((v) => v.services ?? [])), "service");
+    fillSelect(document.getElementById("filter-emr"), uniqueSorted(state.vendors.flatMap((v) => v.emrs ?? [])), "emr");
+    fillSelect(document.getElementById("filter-state"), uniqueSorted(state.vendors.flatMap((v) => v.states ?? [])));
+    fillSelect(document.getElementById("filter-pricing"), uniqueSorted(state.vendors.map((v) => v.pricing?.model)), "pricing");
     injectJsonLd(state.vendors);
     render();
     status.hidden = true;
