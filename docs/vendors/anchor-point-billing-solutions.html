@@ -33,14 +33,14 @@
           <em>Compare billing partners with confidence.</em>
         </span>
       </a>
-      <nav class="nav" aria-label="Primary">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
         <a href="../index.html">Directory</a>
-        <a href="../match.html">Match</a>
         <a href="../compare.html">Compare</a>
+        <a href="../match.html">Match</a>
         <a href="../tools/index.html">Free Tools</a>
-        <a href="../for-vendors/index.html">For Billing Companies</a>
-        <a href="../methodology.html">Methodology</a>
-        <a href="../newsletter/index.html">Newsletter</a>
+        <a href="../faq.html">FAQ</a>
+        <a class="nav-cta" href="../for-vendors/index.html">For Billing Companies</a>
       </nav>
     </div>
   </header>
@@ -64,7 +64,7 @@
         <div><dt>Founded</dt><dd>2015</dd></div>
         <div><dt>Headquarters</dt><dd>United States</dd></div>
         <div><dt>Levels of care</dt><dd>Not publicly disclosed</dd></div>
-        <div><dt>Services</dt><dd>Eligibility, Claims submission, Patient billing, Payment posting, Reporting</dd></div>
+        <div><dt>Services</dt><dd>Eligibility / VOB (Insurance Verification), Claims submission, Patient billing, Payment posting, Reporting</dd></div>
         <div><dt>EMRs</dt><dd>Not publicly disclosed</dd></div>
         <div><dt>States</dt><dd>Nationwide</dd></div>
         <div><dt>Pricing</dt><dd>Percent of collections (rate not publicly disclosed). Published: charges a percentage on receivables from insurance, copays and co-insurance ('If you don't get paid, we don't get paid'); percentage not published. Start-up fee exists (amount not published); annual renewal fee under $200.</dd></div>
@@ -95,8 +95,8 @@
       <h2>Contract red-flag summary</h2>
       <dl class="meta-grid">
         <div><dt>Termination notice</dt><dd>Not publicly disclosed</dd></div>
-        <div><dt>Auto-renew</dt><dd>Not publicly disclosed</dd></div>
-        <div><dt>Tail fees</dt><dd>Not publicly disclosed</dd></div>
+        <div><dt>Auto-renew <span class="term-help">(contract continues unless you cancel)</span></dt><dd>Not publicly disclosed</dd></div>
+        <div><dt>Tail fees <span class="term-help">(charges that can continue after you leave)</span></dt><dd>Not publicly disclosed</dd></div>
         <div><dt>Data ownership</dt><dd>Not publicly disclosed</dd></div>
         <div><dt>Export format</dt><dd>Not publicly disclosed</dd></div>
         <div><dt>Exclusivity</dt><dd>Not publicly disclosed</dd></div>
@@ -118,24 +118,50 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="../index.html">Directory</a>
-        <a href="../match.html">Match</a>
-        <a href="../compare.html">Compare</a>
-        <a href="../tools/index.html">Free Tools</a>
-        <a href="../calculator.html">Calculator</a>
-        <a href="../toolkit.html">Toolkit</a>
-        <a href="../emr/index.html">EMR pages</a>
-        <a href="../levels/index.html">Levels of care</a>
-        <a href="../states/index.html">States</a>
-        <a href="../for-vendors/index.html">For Billing Companies</a>
-        <a href="../benchmarks.html">Benchmarks</a>
-        <a href="../methodology.html">Methodology</a>
-        <a href="../newsletter/index.html">Newsletter</a>
-      </nav>
+      <div class="footer-brand">
+        <strong>ClearClaim</strong>
+        <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+      </div>
+      <div class="footer-cols">
+        <nav class="footer-nav" aria-label="Directory">
+          <h2>Directory</h2>
+          <a href="../index.html">Directory</a>
+          <a href="../match.html">Match</a>
+          <a href="../compare.html">Compare</a>
+          <a href="../emr/index.html">EMR pages</a>
+          <a href="../levels/index.html">Levels of care</a>
+          <a href="../states/index.html">States</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Tools">
+          <h2>Tools</h2>
+          <a href="../tools/index.html">Free Tools</a>
+          <a href="../tools/835-analyzer/index.html">835 ERA analyzer</a>
+          <a href="../tools/denial-codes/index.html">Denial codes</a>
+          <a href="../tools/hcpcs-codes/index.html">HCPCS codes</a>
+          <a href="../tools/contract-grader/index.html">Contract grader</a>
+          <a href="../tools/rfp-generator/index.html">RFP generator</a>
+          <a href="../calculator.html">Calculator</a>
+          <a href="../toolkit.html">Toolkit</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Resources">
+          <h2>Resources</h2>
+          <a href="../faq.html">FAQ</a>
+          <a href="../methodology.html">Methodology</a>
+          <a href="../benchmarks.html">Benchmarks</a>
+          <a href="../newsletter/index.html">Newsletter</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Legal">
+          <h2>Legal</h2>
+          <a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Service</a>
+          <a href="../faq.html">FAQ</a>
+          <a href="../methodology.html">Methodology</a>
+          <a href="../for-vendors/index.html">For Billing Companies</a>
+        </nav>
+      </div>
     </div>
   </footer>
+  <script src="../js/nav.js" defer></script>
   
 </body>
 </html>

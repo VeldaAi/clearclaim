@@ -32,41 +32,64 @@
           <em>Compare billing partners with confidence.</em>
         </span>
       </a>
-      <nav class="nav" aria-label="Primary">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
         <a href="./index.html" aria-current="page">Directory</a>
-        <a href="./match.html">Match</a>
         <a href="./compare.html">Compare</a>
+        <a href="./match.html">Match</a>
         <a href="./tools/index.html">Free Tools</a>
-        <a href="./for-vendors/index.html">For Billing Companies</a>
-        <a href="./methodology.html">Methodology</a>
-        <a href="./newsletter/index.html">Newsletter</a>
+        <a href="./faq.html">FAQ</a>
+        <a class="nav-cta" href="./for-vendors/index.html">For Billing Companies</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero wrap hero-grid">
-      <div>
-        <p class="eyebrow">Behavioral health billing directory</p>
-        <h1>Compare billing partners with confidence.</h1>
-        <p class="lede">ClearClaim helps treatment facility owners and operators review billing companies by level of care, EMR, state, pricing, and contract terms. The directory currently lists 35 real behavioral health billing companies sourced from public vendor websites. Metrics and pricing that those sites do not publish are marked “Not publicly disclosed” until vendor-verified. Paid Featured Partner placement never changes match scores.</p>
-      </div>
-      <aside class="panel">
-        <p class="eyebrow">Start here</p>
-        <p>Answer six operational questions and get a ranked shortlist with plain-English fit reasons.</p>
-        <p><a class="button" href="./match.html">Open the match questionnaire</a></p>
-        <p><a href="./tools/index.html">Open free weekly tools</a></p>
-        <p><a href="./tools/835-analyzer/index.html">Analyze an 835 remittance</a></p>
-      </aside>
+    <section class="hero wrap">
+      <p class="eyebrow">For clinic owners and operators</p>
+      <h1>Find a billing company that fits your clinic.</h1>
+      <p class="lede">ClearClaim helps treatment centers compare behavioral health billing partners by EMR, level of care, and contract terms — free for clinics, with no patient information required.</p>
+      <p class="hero-actions">
+        <a class="button" href="#directory">Find a Billing Company</a>
+        <a class="button button-ghost" href="./tools/index.html">Try Free Clinic Tools</a>
+      </p>
+      <p class="trust-line">The directory currently lists 35 real behavioral health billing companies sourced from public vendor websites. Metrics and pricing that those sites do not publish are marked “Not publicly disclosed” until vendor-verified. Paid Featured Partner placement never changes match scores.</p>
     </section>
 
-    <section class="wrap">
-      <p class="eyebrow">Operator tools</p>
+    <section class="wrap section-block" aria-labelledby="how-heading">
+      <p class="eyebrow">Simple path</p>
+      <h2 id="how-heading">How ClearClaim Works in 3 Steps</h2>
+      <div class="steps">
+        <article class="step-card">
+          <span class="step-num">1</span>
+          <strong>Filter by your EMR &amp; care level</strong>
+          <p class="muted">Search the directory or answer a short Match questionnaire. EMR means your clinic’s electronic medical record.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">2</span>
+          <strong>Compare side-by-side or run a free checkup</strong>
+          <p class="muted">Line up vendors, or use a free tool such as the 835 ERA (Payer Remittance File) analyzer.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">3</span>
+          <strong>Request a direct intro — free for clinics</strong>
+          <p class="muted">Email a business intro with no patient names, dates of birth, or member IDs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section-block">
+      <p class="eyebrow">Plain-English billing terms</p>
+      <p class="jargon-note">You do not need to memorize acronyms. <strong>VOB</strong> (Insurance Verification) checks coverage. <strong>UR</strong> (Utilization Review) is the payer’s medical-necessity check. <strong>835 ERA</strong> (Payer Remittance File) is the payment report. <strong>CARC</strong> (Denial Reason Codes) explain why a claim was adjusted. <strong>HCPCS</strong> codes are billing procedure codes. A <strong>tail fee</strong> can continue after you leave a vendor. <strong>Auto-renew</strong> means the contract continues unless you cancel.</p>
+    </section>
+
+    <section class="wrap section-block">
+      <p class="eyebrow">Free clinic tools</p>
       <h2>Bring remits, leakage, and vendor packets to the next meeting</h2>
       <div class="feature-grid">
         <article class="note-card">
           <h2><a href="./tools/835-analyzer/index.html">835 ERA payment-file analyzer</a></h2>
-          <p>Drop a remittance and see billed, paid, CARC denials, and payer scorecards. 100% browser-only. Zero files or PHI are uploaded.</p>
+          <p>Drop a remittance and see billed, paid, CARC (Denial Reason Codes) denials, and payer scorecards. 100% browser-only. Zero files or PHI are uploaded.</p>
         </article>
         <article class="note-card">
           <h2><a href="./calculator.html">Revenue leakage self-audit</a></h2>
@@ -78,12 +101,12 @@
         </article>
         <article class="note-card">
           <h2><a href="./tools/denial-codes/index.html">Denial-code appeal playbooks</a></h2>
-          <p>Open original ClearClaim notes for high-frequency behavioral health CARCs, including the codes the 835 analyzer flags.</p>
+          <p>Open original ClearClaim notes for high-frequency behavioral health CARCs (Denial Reason Codes), including the codes the 835 analyzer flags.</p>
         </article>
       </div>
     </section>
 
-    <section class="wrap">
+    <section class="wrap section-block">
       <p class="eyebrow">Browse by fit</p>
       <div class="chip-row">
         <a href="./emr/kipu.html">Kipu</a>
@@ -107,7 +130,10 @@
       </div>
     </section>
 
-    <section class="wrap">
+    <section class="wrap" id="directory">
+      <p class="eyebrow">Directory</p>
+      <h2>Filter billing companies</h2>
+      <p class="muted">Use the filters below. Service options include eligibility checks, often called VOB (Insurance Verification), and UR (Utilization Review) support.</p>
       <form class="toolbar filters" id="filters" role="search">
         <label>Search
           <input id="search" type="search" name="q" placeholder="Name, EMR, city, or level of care">
@@ -116,9 +142,11 @@
           <select id="filter-level"><option value="">All levels</option></select>
         </label>
         <label>Service
+          <span class="field-help">Includes VOB (Insurance Verification) and UR (Utilization Review) support</span>
           <select id="filter-service"><option value="">All services</option></select>
         </label>
         <label>EMR
+          <span class="field-help">Your clinic’s electronic medical record</span>
           <select id="filter-emr"><option value="">All EMRs</option></select>
         </label>
         <label>State
@@ -137,25 +165,51 @@
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="./index.html">Directory</a>
-        <a href="./match.html">Match</a>
-        <a href="./compare.html">Compare</a>
-        <a href="./tools/index.html">Free Tools</a>
-        <a href="./calculator.html">Calculator</a>
-        <a href="./toolkit.html">Toolkit</a>
-        <a href="./emr/index.html">EMR pages</a>
-        <a href="./levels/index.html">Levels of care</a>
-        <a href="./states/index.html">States</a>
-        <a href="./for-vendors/index.html">For Billing Companies</a>
-        <a href="./benchmarks.html">Benchmarks</a>
-        <a href="./methodology.html">Methodology</a>
-        <a href="./newsletter/index.html">Newsletter</a>
-      </nav>
+      <div class="footer-brand">
+        <strong>ClearClaim</strong>
+        <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+      </div>
+      <div class="footer-cols">
+        <nav class="footer-nav" aria-label="Directory">
+          <h2>Directory</h2>
+          <a href="./index.html">Directory</a>
+          <a href="./match.html">Match</a>
+          <a href="./compare.html">Compare</a>
+          <a href="./emr/index.html">EMR pages</a>
+          <a href="./levels/index.html">Levels of care</a>
+          <a href="./states/index.html">States</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Tools">
+          <h2>Tools</h2>
+          <a href="./tools/index.html">Free Tools</a>
+          <a href="./tools/835-analyzer/index.html">835 ERA analyzer</a>
+          <a href="./tools/denial-codes/index.html">Denial codes</a>
+          <a href="./tools/hcpcs-codes/index.html">HCPCS codes</a>
+          <a href="./tools/contract-grader/index.html">Contract grader</a>
+          <a href="./tools/rfp-generator/index.html">RFP generator</a>
+          <a href="./calculator.html">Calculator</a>
+          <a href="./toolkit.html">Toolkit</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Resources">
+          <h2>Resources</h2>
+          <a href="./faq.html">FAQ</a>
+          <a href="./methodology.html">Methodology</a>
+          <a href="./benchmarks.html">Benchmarks</a>
+          <a href="./newsletter/index.html">Newsletter</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Legal">
+          <h2>Legal</h2>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./faq.html">FAQ</a>
+          <a href="./methodology.html">Methodology</a>
+          <a href="./for-vendors/index.html">For Billing Companies</a>
+        </nav>
+      </div>
     </div>
   </footer>
   <script src="./js/fuse.min.js"></script>
   <script type="module" src="./js/directory.js"></script>
+  <script src="./js/nav.js" defer></script>
 </body>
 </html>

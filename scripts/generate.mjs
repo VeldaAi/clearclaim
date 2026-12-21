@@ -9,6 +9,7 @@ import {
   itemListJsonLd,
   pageShell,
 } from "./lib/html.mjs";
+import { generateLegalPages } from "./legal.mjs";
 import {
   featuredBadge,
   formatAutoRenew,
@@ -236,8 +237,8 @@ function renderVendorBody(vendor, base, landings) {
       <h2>Contract red-flag summary</h2>
       <dl class="meta-grid">
         <div><dt>Termination notice</dt><dd>${escapeHtml(formatNoticeDays(vendor.contract?.termination_notice_days))}</dd></div>
-        <div><dt>Auto-renew</dt><dd>${escapeHtml(formatAutoRenew(vendor.contract))}</dd></div>
-        <div><dt>Tail fees</dt><dd>${escapeHtml(formatText(vendor.contract?.tail_fees))}</dd></div>
+        <div><dt>Auto-renew <span class="term-help">(contract continues unless you cancel)</span></dt><dd>${escapeHtml(formatAutoRenew(vendor.contract))}</dd></div>
+        <div><dt>Tail fees <span class="term-help">(charges that can continue after you leave)</span></dt><dd>${escapeHtml(formatText(vendor.contract?.tail_fees))}</dd></div>
         <div><dt>Data ownership</dt><dd>${escapeHtml(formatText(vendor.contract?.data_ownership))}</dd></div>
         <div><dt>Export format</dt><dd>${escapeHtml(formatText(vendor.contract?.data_export_format))}</dd></div>
         <div><dt>Exclusivity</dt><dd>${escapeHtml(formatExclusivity(vendor.contract?.exclusivity))}</dd></div>
@@ -512,7 +513,7 @@ function generateLandingPages(vendors, landings) {
       ])}
         <p class="eyebrow">Programmatic directory</p>
         <h1>Billing companies by level of care</h1>
-        <p class="lede">Each page lists vendors whose public profile names that level of care, plus the UR, VOB, and coding issues that level creates.</p>
+        <p class="lede">Each page lists vendors whose public profile names that level of care, plus the UR (Utilization Review), VOB (Insurance Verification), and coding issues that level creates.</p>
         <ul>${landings.levels
           .map((item) => `<li><a href="./${item.slug}.html">${escapeHtml(item.name)} billing companies</a></li>`)
           .join("")}</ul>`,
@@ -634,14 +635,14 @@ function generateLandingPages(vendors, landings) {
 function writeOgAssets() {
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ClearClaim behavioral health billing directory">
-  <rect width="1200" height="630" fill="#f4efe4"/>
-  <rect x="0" y="0" width="24" height="630" fill="#0f5f5c"/>
-  <rect x="72" y="72" width="88" height="88" fill="#0f5f5c"/>
-  <text x="116" y="132" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#f7f1e4">Cc</text>
-  <text x="180" y="128" font-family="Georgia, serif" font-size="54" fill="#1c2430">ClearClaim</text>
-  <text x="72" y="250" font-family="Georgia, serif" font-size="48" fill="#1c2430">Behavioral health billing directory</text>
-  <text x="72" y="320" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#3d4a5c">Compare billing partners with confidence.</text>
-  <text x="72" y="520" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#0f5f5c">clearclaim.velda.ai</text>
+  <rect width="1200" height="630" fill="#f8fafc"/>
+  <rect x="0" y="0" width="24" height="630" fill="#0f766e"/>
+  <rect x="72" y="72" width="88" height="88" rx="16" fill="#0f766e"/>
+  <text x="116" y="132" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="42" fill="#ffffff">Cc</text>
+  <text x="180" y="128" font-family="Helvetica, Arial, sans-serif" font-size="54" fill="#0f172a">ClearClaim</text>
+  <text x="72" y="250" font-family="Helvetica, Arial, sans-serif" font-size="48" fill="#0f172a">Behavioral health billing directory</text>
+  <text x="72" y="320" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#334155">Compare billing partners with confidence.</text>
+  <text x="72" y="520" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#0f766e">clearclaim.velda.ai</text>
 </svg>
 `;
   writeSite("assets/og-image.svg", svg);
@@ -653,6 +654,7 @@ export function generateSite(vendors) {
   const landings = readJson("data/landings.json");
   applyVendorCounts(vendors.length);
   writeOgAssets();
+  generateLegalPages(writeSite);
   const pages = [
     ...generateVendorPages(vendors, landings),
     ...generateDenialPages(denialData),

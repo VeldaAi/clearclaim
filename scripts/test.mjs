@@ -43,6 +43,9 @@ const PAGES = [
   "site/emr/index.html",
   "site/levels/index.html",
   "site/states/index.html",
+  "site/privacy.html",
+  "site/terms.html",
+  "site/faq.html",
 ];
 
 const FOOTER = "ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.";
@@ -182,6 +185,12 @@ test("HTML and JS integrity across all pages", () => {
     assert.equal(docsHtml.includes(FOOTER), true, `docs copy of ${page} missing footer`);
     assert.equal(/cdn\.|unpkg\.com|jsdelivr|googleapis\.com/.test(html), false, `${page} has a CDN dependency`);
     assert.equal(html.includes("favicon.svg"), true, `${page} missing favicon`);
+    assert.equal(html.includes('name="viewport"'), true, `${page} missing viewport`);
+    assert.equal(html.includes('class="skip-link"'), true, `${page} missing skip link`);
+    assert.equal(html.includes("nav-toggle"), true, `${page} missing mobile nav toggle`);
+    assert.equal(html.includes("privacy.html"), true, `${page} missing privacy link`);
+    assert.equal(html.includes("terms.html"), true, `${page} missing terms link`);
+    assert.equal(html.includes("faq.html"), true, `${page} missing FAQ link`);
     assert.equal(/patient name|date of birth|ssn|member id/i.test(html) && /<input/i.test(html) && /name="patient/i.test(html), false);
   }
 
@@ -384,6 +393,9 @@ test("generated vendor, tool, and landing pages are static, unique, and crawlabl
     "docs/vendors/capture-rcm.html",
     "docs/vendors/aspen-ridge-medical.html",
     "docs/vendors/new-york-mental-health-billing-service.html",
+    "docs/privacy.html",
+    "docs/terms.html",
+    "docs/faq.html",
   ]) {
     assert.equal(fs.existsSync(path.join(ROOT, page)), true, `missing ${page}`);
     const html = fs.readFileSync(path.join(ROOT, page), "utf8");
@@ -407,6 +419,9 @@ test("generated vendor, tool, and landing pages are static, unique, and crawlabl
     "/states/california.html",
     "/states/michigan.html",
     "/states/new-york.html",
+    "/privacy.html",
+    "/terms.html",
+    "/faq.html",
   ]) {
     assert.equal(sitemap.includes(loc), true, `sitemap missing ${loc}`);
   }
@@ -431,8 +446,62 @@ test("generated vendor, tool, and landing pages are static, unique, and crawlabl
   assert.equal(llms.includes("/vendors/prrs.html"), true);
   assert.equal(llms.includes("/vendors/aspen-ridge-medical.html"), true);
   assert.equal(llms.includes("/vendors/sawgrass-behavioral-resources.html"), true);
+  assert.equal(llms.includes("/privacy.html"), true);
+  assert.equal(llms.includes("/terms.html"), true);
+  assert.equal(llms.includes("/faq.html"), true);
   assert.equal(fs.existsSync(path.join(ROOT, "docs/assets/og-image.png")), true);
   assert.equal(fs.readFileSync(path.join(ROOT, "docs/CNAME"), "utf8").trim(), "clearclaim.velda.ai");
+});
+
+test("privacy, terms, and FAQ pages are generated with required disclosures", () => {
+  const privacy = fs.readFileSync(path.join(ROOT, "docs/privacy.html"), "utf8");
+  const terms = fs.readFileSync(path.join(ROOT, "docs/terms.html"), "utf8");
+  const faq = fs.readFileSync(path.join(ROOT, "docs/faq.html"), "utf8");
+  assert.equal(privacy.includes("https://clearclaim.velda.ai/privacy.html"), true);
+  assert.equal(privacy.includes("No PHI collected"), true);
+  assert.equal(privacy.includes("localStorage"), true);
+  assert.equal(privacy.includes("jason@velda.ai"), true);
+  assert.equal(privacy.includes("December 20, 2026"), true);
+  assert.equal(privacy.includes("Velda AI"), true);
+  assert.equal(terms.includes("https://clearclaim.velda.ai/terms.html"), true);
+  assert.equal(terms.includes("Featured Partner"), true);
+  assert.equal(terms.includes("CMS HCPCS"), true);
+  assert.equal(terms.includes("x12.org"), true);
+  assert.equal(terms.includes("percentage-of-collections"), true);
+  assert.equal(faq.includes("https://clearclaim.velda.ai/faq.html"), true);
+  assert.equal(faq.includes("<details"), true);
+  assert.equal(faq.includes("<summary>"), true);
+  assert.equal(faq.includes('"@type":"FAQPage"'), true);
+  const faqLd = faq.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema.org","@type":"FAQPage"[\s\S]*?)<\/script>/);
+  assert.ok(faqLd, "FAQ page missing FAQPage JSON-LD");
+  const parsed = JSON.parse(faqLd[1]);
+  assert.equal(parsed.mainEntity.length, 12);
+  assert.equal(faq.includes("Is ClearClaim free for treatment centers and clinics?"), true);
+  assert.equal(faq.includes("How does the $499/mo Featured Partner listing work?"), true);
+});
+
+test("homepage and tools include plain-English guidance and mobile chrome", () => {
+  const home = fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8");
+  assert.equal(home.includes("Find a Billing Company"), true);
+  assert.equal(home.includes("Try Free Clinic Tools"), true);
+  assert.equal(home.includes("How ClearClaim Works in 3 Steps"), true);
+  assert.equal(home.includes("VOB (Insurance Verification)"), true);
+  assert.equal(home.includes("835 ERA (Payer Remittance File)"), true);
+  assert.equal(home.includes('id="directory"'), true);
+  for (const page of [
+    "docs/tools/index.html",
+    "docs/tools/835-analyzer/index.html",
+    "docs/tools/denial-codes/index.html",
+    "docs/tools/hcpcs-codes/index.html",
+    "docs/tools/contract-grader/index.html",
+    "docs/tools/rfp-generator/index.html",
+    "docs/calculator.html",
+  ]) {
+    const html = fs.readFileSync(path.join(ROOT, page), "utf8");
+    assert.equal(html.includes("What this does"), true, `${page} missing quick-start callout`);
+    assert.equal(html.includes('class="button"'), true, `${page} missing primary button`);
+  }
+  assert.equal(fs.existsSync(path.join(ROOT, "docs/js/nav.js")), true);
 });
 
 test("featured checkout config falls back to email and tools stay deterministic", () => {
