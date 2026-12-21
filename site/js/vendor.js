@@ -6,6 +6,7 @@ import {
   label,
   loadJson,
   metricBadge,
+  SITE_BASE,
   pricingSummary,
   qs,
   sampleBadge,
@@ -21,6 +22,10 @@ function reviewBadge(review) {
 
 function render(vendor) {
   document.title = `${vendor.name} · ClearClaim`;
+  const canonical = `${SITE_BASE}/vendor.html?slug=${encodeURIComponent(vendor.slug)}`;
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
+  document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonical);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
   const root = document.getElementById("vendor-root");
   const metrics = Object.entries(vendor.metrics)
     .map(([key, metric]) => {

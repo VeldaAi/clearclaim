@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://veldaai.github.io/clearclaim/sitemap.xml
+Sitemap: https://clearclaim.velda.ai/sitemap.xml

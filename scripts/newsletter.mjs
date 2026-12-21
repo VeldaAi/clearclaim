@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT, ensureDir } from "./lib/load.mjs";
+import { SITE_BASE } from "./lib/site.mjs";
 
 function parseFrontMatter(raw) {
   if (!raw.startsWith("---\n")) return { meta: {}, body: raw };
@@ -65,7 +66,8 @@ export function markdownToHtml(markdown) {
   return html.join("\n");
 }
 
-function pageShell({ title, description, body, base = ".." }) {
+function pageShell({ title, description, body, base = "..", canonicalPath }) {
+  const canonical = `${SITE_BASE}${canonicalPath}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,6 +75,11 @@ function pageShell({ title, description, body, base = ".." }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)} · ClearClaim</title>
   <meta name="description" content="${escapeHtml(description)}">
+  <link rel="canonical" href="${canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escapeHtml(title)} · ClearClaim">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="${canonical}">
   <link rel="icon" href="${base}/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${base}/css/styles.css">
   <link rel="alternate" type="application/rss+xml" title="ClearClaim newsletter" href="${base}/feed.xml">
@@ -155,6 +162,7 @@ export function buildNewsletter(siteDir = path.join(ROOT, "site")) {
     pageShell({
       title: "Newsletter",
       description: "ClearClaim notes for treatment facility operators.",
+      canonicalPath: "/newsletter/index.html",
       body: `<p class="eyebrow">Notes for operators</p>
       <h1>ClearClaim newsletter</h1>
       <p>Short, practical notes on comparing behavioral health billing companies. No patient information is collected here.</p>
@@ -168,6 +176,7 @@ export function buildNewsletter(siteDir = path.join(ROOT, "site")) {
       pageShell({
         title: post.title,
         description: post.summary,
+        canonicalPath: `/newsletter/${post.slug}.html`,
         body: `<p class="eyebrow">${escapeHtml(post.date)}</p>
         <h1>${escapeHtml(post.title)}</h1>
         <p class="lede">${escapeHtml(post.summary)}</p>
@@ -181,8 +190,8 @@ export function buildNewsletter(siteDir = path.join(ROOT, "site")) {
     .map(
       (post) => `    <item>
       <title>${escapeHtml(post.title)}</title>
-      <link>https://veldaai.github.io/clearclaim/newsletter/${escapeHtml(post.slug)}.html</link>
-      <guid>https://veldaai.github.io/clearclaim/newsletter/${escapeHtml(post.slug)}.html</guid>
+      <link>${SITE_BASE}/newsletter/${escapeHtml(post.slug)}.html</link>
+      <guid>${SITE_BASE}/newsletter/${escapeHtml(post.slug)}.html</guid>
       <pubDate>${new Date(`${post.date}T12:00:00Z`).toUTCString()}</pubDate>
       <description>${escapeHtml(post.summary)}</description>
     </item>`
@@ -193,7 +202,7 @@ export function buildNewsletter(siteDir = path.join(ROOT, "site")) {
 <rss version="2.0">
   <channel>
     <title>ClearClaim newsletter</title>
-    <link>https://veldaai.github.io/clearclaim/newsletter/</link>
+    <link>${SITE_BASE}/newsletter/</link>
     <description>Independent notes on comparing behavioral health billing companies.</description>
 ${items}
   </channel>

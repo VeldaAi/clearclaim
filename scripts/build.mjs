@@ -5,6 +5,7 @@ import { ROOT, copyDir, loadVendorFiles, rmDirContents, writeJson } from "./lib/
 import { validateScoring, validateVendors } from "./validate.mjs";
 import { buildBenchmarks } from "./benchmarks.mjs";
 import { buildNewsletter } from "./newsletter.mjs";
+import { SITE_BASE, SITE_HOST } from "./lib/site.mjs";
 
 function runValidate() {
   const result = spawnSync(process.execPath, [path.join(ROOT, "scripts/validate.mjs")], {
@@ -52,7 +53,7 @@ function writeDiscoveryFiles() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
   .map(
-    (page) => `  <url><loc>https://veldaai.github.io/clearclaim/${page}</loc></url>`
+    (page) => `  <url><loc>${SITE_BASE}/${page}</loc></url>`
   )
   .join("\n")}
 </urlset>
@@ -60,30 +61,32 @@ ${pages
   const robots = `User-agent: *
 Allow: /
 
-Sitemap: https://veldaai.github.io/clearclaim/sitemap.xml
+Sitemap: ${SITE_BASE}/sitemap.xml
 `;
   const llms = `# ClearClaim
 
 > Independent comparison and matching directory for behavioral health billing companies. Tagline: Compare billing partners with confidence.
 
+Site: ${SITE_BASE}/
+
 ClearClaim helps treatment facility owners and operators compare billing vendors. It is not legal, medical, or financial advice. Do not submit patient information.
 
 ## Key pages
 
-- Directory: /index.html
-- Match questionnaire: /match.html
-- Compare vendors: /compare.html
-- Revenue leakage calculator: /calculator.html
-- Free toolkit: /toolkit.html
-- Benchmarks: /benchmarks.html
-- Methodology: /methodology.html
-- Newsletter: /newsletter/index.html
+- Directory: ${SITE_BASE}/index.html
+- Match questionnaire: ${SITE_BASE}/match.html
+- Compare vendors: ${SITE_BASE}/compare.html
+- Revenue leakage calculator: ${SITE_BASE}/calculator.html
+- Free toolkit: ${SITE_BASE}/toolkit.html
+- Benchmarks: ${SITE_BASE}/benchmarks.html
+- Methodology: ${SITE_BASE}/methodology.html
+- Newsletter: ${SITE_BASE}/newsletter/index.html
 
 ## Data
 
-- Vendor JSON: /data/vendors.json
-- Public scoring config: /data/scoring.json
-- Benchmarks: /data/benchmarks.json
+- Vendor JSON: ${SITE_BASE}/data/vendors.json
+- Public scoring config: ${SITE_BASE}/data/scoring.json
+- Benchmarks: ${SITE_BASE}/data/benchmarks.json
 
 ## Rules
 
@@ -97,7 +100,22 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
     fs.writeFileSync(path.join(ROOT, destRoot, "robots.txt"), robots);
     fs.writeFileSync(path.join(ROOT, destRoot, "llms.txt"), llms);
     fs.writeFileSync(path.join(ROOT, destRoot, ".nojekyll"), "");
+    fs.writeFileSync(path.join(ROOT, destRoot, "CNAME"), `${SITE_HOST}\n`);
   }
+}
+
+function preserveCname() {
+  const docsCname = path.join(ROOT, "docs/CNAME");
+  if (fs.existsSync(docsCname)) {
+    const current = fs.readFileSync(docsCname, "utf8").trim();
+    if (current && current !== SITE_HOST) {
+      console.warn(`docs/CNAME is ${current}; build will keep ${SITE_HOST} as the configured custom domain.`);
+    }
+  }
+  fs.mkdirSync(path.join(ROOT, "site"), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "site/CNAME"), `${SITE_HOST}\n`);
+  fs.mkdirSync(path.join(ROOT, "docs"), { recursive: true });
+  fs.writeFileSync(docsCname, `${SITE_HOST}\n`);
 }
 
 function main() {
@@ -118,11 +136,13 @@ function main() {
   buildNewsletter(path.join(ROOT, "site"));
   copyDataFiles();
 
+  preserveCname();
   rmDirContents("docs");
   copyDir("site", "docs");
   compileVendors();
   copyDataFiles();
   writeDiscoveryFiles();
+  preserveCname();
 
   const fuseSrc = path.join(ROOT, "site/js/fuse.min.js");
   if (!fs.existsSync(fuseSrc)) {

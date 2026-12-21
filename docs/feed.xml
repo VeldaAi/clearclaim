@@ -2,12 +2,12 @@
 <rss version="2.0">
   <channel>
     <title>ClearClaim newsletter</title>
-    <link>https://veldaai.github.io/clearclaim/newsletter/</link>
+    <link>https://clearclaim.velda.ai/newsletter/</link>
     <description>Independent notes on comparing behavioral health billing companies.</description>
     <item>
       <title>Welcome to ClearClaim</title>
-      <link>https://veldaai.github.io/clearclaim/newsletter/welcome.html</link>
-      <guid>https://veldaai.github.io/clearclaim/newsletter/welcome.html</guid>
+      <link>https://clearclaim.velda.ai/newsletter/welcome.html</link>
+      <guid>https://clearclaim.velda.ai/newsletter/welcome.html</guid>
       <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
       <description>How facility operators can compare behavioral health billing companies without sharing patient information.</description>
     </item>

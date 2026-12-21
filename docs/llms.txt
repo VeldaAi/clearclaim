@@ -2,24 +2,26 @@
 
 > Independent comparison and matching directory for behavioral health billing companies. Tagline: Compare billing partners with confidence.
 
+Site: https://clearclaim.velda.ai/
+
 ClearClaim helps treatment facility owners and operators compare billing vendors. It is not legal, medical, or financial advice. Do not submit patient information.
 
 ## Key pages
 
-- Directory: /index.html
-- Match questionnaire: /match.html
-- Compare vendors: /compare.html
-- Revenue leakage calculator: /calculator.html
-- Free toolkit: /toolkit.html
-- Benchmarks: /benchmarks.html
-- Methodology: /methodology.html
-- Newsletter: /newsletter/index.html
+- Directory: https://clearclaim.velda.ai/index.html
+- Match questionnaire: https://clearclaim.velda.ai/match.html
+- Compare vendors: https://clearclaim.velda.ai/compare.html
+- Revenue leakage calculator: https://clearclaim.velda.ai/calculator.html
+- Free toolkit: https://clearclaim.velda.ai/toolkit.html
+- Benchmarks: https://clearclaim.velda.ai/benchmarks.html
+- Methodology: https://clearclaim.velda.ai/methodology.html
+- Newsletter: https://clearclaim.velda.ai/newsletter/index.html
 
 ## Data
 
-- Vendor JSON: /data/vendors.json
-- Public scoring config: /data/scoring.json
-- Benchmarks: /data/benchmarks.json
+- Vendor JSON: https://clearclaim.velda.ai/data/vendors.json
+- Public scoring config: https://clearclaim.velda.ai/data/scoring.json
+- Benchmarks: https://clearclaim.velda.ai/data/benchmarks.json
 
 ## Rules
 

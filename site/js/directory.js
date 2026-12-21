@@ -3,6 +3,7 @@ import {
   featuredBadge,
   label,
   loadJson,
+  SITE_BASE,
   pricingSummary,
   sampleBadge,
   verifiedBadge,
@@ -94,7 +95,7 @@ function injectJsonLd(vendors) {
     itemListElement: vendors.map((vendor, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `https://veldaai.github.io/clearclaim/vendor.html?slug=${vendor.slug}`,
+      url: `${SITE_BASE}/vendor.html?slug=${vendor.slug}`,
       name: vendor.name,
     })),
   };

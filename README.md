@@ -18,6 +18,8 @@ python3 -m http.server 4173 --directory site
 
 Open `http://localhost:4173`. The same files are mirrored in `/docs` so GitHub Pages can publish from `main` `/docs`.
 
+The live site is `https://clearclaim.velda.ai`. `docs/CNAME` contains `clearclaim.velda.ai`, and `npm run build` rewrites that file so a clean `/docs` publish keeps the custom domain. Canonical URLs, the sitemap, robots.txt, the newsletter feed, and `llms.txt` all use `https://clearclaim.velda.ai`.
+
 ## Owner guide
 
 ### Approve a vendor pull request
@@ -59,6 +61,8 @@ Open `http://localhost:4173`. The same files are mirrored in `/docs` so GitHub P
 
 - [ ] `npm run validate` passes on the sample YAML
 - [ ] `npm run build` writes `/site/data/vendors.json` and `/docs/data/vendors.json`
+- [ ] `npm run build` preserves `docs/CNAME` as `clearclaim.velda.ai`
+- [ ] Sitemap, robots.txt, feed.xml, and canonical URLs use `https://clearclaim.velda.ai`
 - [ ] `npm test` covers schema pass/fail, YAML→JSON, deterministic matching, benchmark `n >= 5` suppression, and page integrity
 - [ ] Directory search and filters work, including the verified-only toggle
 - [ ] Harbor Revenue Cycle shows the Featured Partner badge
