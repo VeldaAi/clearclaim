@@ -27,14 +27,14 @@
           <em>Compare billing partners with confidence.</em>
         </span>
       </a>
-      <nav class="nav" aria-label="Primary">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
         <a href="../../index.html">Directory</a>
-        <a href="../../match.html">Match</a>
         <a href="../../compare.html">Compare</a>
-        <a href="../index.html" aria-current="page">Free Tools</a>
-        <a href="../../for-vendors/index.html">For Billing Companies</a>
-        <a href="../../methodology.html">Methodology</a>
-        <a href="../../newsletter/index.html">Newsletter</a>
+        <a href="../../match.html">Match</a>
+        <a href="../../tools/index.html" aria-current="page">Free Tools</a>
+        <a href="../../faq.html">FAQ</a>
+        <a class="nav-cta" href="../../for-vendors/index.html">For Billing Companies</a>
       </nav>
     </div>
   </header>
@@ -44,6 +44,10 @@
       <h1>Billing contract red-flag grader</h1>
       <p class="lede">Answer ten questions about a billing contract. The grader stores answers in this browser only. It is not legal advice.</p>
     </section>
+    <aside class="quick-start">
+      <p><strong>What this does &amp; how to use it:</strong> Answer yes, no, or unknown for each contract question, then print a negotiation checklist. Auto-renew means the contract continues unless you cancel. A tail fee can continue after you leave.</p>
+      <p><a class="button" href="#grader-form">Grade this contract</a></p>
+    </aside>
     <form id="grader-form" class="stack">
       <div id="grader-questions"></div>
       <p class="warning">Do not paste patient information or confidential contract exhibits that contain PHI.</p>
@@ -52,10 +56,51 @@
     <section id="grader-output" class="panel" aria-live="polite"></section>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <strong>ClearClaim</strong>
+        <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+      </div>
+      <div class="footer-cols">
+        <nav class="footer-nav" aria-label="Directory">
+          <h2>Directory</h2>
+          <a href="../../index.html">Directory</a>
+          <a href="../../match.html">Match</a>
+          <a href="../../compare.html">Compare</a>
+          <a href="../../emr/index.html">EMR pages</a>
+          <a href="../../levels/index.html">Levels of care</a>
+          <a href="../../states/index.html">States</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Tools">
+          <h2>Tools</h2>
+          <a href="../../tools/index.html">Free Tools</a>
+          <a href="../../tools/835-analyzer/index.html">835 ERA analyzer</a>
+          <a href="../../tools/denial-codes/index.html">Denial codes</a>
+          <a href="../../tools/hcpcs-codes/index.html">HCPCS codes</a>
+          <a href="../../tools/contract-grader/index.html">Contract grader</a>
+          <a href="../../tools/rfp-generator/index.html">RFP generator</a>
+          <a href="../../calculator.html">Calculator</a>
+          <a href="../../toolkit.html">Toolkit</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Resources">
+          <h2>Resources</h2>
+          <a href="../../faq.html">FAQ</a>
+          <a href="../../methodology.html">Methodology</a>
+          <a href="../../benchmarks.html">Benchmarks</a>
+          <a href="../../newsletter/index.html">Newsletter</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Legal">
+          <h2>Legal</h2>
+          <a href="../../privacy.html">Privacy Policy</a>
+          <a href="../../terms.html">Terms of Service</a>
+          <a href="../../faq.html">FAQ</a>
+          <a href="../../methodology.html">Methodology</a>
+          <a href="../../for-vendors/index.html">For Billing Companies</a>
+        </nav>
+      </div>
     </div>
   </footer>
   <script type="module" src="../../js/contract-grader.js"></script>
+  <script src="../../js/nav.js" defer></script>
 </body>
 </html>

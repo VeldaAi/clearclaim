@@ -19,46 +19,101 @@ export function prefixFor(canonicalPath) {
   return depth === 0 ? "." : Array.from({ length: depth }, () => "..").join("/");
 }
 
+function isCurrent(href, currentPath) {
+  if (href === "index.html") return currentPath === "/" || currentPath === "/index.html";
+  if (href === "tools/index.html") {
+    return (
+      currentPath.startsWith("/tools/") ||
+      currentPath === "/calculator.html" ||
+      currentPath === "/toolkit.html"
+    );
+  }
+  if (href === "for-vendors/index.html") return currentPath.startsWith("/for-vendors/");
+  if (href === "faq.html") return currentPath === "/faq.html";
+  return currentPath === `/${href}`;
+}
+
 export function navHtml(base, currentPath) {
   const items = [
     ["index.html", "Directory"],
-    ["match.html", "Match"],
     ["compare.html", "Compare"],
+    ["match.html", "Match"],
     ["tools/index.html", "Free Tools"],
-    ["for-vendors/index.html", "For Billing Companies"],
-    ["methodology.html", "Methodology"],
-    ["newsletter/index.html", "Newsletter"],
+    ["faq.html", "FAQ"],
   ];
-  return items
+  const links = items
     .map(([href, label]) => {
-      const current =
-        currentPath === `/${href}` ||
-        (href === "index.html" && (currentPath === "/" || currentPath === "/index.html")) ||
-        (href.endsWith("/index.html") && currentPath.startsWith(`/${href.replace(/index\.html$/, "")}`));
+      const current = isCurrent(href, currentPath);
       return `<a href="${base}/${href}"${current ? ' aria-current="page"' : ""}>${label}</a>`;
     })
     .join("\n        ");
+  const vendorCurrent = isCurrent("for-vendors/index.html", currentPath);
+  return `${links}
+        <a class="nav-cta" href="${base}/for-vendors/index.html"${vendorCurrent ? ' aria-current="page"' : ""}>For Billing Companies</a>`;
+}
+
+export function headerHtml(base, currentPath) {
+  return `<header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="${base}/index.html">
+        <span class="brand-mark" aria-hidden="true">Cc</span>
+        <span>
+          <strong>ClearClaim</strong>
+          <em>Compare billing partners with confidence.</em>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        ${navHtml(base, currentPath)}
+      </nav>
+    </div>
+  </header>`;
 }
 
 export function footerHtml(base) {
   return `<footer class="site-footer">
     <div class="wrap footer-grid">
-      <p>${FOOTER_DISCLAIMER}</p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="${base}/index.html">Directory</a>
-        <a href="${base}/match.html">Match</a>
-        <a href="${base}/compare.html">Compare</a>
-        <a href="${base}/tools/index.html">Free Tools</a>
-        <a href="${base}/calculator.html">Calculator</a>
-        <a href="${base}/toolkit.html">Toolkit</a>
-        <a href="${base}/emr/index.html">EMR pages</a>
-        <a href="${base}/levels/index.html">Levels of care</a>
-        <a href="${base}/states/index.html">States</a>
-        <a href="${base}/for-vendors/index.html">For Billing Companies</a>
-        <a href="${base}/benchmarks.html">Benchmarks</a>
-        <a href="${base}/methodology.html">Methodology</a>
-        <a href="${base}/newsletter/index.html">Newsletter</a>
-      </nav>
+      <div class="footer-brand">
+        <strong>ClearClaim</strong>
+        <p>${FOOTER_DISCLAIMER}</p>
+      </div>
+      <div class="footer-cols">
+        <nav class="footer-nav" aria-label="Directory">
+          <h2>Directory</h2>
+          <a href="${base}/index.html">Directory</a>
+          <a href="${base}/match.html">Match</a>
+          <a href="${base}/compare.html">Compare</a>
+          <a href="${base}/emr/index.html">EMR pages</a>
+          <a href="${base}/levels/index.html">Levels of care</a>
+          <a href="${base}/states/index.html">States</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Tools">
+          <h2>Tools</h2>
+          <a href="${base}/tools/index.html">Free Tools</a>
+          <a href="${base}/tools/835-analyzer/index.html">835 ERA analyzer</a>
+          <a href="${base}/tools/denial-codes/index.html">Denial codes</a>
+          <a href="${base}/tools/hcpcs-codes/index.html">HCPCS codes</a>
+          <a href="${base}/tools/contract-grader/index.html">Contract grader</a>
+          <a href="${base}/tools/rfp-generator/index.html">RFP generator</a>
+          <a href="${base}/calculator.html">Calculator</a>
+          <a href="${base}/toolkit.html">Toolkit</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Resources">
+          <h2>Resources</h2>
+          <a href="${base}/faq.html">FAQ</a>
+          <a href="${base}/methodology.html">Methodology</a>
+          <a href="${base}/benchmarks.html">Benchmarks</a>
+          <a href="${base}/newsletter/index.html">Newsletter</a>
+        </nav>
+        <nav class="footer-nav" aria-label="Legal">
+          <h2>Legal</h2>
+          <a href="${base}/privacy.html">Privacy Policy</a>
+          <a href="${base}/terms.html">Terms of Service</a>
+          <a href="${base}/faq.html">FAQ</a>
+          <a href="${base}/methodology.html">Methodology</a>
+          <a href="${base}/for-vendors/index.html">For Billing Companies</a>
+        </nav>
+      </div>
     </div>
   </footer>`;
 }
@@ -120,24 +175,12 @@ ${seoHead({ title, description, canonicalPath, base, ogType, noindex, jsonLd, ex
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="${base}/index.html">
-        <span class="brand-mark" aria-hidden="true">Cc</span>
-        <span>
-          <strong>ClearClaim</strong>
-          <em>Compare billing partners with confidence.</em>
-        </span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        ${navHtml(base, currentPath)}
-      </nav>
-    </div>
-  </header>
+  ${headerHtml(base, currentPath)}
   <main id="main" class="${mainClass}">
     ${body}
   </main>
   ${footerHtml(base)}
+  <script src="${base}/js/nav.js" defer></script>
   ${scripts}
 </body>
 </html>

@@ -2,9 +2,9 @@ const STORAGE_KEY = "clearclaim.contractGrader";
 
 export const QUESTIONS = [
   { id: "notice", prompt: "Is the termination notice longer than 60 days?", risk: "Negotiate the notice window down to 30 days, or 60 at most." },
-  { id: "autorenew", prompt: "Does the contract auto-renew without a clear opt-out window?", risk: "Add a written non-renewal deadline and calendar it." },
-  { id: "tail", prompt: "Do tail fees continue on A/R for months after exit?", risk: "Cap tail fees and define which claims stay with the outgoing vendor." },
-  { id: "ownership", prompt: "Does the vendor own claim files, ERAs, or denial workpapers?", risk: "Require facility ownership of the billing record." },
+  { id: "autorenew", prompt: "Does the contract auto-renew (continue unless you cancel) without a clear opt-out window?", risk: "Add a written non-renewal deadline and calendar it." },
+  { id: "tail", prompt: "Do tail fees (charges that can continue after you leave) continue on A/R for months after exit?", risk: "Cap tail fees and define which claims stay with the outgoing vendor." },
+  { id: "ownership", prompt: "Does the vendor own claim files, ERAs (payer remittance files), or denial workpapers?", risk: "Require facility ownership of the billing record." },
   { id: "export", prompt: "Is data export limited, proprietary, or unavailable in CSV?", risk: "Require a documented CSV or standard export before go-live." },
   { id: "exclusive", prompt: "Does the contract require exclusivity that blocks a transition vendor?", risk: "Remove exclusivity or carve out a transition period." },
   { id: "gross", prompt: "Is the fee charged on gross charges rather than net collections?", risk: "Define the fee basis in writing, including contractual adjustments." },

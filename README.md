@@ -71,6 +71,8 @@ The live site is `https://clearclaim.velda.ai`. `docs/CNAME` contains `clearclai
 - [ ] Benchmarks page shows the unverified / insufficient-n state
 - [ ] Request Intro opens mail to `jason@velda.ai` with a no-PHI warning
 - [ ] Every page shows the compliance footer
+- [ ] Privacy, Terms, and FAQ pages are generated into `site/` and `docs/`
+- [ ] Sitemap and `llms.txt` include `/privacy.html`, `/terms.html`, and `/faq.html`
 
 ## Honest limits of the static architecture
 
@@ -91,4 +93,5 @@ The live site is `https://clearclaim.velda.ai`. `docs/CNAME` contains `clearclai
 - `/data/denial-codes.json` — original behavioral health denial-code playbooks
 - `/data/hcpcs-bh.json` — CMS HCPCS Level II behavioral health codes
 - `/site` — source static site
-- `/docs` — GitHub Pages output, including generated vendor, tool, and landing pages
+- `/docs` — GitHub Pages output
+- `/site/privacy.html`, `/site/terms.html`, `/site/faq.html` — generated legal and help pages, including generated vendor, tool, and landing pages

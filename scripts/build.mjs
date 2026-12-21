@@ -7,6 +7,7 @@ import { buildBenchmarks } from "./benchmarks.mjs";
 import { buildNewsletter } from "./newsletter.mjs";
 import { SITE_BASE, SITE_HOST } from "./lib/site.mjs";
 import { generateSite, LASTMOD } from "./generate.mjs";
+import { refreshChrome } from "./refresh-chrome.mjs";
 
 function runValidate() {
   const result = spawnSync(process.execPath, [path.join(ROOT, "scripts/validate.mjs")], {
@@ -93,6 +94,9 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
 - State pages: ${SITE_BASE}/states/index.html
 - Benchmarks: ${SITE_BASE}/benchmarks.html
 - Methodology: ${SITE_BASE}/methodology.html
+- FAQ: ${SITE_BASE}/faq.html
+- Privacy Policy: ${SITE_BASE}/privacy.html
+- Terms of Service: ${SITE_BASE}/terms.html
 - Newsletter: ${SITE_BASE}/newsletter/index.html
 
 ## Vendor profiles
@@ -142,7 +146,6 @@ function preserveCname() {
 function writeOgPng() {
   const pngPath = path.join(ROOT, "site/assets/og-image.png");
   fs.mkdirSync(path.dirname(pngPath), { recursive: true });
-  if (fs.existsSync(pngPath) && fs.statSync(pngPath).size > 10000) return;
   const py = `
 import struct, zlib
 w, h = 1200, 630
@@ -153,11 +156,11 @@ for y in range(h):
     row = bytearray([0])
     for x in range(w):
         if x < 24:
-            row += bytes([15, 95, 92])
+            row += bytes([15, 118, 110])
         elif 72 <= x <= 160 and 72 <= y <= 160:
-            row += bytes([15, 95, 92])
+            row += bytes([15, 118, 110])
         else:
-            row += bytes([244, 239, 228])
+            row += bytes([248, 250, 252])
     rows.append(bytes(row))
 raw = b''.join(rows)
 ihdr = struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)
@@ -189,6 +192,7 @@ function main() {
   generateSite(vendors);
   writeOgPng();
   buildNewsletter(path.join(ROOT, "site"));
+  refreshChrome();
   copyDataFiles();
 
   preserveCname();

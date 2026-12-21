@@ -25,6 +25,9 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
 - State pages: https://clearclaim.velda.ai/states/index.html
 - Benchmarks: https://clearclaim.velda.ai/benchmarks.html
 - Methodology: https://clearclaim.velda.ai/methodology.html
+- FAQ: https://clearclaim.velda.ai/faq.html
+- Privacy Policy: https://clearclaim.velda.ai/privacy.html
+- Terms of Service: https://clearclaim.velda.ai/terms.html
 - Newsletter: https://clearclaim.velda.ai/newsletter/index.html
 
 ## Vendor profiles
