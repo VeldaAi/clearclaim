@@ -23,6 +23,7 @@ async function init() {
         <li>Payer mix earns a proportional share of its weight for each selected payer the vendor supports.</li>
         <li>Billing model and EMR each earn full weight on an exact match.</li>
         <li>The two pain points split their weight evenly.</li>
+        <li>If a vendor has not publicly disclosed a scored field, or the related list is empty, that factor is neutral: it earns half its weight and adds neither a fit reason nor a drawback.</li>
       </ol>
       <p>The questionnaire returns the top ${scoring.min_matches}–${scoring.max_matches} vendors by this score. Ties break alphabetically by vendor name. Featured Partner status is ignored.</p>
     `;

@@ -9,6 +9,13 @@ import { validateScoring, validateVendors } from "./validate.mjs";
 import { buildBenchmarks } from "./benchmarks.mjs";
 import { rankMatches, scoreVendor } from "../site/js/score.js";
 import { estimateLeakage } from "../site/js/calculator.js";
+import {
+  formatAutoRenew,
+  formatLocation,
+  formatMetric,
+  formatNoticeDays,
+  pricingSummary,
+} from "../site/js/common.js";
 
 const PAGES = [
   "site/index.html",
@@ -37,10 +44,17 @@ function liveVendor(i, level = "residential") {
   };
 }
 
-test("valid sample vendors pass schema validation", () => {
-  const result = validateVendors(loadVendorFiles());
+test("valid vendor profiles pass schema validation", () => {
+  const vendors = loadVendorFiles();
+  const result = validateVendors(vendors);
   assert.equal(result.ok, true, result.errors.join("\n"));
   assert.equal(validateScoring().ok, true);
+  assert.equal(vendors.length, 10);
+  assert.ok(vendors.every((entry) => entry.data.sample === false));
+  assert.ok(vendors.every((entry) => entry.data.tier === "standard"));
+  assert.ok(vendors.every((entry) => entry.data.verified === false));
+  assert.ok(vendors.every((entry) => Array.isArray(entry.data.reviews) && entry.data.reviews.length === 0));
+  assert.ok(vendors.every((entry) => Array.isArray(entry.data.source_urls) && entry.data.source_urls.length > 0));
 });
 
 test("invalid vendor YAML fails schema validation", () => {
@@ -58,11 +72,11 @@ test("build compiles YAML vendors into JSON for the browser", () => {
   assert.equal(fs.readFileSync(path.join(ROOT, "docs/CNAME"), "utf8").trim(), "clearclaim.velda.ai");
   const site = readJson("site/data/vendors.json");
   const docs = readJson("docs/data/vendors.json");
-  assert.equal(site.count, 5);
-  assert.equal(docs.count, 5);
+  assert.equal(site.count, 10);
+  assert.equal(docs.count, 10);
   assert.equal(site.vendors[0].slug, docs.vendors[0].slug);
-  assert.ok(site.vendors.some((vendor) => vendor.tier === "featured"));
-  assert.ok(site.vendors.every((vendor) => vendor.sample === true));
+  assert.ok(site.vendors.every((vendor) => vendor.tier === "standard"));
+  assert.ok(site.vendors.every((vendor) => vendor.sample === false));
   assert.equal(typeof site.vendors[0].name, "string");
 });
 
@@ -83,21 +97,55 @@ test("match scoring is deterministic and ignores featured placement", () => {
   assert.deepEqual(first, second);
   assert.ok(first.length >= 3 && first.length <= 5);
 
-  const featured = vendors.find((vendor) => vendor.tier === "featured");
-  const clone = structuredClone(featured);
-  clone.tier = "standard";
+  const featured = structuredClone(vendors[0]);
+  featured.tier = "featured";
+  const standard = structuredClone(featured);
+  standard.tier = "standard";
   const featuredScore = scoreVendor(featured, answers, scoring);
-  const standardScore = scoreVendor(clone, answers, scoring);
+  const standardScore = scoreVendor(standard, answers, scoring);
   assert.equal(featuredScore.score, standardScore.score);
   assert.equal(scoring.featured_boost, 0);
 });
 
+test("match scoring treats undisclosed fields as neutral and never throws", () => {
+  const scoring = readJson("data/scoring.json");
+  const answers = {
+    level_of_care: "residential",
+    facility_size: "medium",
+    monthly_volume: "200_800",
+    payer_mix: ["commercial", "medicaid"],
+    billing_model: "percent_of_collections",
+    emr: "kipu",
+    pain_points: ["denials", "slow_collections"],
+  };
+  const undisclosed = {
+    slug: "undisclosed-vendor",
+    name: "Undisclosed Vendor",
+    sample: false,
+    tier: "standard",
+    levels_of_care: [],
+    facility_sizes: [],
+    monthly_claim_volume: { min: null, max: null },
+    payer_mix_supported: [],
+    pricing: { model: null },
+    emrs: [],
+    pain_points_addressed: [],
+  };
+  const missingVolume = { ...undisclosed, monthly_claim_volume: null };
+  const scored = scoreVendor(undisclosed, answers, scoring);
+  const scoredMissing = scoreVendor(missingVolume, answers, scoring);
+  assert.equal(scored.score, 50);
+  assert.equal(scoredMissing.score, 50);
+  assert.deepEqual(scored.reasons, []);
+  assert.deepEqual(scored.drawbacks, []);
+});
+
 test("benchmarks suppress cohorts until n >= 5 live verified vendors", () => {
-  const samples = loadVendorFiles().map((entry) => entry.data);
-  const suppressed = buildBenchmarks(samples, "2026-12-21T00:00:00.000Z");
+  const current = loadVendorFiles().map((entry) => entry.data);
+  const suppressed = buildBenchmarks(current, "2026-12-21T00:00:00.000Z");
   assert.equal(suppressed.published, false);
   assert.equal(suppressed.cohorts.length, 0);
-  assert.equal(suppressed.status, "sample_only");
+  assert.equal(suppressed.status, "unverified");
 
   const four = [1, 2, 3, 4].map((i) => liveVendor(i));
   const stillHidden = buildBenchmarks(four, "2026-12-21T00:00:00.000Z");
@@ -162,6 +210,43 @@ test("HTML and JS integrity across all pages", () => {
   assert.equal(fs.readFileSync(path.join(ROOT, "site/CNAME"), "utf8").trim(), "clearclaim.velda.ai");
   assert.equal(index.includes(`rel="canonical" href="${base}/index.html"`), true);
   assert.equal(index.includes(`property="og:url" content="${base}/index.html"`), true);
+});
+
+test("undisclosed pricing, location, metrics, and contract fields render honestly", () => {
+  assert.equal(formatMetric("days_in_ar", null), "Not publicly disclosed");
+  assert.equal(formatMetric("collection_rate_pct", null), "Not publicly disclosed");
+  assert.equal(formatNoticeDays(null), "Not publicly disclosed");
+  assert.equal(formatAutoRenew({ auto_renew: null, auto_renew_term_months: null }), "Not publicly disclosed");
+  assert.equal(formatLocation({ headquarters_city: null, headquarters_state: "CA", nationwide: null }), "California");
+  assert.equal(formatLocation({ headquarters_city: null, headquarters_state: null, nationwide: true }), "United States");
+  assert.equal(formatLocation({ headquarters_city: null, headquarters_state: null, nationwide: null }), "Not publicly disclosed");
+  assert.equal(
+    pricingSummary({
+      pricing: {
+        model: null,
+        fee_percent_min: null,
+        fee_percent_max: null,
+        monthly_flat_usd: null,
+      },
+    }),
+    "Not publicly disclosed"
+  );
+  assert.equal(
+    pricingSummary({
+      pricing: {
+        model: "percent_of_collections",
+        fee_percent_min: null,
+        fee_percent_max: null,
+      },
+    }),
+    "Percent of collections (rate not publicly disclosed)"
+  );
+  assert.equal(
+    pricingSummary({
+      pricing: { model: "flat_monthly", monthly_flat_usd: null },
+    }),
+    "Flat monthly (amount not publicly disclosed)"
+  );
 });
 
 test("calculator math stays client-side and deterministic", () => {

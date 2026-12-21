@@ -1,0 +1,91 @@
+slug: smart-mb-services
+name: Smart MB Services (Smart Services LLC)
+sample: false
+tier: standard
+verified: false
+tagline: Billing and revenue cycle management for addiction treatment centers
+summary: >-
+  Smart MB Services provides medical billing and revenue cycle management for addiction treatment
+  centers across detox, residential, PHP, and IOP. Its services include verification of benefits,
+  utilization review and authorizations, claim submission and coding, follow-up and A/R, denials and
+  appeals, credentialing, and patient statements. It charges a percentage of collections, requires
+  no long-term contract, and allows either party to end the engagement on 30 days' written notice.
+website: https://smartmbservices.com/
+founded_year: null
+headquarters_city: null
+headquarters_state: CA
+levels_of_care:
+  - detox
+  - residential
+  - php
+  - iop
+services:
+  - eligibility
+  - utilization_review_support
+  - prior_auth
+  - claims_submission
+  - denial_management
+  - reporting
+  - credentialing
+  - payment_posting
+  - patient_billing
+emrs: []
+states: []
+nationwide: null
+pricing:
+  model: percent_of_collections
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Fee is a percentage of collections; percentage varies and is not published.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: 30
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: >-
+    Published: fee applies to collections on claims already submitted and appeals already filed,
+    during the notice period and afterward. No time limit stated.
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - https://smartmbservices.com/
+  - https://smartmbservices.com/legal/
+  - https://smartmbservices.com/privacy/
+last_updated: "2026-12-20"

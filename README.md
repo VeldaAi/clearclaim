@@ -26,7 +26,7 @@ The live site is `https://clearclaim.velda.ai`. `docs/CNAME` contains `clearclai
 
 1. A company applies with the **Vendor application** issue form, or a contributor opens a PR that adds `data/vendors/<slug>.yml`.
 2. Confirm the YAML matches `data/schema.json`. Run `npm run validate`.
-3. Keep `sample: false` only for a real company. Leave sample profiles marked `sample: true`.
+3. Keep `sample: false` only for a real company. If a sample profile is added later, mark it `sample: true`.
 4. Merge the PR, then run `npm run build` so `site/data/vendors.json` and `docs/data/vendors.json` update.
 5. Commit the built JSON if GitHub Pages is serving `/docs` without waiting for Actions.
 
@@ -59,15 +59,15 @@ The live site is `https://clearclaim.velda.ai`. `docs/CNAME` contains `clearclai
 
 ## Test checklist
 
-- [ ] `npm run validate` passes on the sample YAML
+- [ ] `npm run validate` passes on the vendor YAML
 - [ ] `npm run build` writes `/site/data/vendors.json` and `/docs/data/vendors.json`
 - [ ] `npm run build` preserves `docs/CNAME` as `clearclaim.velda.ai`
 - [ ] Sitemap, robots.txt, feed.xml, and canonical URLs use `https://clearclaim.velda.ai`
 - [ ] `npm test` covers schema pass/fail, YAML→JSON, deterministic matching, benchmark `n >= 5` suppression, and page integrity
 - [ ] Directory search and filters work, including the verified-only toggle
-- [ ] Harbor Revenue Cycle shows the Featured Partner badge
+- [ ] Undisclosed pricing, contract, location, and metric fields render as “Not publicly disclosed”
 - [ ] Match results ignore Featured status
-- [ ] Benchmarks page shows the sample / insufficient-n state
+- [ ] Benchmarks page shows the unverified / insufficient-n state
 - [ ] Request Intro opens mail to `jason@velda.ai` with a no-PHI warning
 - [ ] Every page shows the compliance footer
 
@@ -78,7 +78,7 @@ The live site is `https://clearclaim.velda.ai`. `docs/CNAME` contains `clearclai
 - Search, matching, and the calculator run in the browser from compiled JSON.
 - Benchmarks stay empty until five live verified vendors exist in a cohort.
 - GitHub Pages cannot hide unpublished YAML. Do not commit secrets or PHI.
-- The five included companies are illustrative samples, not real vendors.
+- The directory lists 10 real behavioral health billing companies sourced from public vendor websites. Metrics and pricing not published on those sites are marked “Not publicly disclosed” until vendor-verified.
 
 ## Repository map
 

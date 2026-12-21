@@ -1,0 +1,84 @@
+slug: hansei-solutions
+name: Hansei Solutions
+sample: false
+tier: standard
+verified: false
+tagline: Behavioral health RCM partner for mental health and substance use treatment providers
+summary: >-
+  Hansei Solutions is a behavioral health revenue cycle management partner for mental health and
+  substance use treatment providers, operating since 2016. Its services include verification of
+  benefits, utilization review, claims and appeals management, denial management, credentialing and
+  payer enrollment, aged receivables management, and payer contracting. It is headquartered in
+  Franklin, Tennessee.
+website: https://hanseisolutions.com/
+founded_year: 2016
+headquarters_city: Franklin
+headquarters_state: TN
+levels_of_care: []
+services:
+  - eligibility
+  - utilization_review_support
+  - claims_submission
+  - denial_management
+  - credentialing
+  - reporting
+emrs: []
+states: []
+nationwide: true
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - https://hanseisolutions.com/
+  - https://hanseisolutions.com/behavioral-health-solutions/
+  - https://hanseisolutions.com/medical-billing/
+  - https://hanseisolutions.com/about/
+  - https://hanseisolutions.com/contact/
+last_updated: "2026-12-20"

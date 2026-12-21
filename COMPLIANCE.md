@@ -10,7 +10,7 @@ The default paid product is a **flat-fee Featured directory listing**.
 
 - Featured placement is labeled with a non-removable `Featured Partner` badge.
 - Featured placement never boosts organic match scores. `featured_boost` in `data/scoring.json` is `0`.
-- Sample listings may demonstrate the badge. Live Featured listings should be verified before the badge is sold.
+- Live Featured listings should be verified before the badge is sold.
 
 A flat listing fee that does not vary with collections, patient volume, or successful placements is the intended model.
 

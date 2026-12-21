@@ -61,7 +61,13 @@ export function buildBenchmarks(vendors, generatedAt = new Date().toISOString())
     live_verified_count: live.length,
     sample_count: vendors.filter((vendor) => vendor.sample === true).length,
     published,
-    status: published ? "published" : live.length === 0 ? "sample_only" : "insufficient_n",
+    status: published
+      ? "published"
+      : live.length === 0
+        ? vendors.some((vendor) => vendor.sample === true)
+          ? "sample_only"
+          : "unverified"
+        : "insufficient_n",
     transparency_note:
       "Benchmarks publish only for cohorts with at least 5 live, verified, non-sample vendor profiles. Sample listings never enter the averages. Small cohorts stay hidden to avoid identifying a single company.",
     cohorts,

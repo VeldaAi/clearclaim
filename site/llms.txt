@@ -26,5 +26,6 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
 ## Rules
 
 - Featured Partner is a paid label and never boosts match scores.
-- Sample profiles are illustrative and marked sample: true.
+- Directory profiles are real behavioral health billing companies sourced from public vendor websites unless marked sample: true.
+- Metrics and pricing not published on vendor websites are marked "Not publicly disclosed" until vendor-verified.
 - Benchmarks publish only when a cohort has n >= 5 live verified vendors.
