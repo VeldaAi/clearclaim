@@ -1,3 +1,5 @@
+export const SITE_BASE = "https://clearclaim.velda.ai";
+
 export const LABELS = {
   level_of_care: {
     detox: "Detox",

@@ -52,8 +52,10 @@ test("invalid vendor YAML fails schema validation", () => {
 });
 
 test("build compiles YAML vendors into JSON for the browser", () => {
+  fs.writeFileSync(path.join(ROOT, "docs/CNAME"), "clearclaim.velda.ai\n");
   const build = spawnSync("npm", ["run", "build"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(build.status, 0, build.stdout + build.stderr);
+  assert.equal(fs.readFileSync(path.join(ROOT, "docs/CNAME"), "utf8").trim(), "clearclaim.velda.ai");
   const site = readJson("site/data/vendors.json");
   const docs = readJson("docs/data/vendors.json");
   assert.equal(site.count, 5);
@@ -135,6 +137,31 @@ test("HTML and JS integrity across all pages", () => {
   assert.equal(fs.existsSync(path.join(ROOT, "site/downloads/clearclaim-scorecard.csv")), true);
   assert.equal(fs.existsSync(path.join(ROOT, "site/feed.xml")), true);
   assert.equal(fs.existsSync(path.join(ROOT, "docs/feed.xml")), true);
+
+  const base = "https://clearclaim.velda.ai";
+  for (const file of [
+    "site/sitemap.xml",
+    "docs/sitemap.xml",
+    "site/robots.txt",
+    "docs/robots.txt",
+    "site/feed.xml",
+    "docs/feed.xml",
+    "site/llms.txt",
+    "docs/llms.txt",
+    "site/index.html",
+    "docs/index.html",
+    "site/newsletter/welcome.html",
+    "docs/newsletter/welcome.html",
+  ]) {
+    const text = fs.readFileSync(path.join(ROOT, file), "utf8");
+    assert.equal(text.includes(base), true, `${file} missing custom domain`);
+    assert.equal(text.includes("veldaai.github.io/clearclaim"), false, `${file} still uses the github.io base URL`);
+  }
+
+  assert.equal(fs.readFileSync(path.join(ROOT, "docs/CNAME"), "utf8").trim(), "clearclaim.velda.ai");
+  assert.equal(fs.readFileSync(path.join(ROOT, "site/CNAME"), "utf8").trim(), "clearclaim.velda.ai");
+  assert.equal(index.includes(`rel="canonical" href="${base}/index.html"`), true);
+  assert.equal(index.includes(`property="og:url" content="${base}/index.html"`), true);
 });
 
 test("calculator math stays client-side and deterministic", () => {
