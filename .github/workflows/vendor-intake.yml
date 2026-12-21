@@ -1,0 +1,31 @@
+name: Vendor intake
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  issues: write
+
+jobs:
+  intake:
+    if: contains(github.event.issue.labels.*.name, 'vendor-application') || contains(github.event.issue.labels.*.name, 'claim-correction') || contains(github.event.issue.labels.*.name, 'facility-review')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = `Thanks for the submission.
+
+            ClearClaim reviews public applications by hand. Please do not add patient information, private emails, or phone numbers to this issue.
+
+            Facility reviewers are verified privately by email at jason@velda.ai before a review is marked verified.
+
+            A maintainer will follow up after the YAML profile or correction is checked against the schema.`;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body
+            });

@@ -1,0 +1,58 @@
+name: Vendor application
+description: Apply to be listed in the ClearClaim directory. Company facts only.
+title: "Vendor application: "
+labels: ["vendor-application"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ClearClaim lists behavioral health billing companies for facility operators.
+        **Do not include patient information.** Do not paste private personal emails or phone numbers in this public form.
+        After review, ClearClaim may contact the company through a private channel.
+  - type: input
+    id: company
+    attributes:
+      label: Company name
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Company website
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: pricing
+    attributes:
+      label: Primary pricing model
+      options:
+        - Percent of collections
+        - Flat monthly
+        - Per claim
+        - Hybrid
+    validations:
+      required: true
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Levels of care, EMRs, and states served
+      description: Public business coverage only. No patient examples.
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Vendor-claimed metrics
+      description: Collection rate, denial rate, days in AR, and first-pass acceptance, with how each figure is defined.
+    validations:
+      required: true
+  - type: checkboxes
+    id: attest
+    attributes:
+      label: Attestations
+      options:
+        - label: This application contains no patient information.
+          required: true
+        - label: I understand this issue is public.
+          required: true

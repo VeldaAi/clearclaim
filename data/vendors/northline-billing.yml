@@ -1,0 +1,105 @@
+slug: northline-billing
+name: Northline Billing Co.
+sample: true
+tier: standard
+verified: false
+tagline: Flat-fee billing for MAT clinics and outpatient groups
+summary: >
+  ILLUSTRATIVE SAMPLE. Northline Billing Co. is a fictional standard listing for
+  medication-assisted treatment and outpatient practices. It demonstrates flat
+  monthly pricing, BestNotes and Credible support, and a smaller claim-volume
+  band. Not a live vendor and not verified.
+website: https://example.com/northline-billing
+founded_year: 2018
+headquarters_city: Austin
+headquarters_state: TX
+levels_of_care:
+  - mat
+  - outpatient
+  - iop
+services:
+  - claims_submission
+  - payment_posting
+  - eligibility
+  - patient_billing
+  - reporting
+  - ehr_integration
+emrs:
+  - bestnotes
+  - credible
+states:
+  - TX
+  - OK
+  - NM
+nationwide: false
+pricing:
+  model: flat_monthly
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: 2800
+  per_claim_usd: null
+  monthly_minimum_usd: 2800
+  setup_fee_usd: 750
+  notes: Sample flat monthly fee covering a stated claim cap. Additional claims billed separately in this illustration.
+facility_sizes:
+  - small
+  - medium
+monthly_claim_volume:
+  min: 80
+  max: 700
+payer_mix_supported:
+  - commercial
+  - medicaid
+  - medicare
+  - cash
+pain_points_addressed:
+  - staffing
+  - reporting
+  - slow_collections
+metrics:
+  collection_rate_pct:
+    value: 90.4
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: 9.6
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: 38
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: 88
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: 30
+  auto_renew: false
+  auto_renew_term_months: 0
+  tail_fees: Sample terms include no tail fee if the clinic exports open claims at exit.
+  data_ownership: Sample terms assign claim files and ERA archives to the clinic at termination.
+  data_export_format: CSV
+  exclusivity: false
+  red_flags:
+    - Setup fee is non-refundable after kickoff
+reviews:
+  - id: northline-r1
+    facility_label: Multi-site MAT clinic (sample)
+    level_of_care: mat
+    rating: 5
+    title: Predictable monthly invoice
+    body: Sample review for layout only. A fictional clinic liked knowing the billing cost before collections landed. Not a verified facility review.
+    verified: false
+    verified_by: null
+    verified_date: null
+    submitted_month: 2026-02
+last_updated: 2026-12-01

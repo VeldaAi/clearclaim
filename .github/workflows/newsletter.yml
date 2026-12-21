@@ -1,0 +1,24 @@
+name: Newsletter
+
+on:
+  push:
+    paths:
+      - "newsletter/**.md"
+  workflow_dispatch:
+
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run newsletter
+      - name: Confirm feed and welcome post
+        run: |
+          test -f site/feed.xml
+          test -f site/newsletter/welcome.html
+          grep -q "Welcome to ClearClaim" site/newsletter/welcome.html

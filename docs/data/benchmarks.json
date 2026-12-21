@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-21T00:44:25.379Z",
+  "min_cohort_size": 5,
+  "live_verified_count": 0,
+  "sample_count": 5,
+  "published": false,
+  "status": "sample_only",
+  "transparency_note": "Benchmarks publish only for cohorts with at least 5 live, verified, non-sample vendor profiles. Sample listings never enter the averages. Small cohorts stay hidden to avoid identifying a single company.",
+  "cohorts": [],
+  "suppressed": []
+}

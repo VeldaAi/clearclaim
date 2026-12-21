@@ -1,0 +1,38 @@
+name: Claim correction
+description: Request a correction to a published vendor fact. No private contact details.
+title: "Claim correction: "
+labels: ["claim-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to flag an inaccurate public listing.
+        **Do not include patient information.** Do not paste private emails or phone numbers here. This repository is public.
+        If we need to verify a correction, we will ask for a private email separately.
+  - type: input
+    id: slug
+    attributes:
+      label: Vendor slug
+      description: The slug from the profile URL, for example harbor-revenue-cycle
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public source or document type that supports the correction
+      description: Name the document type. Do not upload files that contain patient data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: attest
+    attributes:
+      label: Attestations
+      options:
+        - label: This correction contains no patient information and no private personal contact details.
+          required: true

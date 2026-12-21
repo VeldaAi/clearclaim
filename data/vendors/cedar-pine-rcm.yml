@@ -1,0 +1,105 @@
+slug: cedar-pine-rcm
+name: Cedar & Pine RCM
+sample: true
+tier: standard
+verified: false
+tagline: Per-claim billing for PHP, IOP, and cash-pay outpatient
+summary: >
+  ILLUSTRATIVE SAMPLE. Cedar & Pine RCM is a fictional West Coast listing that
+  prices per submitted claim. It covers PHP, IOP, and outpatient programs on
+  Alleva and Lightning Step, with a commercial and cash-pay mix. Not a live
+  vendor and not verified.
+website: https://example.com/cedar-pine-rcm
+founded_year: 2016
+headquarters_city: Portland
+headquarters_state: OR
+levels_of_care:
+  - php
+  - iop
+  - outpatient
+services:
+  - claims_submission
+  - denial_management
+  - payment_posting
+  - eligibility
+  - patient_billing
+  - reporting
+emrs:
+  - alleva
+  - lightning_step
+states:
+  - CA
+  - OR
+  - WA
+nationwide: false
+pricing:
+  model: per_claim
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: 6.5
+  monthly_minimum_usd: 1500
+  setup_fee_usd: 0
+  notes: Sample per-claim fee with a monthly floor. Patient statements billed as a separate line in this illustration.
+facility_sizes:
+  - small
+  - medium
+monthly_claim_volume:
+  min: 120
+  max: 1200
+payer_mix_supported:
+  - commercial
+  - cash
+  - medicare
+pain_points_addressed:
+  - denials
+  - emr_mismatch
+  - reporting
+metrics:
+  collection_rate_pct:
+    value: 91.8
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: 7.4
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: 31
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: 93
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: 45
+  auto_renew: true
+  auto_renew_term_months: 6
+  tail_fees: Sample terms charge the per-claim fee on claims submitted in the final 45 days.
+  data_ownership: Sample terms let the facility keep the EMR; billing notes export within 15 days of exit.
+  data_export_format: CSV and XLSX
+  exclusivity: false
+  red_flags:
+    - Six-month auto-renewal unless notice is sent on time
+    - Tail charges apply to claims already in process
+reviews:
+  - id: cedar-r1
+    facility_label: IOP program in Oregon (sample)
+    level_of_care: iop
+    rating: 4
+    title: Clean claim edits before submit
+    body: Sample review for layout only. A fictional program said first-pass edits reduced commercial rejections. Not a verified facility review.
+    verified: false
+    verified_by: null
+    verified_date: null
+    submitted_month: 2026-01
+last_updated: 2026-12-01

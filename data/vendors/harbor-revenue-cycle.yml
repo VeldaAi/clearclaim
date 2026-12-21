@@ -1,0 +1,111 @@
+slug: harbor-revenue-cycle
+name: Harbor Revenue Cycle
+sample: true
+tier: featured
+verified: false
+tagline: Residential and detox billing with weekly AR huddles
+summary: >
+  ILLUSTRATIVE SAMPLE. Harbor Revenue Cycle is a fictional featured listing used
+  to demonstrate the non-removable Featured Partner badge. It is not a live
+  vendor, not verified, and not an endorsement. The profile shows a Southeast
+  shop focused on detox, residential, and PHP programs that run Kipu or Sunwave.
+website: https://example.com/harbor-revenue-cycle
+founded_year: 2012
+headquarters_city: Tampa
+headquarters_state: FL
+levels_of_care:
+  - detox
+  - residential
+  - php
+  - dual_diagnosis
+services:
+  - claims_submission
+  - denial_management
+  - payment_posting
+  - credentialing
+  - eligibility
+  - prior_auth
+  - utilization_review_support
+  - reporting
+emrs:
+  - kipu
+  - sunwave
+states:
+  - FL
+  - GA
+  - AL
+  - SC
+nationwide: false
+pricing:
+  model: percent_of_collections
+  fee_percent_min: 5.5
+  fee_percent_max: 7.5
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: 3500
+  setup_fee_usd: 0
+  notes: Sample percent-of-collections pricing with a monthly minimum. Figures are illustrative only.
+facility_sizes:
+  - medium
+  - large
+monthly_claim_volume:
+  min: 400
+  max: 4000
+payer_mix_supported:
+  - commercial
+  - medicaid
+  - medicare
+  - tricare
+pain_points_addressed:
+  - denials
+  - slow_collections
+  - credentialing
+  - reporting
+metrics:
+  collection_rate_pct:
+    value: 93.2
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: 8.1
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: 34
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: 91
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: 90
+  auto_renew: true
+  auto_renew_term_months: 12
+  tail_fees: Sample terms continue billing in-process claims for 90 days at the same percent of collections.
+  data_ownership: Sample terms say the facility owns the exported billing record; the vendor keeps workpapers for seven years.
+  data_export_format: CSV and PDF
+  exclusivity: false
+  red_flags:
+    - 90-day termination notice paired with automatic renewal
+    - Tail billing continues after the exit date
+reviews:
+  - id: harbor-r1
+    facility_label: 48-bed residential program (sample)
+    level_of_care: residential
+    rating: 4
+    title: Weekly AR notes helped census meetings
+    body: Sample review for layout only. A fictional operator said denial packets arrived with chart citations attached. Not a verified facility review.
+    verified: false
+    verified_by: null
+    verified_date: null
+    submitted_month: 2025-11
+last_updated: 2026-12-01

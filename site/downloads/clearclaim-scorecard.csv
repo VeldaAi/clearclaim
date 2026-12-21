@@ -1,0 +1,17 @@
+criterion,weight,vendor_a,vendor_b,vendor_c,notes
+Level of care fit,25,,,,Score 1-5 after intro calls
+Facility size and volume fit,15,,,,
+Payer mix coverage,15,,,,
+Pricing model fit,15,,,,
+EMR support,15,,,,
+Pain point coverage,15,,,,
+Collection rate (note Verified vs Vendor-Claimed),,,,
+Denial rate (note Verified vs Vendor-Claimed),,,,
+Days in AR (note Verified vs Vendor-Claimed),,,,
+Termination notice days,,,,
+Tail fees,,,,
+Data ownership and export,,,,
+Auto-renew and exclusivity,,,,
+Featured Partner? (does not change score),,,,Yes/No plus badge present
+Red flags,,,,
+Overall notes,,,,

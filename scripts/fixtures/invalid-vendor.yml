@@ -1,0 +1,29 @@
+slug: BAD SLUG
+name: X
+sample: true
+tier: platinum
+verified: false
+tagline: too short
+summary: short
+website: not-a-url
+founded_year: 1900
+headquarters_city: A
+headquarters_state: ZZ
+levels_of_care: []
+services: []
+emrs: []
+states: []
+nationwide: false
+pricing:
+  model: mystery
+  notes: no
+facility_sizes: []
+monthly_claim_volume:
+  min: 10
+  max: 1
+payer_mix_supported: []
+pain_points_addressed: []
+metrics: {}
+contract: {}
+reviews: []
+last_updated: yesterday

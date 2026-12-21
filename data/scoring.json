@@ -1,0 +1,93 @@
+{
+  "version": "1.0.0",
+  "title": "ClearClaim match scoring",
+  "featured_boost": 0,
+  "min_matches": 3,
+  "max_matches": 5,
+  "notes": "Featured Partner status is a paid directory label. It never changes match scores, rank, or fit reasons.",
+  "weights": {
+    "level_of_care": 25,
+    "facility_size": 15,
+    "payer_mix": 15,
+    "billing_model": 15,
+    "emr": 15,
+    "pain_points": 15
+  },
+  "volume_bands": {
+    "under_200": { "min": 0, "max": 199 },
+    "200_800": { "min": 200, "max": 800 },
+    "800_2500": { "min": 800, "max": 2500 },
+    "over_2500": { "min": 2500, "max": 100000 }
+  },
+  "labels": {
+    "level_of_care": {
+      "detox": "detox",
+      "residential": "residential",
+      "php": "PHP",
+      "iop": "IOP",
+      "outpatient": "outpatient",
+      "mat": "MAT",
+      "adolescent": "adolescent",
+      "dual_diagnosis": "dual diagnosis"
+    },
+    "facility_size": {
+      "small": "small facility",
+      "medium": "mid-size facility",
+      "large": "large facility"
+    },
+    "billing_model": {
+      "percent_of_collections": "percent of collections",
+      "flat_monthly": "flat monthly fee",
+      "per_claim": "per-claim pricing",
+      "hybrid": "hybrid pricing"
+    },
+    "emr": {
+      "kipu": "Kipu",
+      "sunwave": "Sunwave",
+      "alleva": "Alleva",
+      "bestnotes": "BestNotes",
+      "credible": "Credible",
+      "netsmart": "Netsmart",
+      "qualifacts": "Qualifacts",
+      "lightning_step": "Lightning Step",
+      "eclinicalworks": "eClinicalWorks",
+      "other": "another EMR"
+    },
+    "payer_mix": {
+      "commercial": "commercial",
+      "medicaid": "Medicaid",
+      "medicare": "Medicare",
+      "tricare": "TRICARE",
+      "cash": "cash-pay",
+      "workers_comp": "workers' compensation"
+    },
+    "pain_points": {
+      "denials": "denial rates",
+      "slow_collections": "slow collections",
+      "credentialing": "credentialing delays",
+      "reporting": "weak reporting",
+      "staffing": "billing staff turnover",
+      "payer_mix_complexity": "complex payer mix",
+      "emr_mismatch": "EMR mismatch",
+      "contract_lock_in": "contract lock-in"
+    }
+  },
+  "templates": {
+    "reasons": {
+      "level_of_care": "Bills {level} care, which matches the level you selected.",
+      "facility_size": "Works with {size} operations in a similar claim-volume band.",
+      "payer_mix": "Supports the payer mix you selected ({payers}).",
+      "billing_model": "Offers {model}, the billing model you prefer.",
+      "emr": "Lists {emr} as a supported EMR.",
+      "pain_points": "Addresses {pain}, one of the pain points you ranked highest."
+    },
+    "drawbacks": {
+      "level_of_care": "Does not list {level} care, so workflows for that level may need extra setup.",
+      "facility_size": "May be a weaker fit for a {size} with your stated monthly volume.",
+      "payer_mix": "Does not list every payer type you selected ({payers}).",
+      "billing_model": "Primary pricing is not {model}. Confirm fees before an intro call.",
+      "emr": "Does not list {emr}. Ask how claims are exported from your current system.",
+      "pain_points": "Does not specifically list {pain} as a focus area."
+    }
+  }
+}

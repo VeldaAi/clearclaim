@@ -1,0 +1,61 @@
+name: Facility review
+description: Share an operator review of a billing company. Reviews stay unverified until confirmed privately.
+title: "Facility review: "
+labels: ["facility-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reviews help other facility operators. They publish as **unverified** until ClearClaim confirms the reviewer privately by email at jason@velda.ai.
+        **Do not paste your private email or phone number in this public form.**
+        **Do not include patient information**, clinical details, member IDs, or claim-level examples.
+  - type: input
+    id: slug
+    attributes:
+      label: Vendor slug
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level of care
+      options:
+        - Detox
+        - Residential
+        - PHP
+        - IOP
+        - Outpatient
+        - MAT
+        - Adolescent
+        - Dual diagnosis
+    validations:
+      required: true
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Rating
+      options: ["1", "2", "3", "4", "5"]
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Review title
+    validations:
+      required: true
+  - type: textarea
+    id: body
+    attributes:
+      label: Review
+      description: Describe the billing relationship. No patient stories.
+    validations:
+      required: true
+  - type: checkboxes
+    id: attest
+    attributes:
+      label: Attestations
+      options:
+        - label: I did not include patient information.
+          required: true
+        - label: I did not include a private email or phone number. I will verify privately if ClearClaim asks.
+          required: true

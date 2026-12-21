@@ -1,0 +1,111 @@
+slug: magnolia-claims-group
+name: Magnolia Claims Group
+sample: true
+tier: standard
+verified: false
+tagline: Medicaid-heavy billing for adolescent and dual-diagnosis programs
+summary: >
+  ILLUSTRATIVE SAMPLE. Magnolia Claims Group is a fictional Southeast listing
+  focused on adolescent residential and dual-diagnosis care. Pricing is hybrid,
+  the primary EMR is Kipu, and the payer mix leans Medicaid. Not a live vendor
+  and not verified.
+website: https://example.com/magnolia-claims-group
+founded_year: 2015
+headquarters_city: Jackson
+headquarters_state: MS
+levels_of_care:
+  - adolescent
+  - dual_diagnosis
+  - residential
+  - php
+services:
+  - claims_submission
+  - denial_management
+  - payment_posting
+  - credentialing
+  - eligibility
+  - prior_auth
+  - utilization_review_support
+  - reporting
+emrs:
+  - kipu
+  - other
+states:
+  - MS
+  - LA
+  - AL
+  - TN
+  - AR
+nationwide: false
+pricing:
+  model: hybrid
+  fee_percent_min: 4.5
+  fee_percent_max: 6.0
+  monthly_flat_usd: 1800
+  per_claim_usd: null
+  monthly_minimum_usd: 2200
+  setup_fee_usd: 500
+  notes: Sample hybrid aimed at Medicaid authorization work plus a modest collections percent.
+facility_sizes:
+  - small
+  - medium
+monthly_claim_volume:
+  min: 150
+  max: 1500
+payer_mix_supported:
+  - medicaid
+  - commercial
+  - medicare
+pain_points_addressed:
+  - payer_mix_complexity
+  - denials
+  - credentialing
+  - staffing
+metrics:
+  collection_rate_pct:
+    value: 89.5
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: 11.2
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: 42
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: 86
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: 60
+  auto_renew: true
+  auto_renew_term_months: 12
+  tail_fees: Sample terms collect the hybrid fee on Medicaid claims pending at exit for up to 60 days.
+  data_ownership: Sample terms keep authorization logs with the facility; the vendor may retain copies required by Medicaid audit rules.
+  data_export_format: CSV
+  exclusivity: false
+  red_flags:
+    - Annual auto-renewal
+    - Tail fees on pending Medicaid claims
+reviews:
+  - id: magnolia-r1
+    facility_label: Adolescent residential campus (sample)
+    level_of_care: adolescent
+    rating: 4
+    title: Authorization follow-up was consistent
+    body: Sample review for layout only. A fictional campus said prior-auth aging reports arrived twice a week. Not a verified facility review.
+    verified: false
+    verified_by: null
+    verified_date: null
+    submitted_month: 2026-03
+last_updated: 2026-12-01

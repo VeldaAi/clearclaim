@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revenue leakage calculator · ClearClaim</title>
+  <meta name="description" content="Client-side self-audit calculator for behavioral health billing leakage.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">Cc</span>
+        <span>
+          <strong>ClearClaim</strong>
+          <em>Compare billing partners with confidence.</em>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html">Directory</a>
+        <a href="./match.html">Match</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./calculator.html" aria-current="page">Calculator</a>
+        <a href="./toolkit.html">Toolkit</a>
+        <a href="./benchmarks.html">Benchmarks</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./newsletter/index.html">Newsletter</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="page-hero">
+      <p class="eyebrow">Self-audit</p>
+      <h1>Revenue leakage calculator</h1>
+      <p class="lede">Estimate annual leakage from collection rate, denial rate, and days in AR. The math stays in your browser. Enter facility totals only.</p>
+    </section>
+    <form id="calc-form" class="panel stack">
+      <label>Monthly billed charges (USD)
+        <input name="billed" type="number" min="0" step="100" value="400000" required>
+      </label>
+      <label>Collection rate (%)
+        <input name="collection" type="number" min="0" max="100" step="0.1" value="88" required>
+      </label>
+      <label>Denial rate (%)
+        <input name="denial" type="number" min="0" max="100" step="0.1" value="12" required>
+      </label>
+      <label>Days in AR
+        <input name="ar" type="number" min="0" step="1" value="48" required>
+      </label>
+      <p class="warning">Do not enter patient names, dates of birth, member IDs, or claim-level details.</p>
+      <button class="button" type="submit">Estimate leakage</button>
+    </form>
+    <section id="calc-output" class="panel" aria-live="polite"></section>
+    <section class="prose">
+      <h2>How the estimate works</h2>
+      <p>Annual billed charges equal monthly billed charges times 12. Leakage adds three pieces: the gap between your collection rate and a 95% reference, half of the gap between your denial rate and a 5% reference, and a carrying-cost drag when days in AR exceed 35. The recoverable range is 35% to 70% of that estimate. This is a planning aid, not an audit opinion.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+    </div>
+  </footer>
+  <script type="module" src="./js/calculator.js"></script>
+</body>
+</html>

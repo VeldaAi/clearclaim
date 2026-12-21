@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology · ClearClaim</title>
+  <meta name="description" content="How ClearClaim matching, verification, and Featured Partner labels work.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">Cc</span>
+        <span>
+          <strong>ClearClaim</strong>
+          <em>Compare billing partners with confidence.</em>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html">Directory</a>
+        <a href="./match.html">Match</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./calculator.html">Calculator</a>
+        <a href="./toolkit.html">Toolkit</a>
+        <a href="./benchmarks.html">Benchmarks</a>
+        <a href="./methodology.html" aria-current="page">Methodology</a>
+        <a href="./newsletter/index.html">Newsletter</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap prose">
+    <p class="eyebrow">How the directory works</p>
+    <h1>Methodology</h1>
+    <p class="lede">The matching formula is public. This page loads the live weights from scoring.json so the explanation cannot drift from the questionnaire.</p>
+    <p id="status">Loading scoring config…</p>
+    <section id="formula-root"></section>
+
+    <h2>Verification workflow</h2>
+    <ol>
+      <li>A vendor applies through the public GitHub form. The form asks for company facts only.</li>
+      <li>ClearClaim reviews the YAML profile in a pull request against the schema.</li>
+      <li>Metrics stay labeled Vendor-Claimed until a reviewer checks source documents.</li>
+      <li>Facility reviewers email jason@velda.ai privately. Public issue forms never ask for a private email or phone number.</li>
+      <li>After private confirmation, a review or metric can be marked verified with verified_by and verified_date.</li>
+    </ol>
+
+    <h2>Featured Partner labeling</h2>
+    <p>A <strong>Featured Partner</strong> badge means the company paid for a labeled directory placement. The badge is required on every surface that shows that vendor, including the directory, profile, compare table, and match results. The badge cannot be removed while <code>tier: featured</code> is set. Featured status never adds points to the match score. The scoring config sets <code>featured_boost</code> to 0.</p>
+
+    <h2>Sample listings</h2>
+    <p>The first five profiles in this repository are illustrative samples. They exist so operators can see the interface before live vendors are approved. Sample profiles never enter published benchmarks.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+    </div>
+  </footer>
+  <script type="module" src="./js/methodology.js"></script>
+</body>
+</html>

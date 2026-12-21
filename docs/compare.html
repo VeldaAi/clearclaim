@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare vendors · ClearClaim</title>
+  <meta name="description" content="Side-by-side comparison of up to three behavioral health billing companies.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">Cc</span>
+        <span>
+          <strong>ClearClaim</strong>
+          <em>Compare billing partners with confidence.</em>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html">Directory</a>
+        <a href="./match.html">Match</a>
+        <a href="./compare.html" aria-current="page">Compare</a>
+        <a href="./calculator.html">Calculator</a>
+        <a href="./toolkit.html">Toolkit</a>
+        <a href="./benchmarks.html">Benchmarks</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./newsletter/index.html">Newsletter</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="page-hero">
+      <p class="eyebrow">Side by side</p>
+      <h1>Compare up to three billing companies</h1>
+      <p class="lede">Share the URL after you pick vendors. Featured Partner badges stay visible and do not change the comparison fields.</p>
+    </section>
+    <p id="status">Loading vendors…</p>
+    <div id="compare-picker" class="toolbar choice-grid"></div>
+    <div id="compare-root"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+    </div>
+  </footer>
+  <script type="module" src="./js/compare.js"></script>
+</body>
+</html>

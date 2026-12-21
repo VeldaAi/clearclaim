@@ -1,0 +1,146 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import test from "node:test";
+import yaml from "js-yaml";
+import { ROOT, loadVendorFiles, readJson } from "./lib/load.mjs";
+import { validateScoring, validateVendors } from "./validate.mjs";
+import { buildBenchmarks } from "./benchmarks.mjs";
+import { rankMatches, scoreVendor } from "../site/js/score.js";
+import { estimateLeakage } from "../site/js/calculator.js";
+
+const PAGES = [
+  "site/index.html",
+  "site/vendor.html",
+  "site/compare.html",
+  "site/match.html",
+  "site/calculator.html",
+  "site/toolkit.html",
+  "site/benchmarks.html",
+  "site/methodology.html",
+  "site/newsletter/index.html",
+  "site/newsletter/welcome.html",
+];
+
+const FOOTER = "ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.";
+
+function liveVendor(i, level = "residential") {
+  return {
+    slug: `live-vendor-${i}`,
+    name: `Live Vendor ${i}`,
+    sample: false,
+    verified: true,
+    levels_of_care: [level],
+    pricing: { fee_percent_min: 5 + i * 0.1 },
+    contract: { termination_notice_days: 30 + i, auto_renew: i % 2 === 0 },
+  };
+}
+
+test("valid sample vendors pass schema validation", () => {
+  const result = validateVendors(loadVendorFiles());
+  assert.equal(result.ok, true, result.errors.join("\n"));
+  assert.equal(validateScoring().ok, true);
+});
+
+test("invalid vendor YAML fails schema validation", () => {
+  const raw = fs.readFileSync(path.join(ROOT, "scripts/fixtures/invalid-vendor.yml"), "utf8");
+  const data = yaml.load(raw, { schema: yaml.JSON_SCHEMA });
+  const result = validateVendors([{ file: "invalid-vendor.yml", data }]);
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.length > 3);
+});
+
+test("build compiles YAML vendors into JSON for the browser", () => {
+  const build = spawnSync("npm", ["run", "build"], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(build.status, 0, build.stdout + build.stderr);
+  const site = readJson("site/data/vendors.json");
+  const docs = readJson("docs/data/vendors.json");
+  assert.equal(site.count, 5);
+  assert.equal(docs.count, 5);
+  assert.equal(site.vendors[0].slug, docs.vendors[0].slug);
+  assert.ok(site.vendors.some((vendor) => vendor.tier === "featured"));
+  assert.ok(site.vendors.every((vendor) => vendor.sample === true));
+  assert.equal(typeof site.vendors[0].name, "string");
+});
+
+test("match scoring is deterministic and ignores featured placement", () => {
+  const vendors = readJson("site/data/vendors.json").vendors;
+  const scoring = readJson("data/scoring.json");
+  const answers = {
+    level_of_care: "residential",
+    facility_size: "medium",
+    monthly_volume: "200_800",
+    payer_mix: ["commercial", "medicaid"],
+    billing_model: "percent_of_collections",
+    emr: "kipu",
+    pain_points: ["denials", "slow_collections"],
+  };
+  const first = rankMatches(vendors, answers, scoring);
+  const second = rankMatches(vendors, answers, scoring);
+  assert.deepEqual(first, second);
+  assert.ok(first.length >= 3 && first.length <= 5);
+
+  const featured = vendors.find((vendor) => vendor.tier === "featured");
+  const clone = structuredClone(featured);
+  clone.tier = "standard";
+  const featuredScore = scoreVendor(featured, answers, scoring);
+  const standardScore = scoreVendor(clone, answers, scoring);
+  assert.equal(featuredScore.score, standardScore.score);
+  assert.equal(scoring.featured_boost, 0);
+});
+
+test("benchmarks suppress cohorts until n >= 5 live verified vendors", () => {
+  const samples = loadVendorFiles().map((entry) => entry.data);
+  const suppressed = buildBenchmarks(samples, "2026-12-21T00:00:00.000Z");
+  assert.equal(suppressed.published, false);
+  assert.equal(suppressed.cohorts.length, 0);
+  assert.equal(suppressed.status, "sample_only");
+
+  const four = [1, 2, 3, 4].map((i) => liveVendor(i));
+  const stillHidden = buildBenchmarks(four, "2026-12-21T00:00:00.000Z");
+  assert.equal(stillHidden.published, false);
+  assert.ok(stillHidden.suppressed.some((row) => row.n === 4));
+
+  const five = [1, 2, 3, 4, 5].map((i) => liveVendor(i));
+  const published = buildBenchmarks(five, "2026-12-21T00:00:00.000Z");
+  assert.equal(published.published, true);
+  assert.equal(published.cohorts[0].n, 5);
+  assert.equal(published.cohorts[0].level_of_care, "residential");
+});
+
+test("HTML and JS integrity across all pages", () => {
+  for (const page of PAGES) {
+    const html = fs.readFileSync(path.join(ROOT, page), "utf8");
+    const docsHtml = fs.readFileSync(path.join(ROOT, page.replace("site/", "docs/")), "utf8");
+    assert.equal(html.includes(FOOTER), true, `${page} missing compliance footer`);
+    assert.equal(docsHtml.includes(FOOTER), true, `docs copy of ${page} missing footer`);
+    assert.equal(/cdn\.|unpkg\.com|jsdelivr|googleapis\.com/.test(html), false, `${page} has a CDN dependency`);
+    assert.equal(html.includes("favicon.svg"), true, `${page} missing favicon`);
+    assert.equal(/patient name|date of birth|ssn|member id/i.test(html) && /<input/i.test(html) && /name="patient/i.test(html), false);
+  }
+
+  const index = fs.readFileSync(path.join(ROOT, "site/index.html"), "utf8");
+  assert.equal(index.includes("./js/fuse.min.js"), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "site/js/fuse.min.js")), true);
+  assert.equal(fs.readFileSync(path.join(ROOT, "site/js/fuse.min.js"), "utf8").includes("Fuse"), true);
+
+  const directoryJs = fs.readFileSync(path.join(ROOT, "site/js/directory.js"), "utf8");
+  const vendorJs = fs.readFileSync(path.join(ROOT, "site/js/vendor.js"), "utf8");
+  const commonJs = fs.readFileSync(path.join(ROOT, "site/js/common.js"), "utf8");
+  assert.equal(commonJs.includes("Featured Partner"), true);
+  assert.equal(directoryJs.includes("featuredBadge"), true);
+  assert.equal(vendorJs.includes("Verified"), true);
+  assert.equal(vendorJs.includes("Vendor-Claimed"), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "site/downloads/clearclaim-scorecard.csv")), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "site/feed.xml")), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "docs/feed.xml")), true);
+});
+
+test("calculator math stays client-side and deterministic", () => {
+  const a = estimateLeakage({ billed: 400000, collectionRate: 88, denialRate: 12, daysInAr: 48 });
+  const b = estimateLeakage({ billed: 400000, collectionRate: 88, denialRate: 12, daysInAr: 48 });
+  assert.deepEqual(a, b);
+  assert.ok(a.annual > 0);
+  assert.ok(a.low < a.high);
+});

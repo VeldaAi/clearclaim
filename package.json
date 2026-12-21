@@ -1,0 +1,22 @@
+{
+  "name": "clearclaim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClearClaim — independent comparison and matching directory for behavioral health billing companies",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "benchmarks": "node scripts/benchmarks.mjs",
+    "newsletter": "node scripts/newsletter.mjs",
+    "test": "node --test --test-concurrency=1 scripts/test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "fuse.js": "7.0.0",
+    "js-yaml": "^4.1.0"
+  }
+}
