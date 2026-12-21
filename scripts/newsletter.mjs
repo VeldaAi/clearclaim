@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, ensureDir } from "./lib/load.mjs";
 import { SITE_BASE } from "./lib/site.mjs";
+import { pageShell } from "./lib/html.mjs";
 
 function parseFrontMatter(raw) {
   if (!raw.startsWith("---\n")) return { meta: {}, body: raw };
@@ -66,58 +67,15 @@ export function markdownToHtml(markdown) {
   return html.join("\n");
 }
 
-function pageShell({ title, description, body, base = "..", canonicalPath }) {
-  const canonical = `${SITE_BASE}${canonicalPath}`;
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(title)} · ClearClaim</title>
-  <meta name="description" content="${escapeHtml(description)}">
-  <link rel="canonical" href="${canonical}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="${escapeHtml(title)} · ClearClaim">
-  <meta property="og:description" content="${escapeHtml(description)}">
-  <meta property="og:url" content="${canonical}">
-  <link rel="icon" href="${base}/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${base}/css/styles.css">
-  <link rel="alternate" type="application/rss+xml" title="ClearClaim newsletter" href="${base}/feed.xml">
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="${base}/index.html">
-        <span class="brand-mark" aria-hidden="true">Cc</span>
-        <span>
-          <strong>ClearClaim</strong>
-          <em>Compare billing partners with confidence.</em>
-        </span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <a href="${base}/index.html">Directory</a>
-        <a href="${base}/match.html">Match</a>
-        <a href="${base}/compare.html">Compare</a>
-        <a href="${base}/calculator.html">Calculator</a>
-        <a href="${base}/toolkit.html">Toolkit</a>
-        <a href="${base}/benchmarks.html">Benchmarks</a>
-        <a href="${base}/methodology.html">Methodology</a>
-        <a href="${base}/newsletter/index.html" aria-current="page">Newsletter</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main" class="wrap prose">
-    ${body}
-  </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
-    </div>
-  </footer>
-</body>
-</html>
-`;
+function newsletterShell({ title, description, body, canonicalPath }) {
+  return pageShell({
+    title: `${title} · ClearClaim`,
+    description,
+    canonicalPath,
+    currentPath: "/newsletter/index.html",
+    extraHead: `  <link rel="alternate" type="application/rss+xml" title="ClearClaim newsletter" href="../feed.xml">`,
+    body,
+  });
 }
 
 export function loadPosts(dir = path.join(ROOT, "newsletter")) {
@@ -159,7 +117,7 @@ export function buildNewsletter(siteDir = path.join(ROOT, "site")) {
 
   fs.writeFileSync(
     path.join(newsletterDir, "index.html"),
-    pageShell({
+    newsletterShell({
       title: "Newsletter",
       description: "ClearClaim notes for treatment facility operators.",
       canonicalPath: "/newsletter/index.html",
@@ -173,7 +131,7 @@ export function buildNewsletter(siteDir = path.join(ROOT, "site")) {
   for (const post of posts) {
     fs.writeFileSync(
       path.join(newsletterDir, `${post.slug}.html`),
-      pageShell({
+      newsletterShell({
         title: post.title,
         description: post.summary,
         canonicalPath: `/newsletter/${post.slug}.html`,

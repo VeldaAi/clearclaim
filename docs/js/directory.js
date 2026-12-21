@@ -72,7 +72,7 @@ function render() {
       const levels = formatList(vendor.levels_of_care, "level_of_care");
       return `<article class="vendor-card">
         <div class="card-top">
-          <h2><a href="vendor.html?slug=${encodeURIComponent(vendor.slug)}">${escapeHtml(vendor.name)}</a></h2>
+          <h2><a href="vendors/${encodeURIComponent(vendor.slug)}.html">${escapeHtml(vendor.name)}</a></h2>
           <div class="badge-row">${featuredBadge(vendor)}${sampleBadge(vendor)}${verifiedBadge(vendor)}</div>
         </div>
         <p class="muted">${escapeHtml(formatLocation(vendor))}</p>
@@ -85,7 +85,7 @@ function render() {
           <div><dt>Coverage</dt><dd>${escapeHtml(formatCoverage(vendor))}</dd></div>
         </dl>
         <div class="card-actions">
-          <a class="button" href="vendor.html?slug=${encodeURIComponent(vendor.slug)}">View profile</a>
+          <a class="button" href="vendors/${encodeURIComponent(vendor.slug)}.html">View profile</a>
           <a class="button button-ghost" href="compare.html?vendors=${encodeURIComponent(vendor.slug)}">Add to compare</a>
         </div>
       </article>`;
@@ -101,7 +101,7 @@ function injectJsonLd(vendors) {
     itemListElement: vendors.map((vendor, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${SITE_BASE}/vendor.html?slug=${vendor.slug}`,
+      url: `${SITE_BASE}/vendors/${vendor.slug}.html`,
       name: vendor.name,
     })),
   };
@@ -127,6 +127,23 @@ async function init() {
     fillSelect(document.getElementById("filter-emr"), uniqueSorted(state.vendors.flatMap((v) => v.emrs ?? [])), "emr");
     fillSelect(document.getElementById("filter-state"), uniqueSorted(state.vendors.flatMap((v) => v.states ?? [])));
     fillSelect(document.getElementById("filter-pricing"), uniqueSorted(state.vendors.map((v) => v.pricing?.model)), "pricing");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("emr")) {
+      state.emr = params.get("emr");
+      document.getElementById("filter-emr").value = state.emr;
+    }
+    if (params.get("level")) {
+      state.level = params.get("level");
+      document.getElementById("filter-level").value = state.level;
+    }
+    if (params.get("state")) {
+      state.state = params.get("state");
+      document.getElementById("filter-state").value = state.state;
+    }
+    if (params.get("service")) {
+      state.service = params.get("service");
+      document.getElementById("filter-service").value = state.service;
+    }
     injectJsonLd(state.vendors);
     render();
     status.hidden = true;

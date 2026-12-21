@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behavioral health denial code lookup · ClearClaim</title>
+  <meta name="description" content="Search original ClearClaim notes for high-frequency behavioral health CARC denial codes and appeal checklists. Official X12 wording is linked, not copied.">
+  <link rel="canonical" href="https://clearclaim.velda.ai/tools/denial-codes/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Behavioral health denial code lookup · ClearClaim">
+  <meta property="og:description" content="Search behavioral health denial codes and appeal checklists.">
+  <meta property="og:url" content="https://clearclaim.velda.ai/tools/denial-codes/index.html">
+  <meta property="og:image" content="https://clearclaim.velda.ai/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://clearclaim.velda.ai/assets/og-image.png">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ClearClaim denial code lookup","url":"https://clearclaim.velda.ai/tools/denial-codes/index.html","applicationCategory":"BusinessApplication"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">Cc</span>
+        <span>
+          <strong>ClearClaim</strong>
+          <em>Compare billing partners with confidence.</em>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html">Directory</a>
+        <a href="../../match.html">Match</a>
+        <a href="../../compare.html">Compare</a>
+        <a href="../index.html" aria-current="page">Free Tools</a>
+        <a href="../../for-vendors/index.html">For Billing Companies</a>
+        <a href="../../methodology.html">Methodology</a>
+        <a href="../../newsletter/index.html">Newsletter</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="page-hero">
+      <p class="eyebrow">Appeal playbook</p>
+      <h1>Behavioral health denial code lookup</h1>
+      <p class="lede">ClearClaim explanations are original plain-English notes. They are not the official X12 text. Confirm current wording at <a href="https://x12.org/codes/claim-adjustment-reason-codes" rel="noopener noreferrer">x12.org</a>.</p>
+    </section>
+    <form class="toolbar filters" id="denial-filters">
+      <label>Search
+        <input id="search" type="search" placeholder="CO-16, authorization, timely filing">
+      </label>
+      <label>Category
+        <select id="filter-category"><option value="">All categories</option></select>
+      </label>
+      <label class="check"><input id="filter-favorites" type="checkbox"> Saved codes only</label>
+    </form>
+    <p id="result-count" class="muted"></p>
+    <p id="status">Loading denial codes…</p>
+    <div id="code-list" class="note-list"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+    </div>
+  </footer>
+  <script src="../../js/fuse.min.js"></script>
+  <script type="module" src="../../js/denial-codes.js"></script>
+</body>
+</html>

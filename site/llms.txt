@@ -11,15 +11,39 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
 - Directory: https://clearclaim.velda.ai/index.html
 - Match questionnaire: https://clearclaim.velda.ai/match.html
 - Compare vendors: https://clearclaim.velda.ai/compare.html
+- Free tools: https://clearclaim.velda.ai/tools/index.html
+- Denial code lookup: https://clearclaim.velda.ai/tools/denial-codes/index.html
+- HCPCS reference: https://clearclaim.velda.ai/tools/hcpcs-codes/index.html
+- Contract grader: https://clearclaim.velda.ai/tools/contract-grader/index.html
+- RFP generator: https://clearclaim.velda.ai/tools/rfp-generator/index.html
 - Revenue leakage calculator: https://clearclaim.velda.ai/calculator.html
 - Free toolkit: https://clearclaim.velda.ai/toolkit.html
+- For billing companies: https://clearclaim.velda.ai/for-vendors/index.html
+- EMR pages: https://clearclaim.velda.ai/emr/index.html
+- Level-of-care pages: https://clearclaim.velda.ai/levels/index.html
+- State pages: https://clearclaim.velda.ai/states/index.html
 - Benchmarks: https://clearclaim.velda.ai/benchmarks.html
 - Methodology: https://clearclaim.velda.ai/methodology.html
 - Newsletter: https://clearclaim.velda.ai/newsletter/index.html
 
+## Vendor profiles
+
+- Capture RCM (Capture RCM Operations): https://clearclaim.velda.ai/vendors/capture-rcm.html
+- Cipher Billing: https://clearclaim.velda.ai/vendors/cipher-billing.html
+- Datapro Billing Service: https://clearclaim.velda.ai/vendors/datapro-billing-service.html
+- Hansei Solutions: https://clearclaim.velda.ai/vendors/hansei-solutions.html
+- Health Revenue Intelligence (HRI): https://clearclaim.velda.ai/vendors/health-revenue-intelligence.html
+- Integrity Billing Company: https://clearclaim.velda.ai/vendors/integrity-billing-company.html
+- PRRS (Professional Revenue Recovery Solutions, Inc.): https://clearclaim.velda.ai/vendors/prrs.html
+- Revenant Care: https://clearclaim.velda.ai/vendors/revenant-care.html
+- Revenue Logic: https://clearclaim.velda.ai/vendors/revenue-logic.html
+- Smart MB Services (Smart Services LLC): https://clearclaim.velda.ai/vendors/smart-mb-services.html
+
 ## Data
 
 - Vendor JSON: https://clearclaim.velda.ai/data/vendors.json
+- Denial codes: https://clearclaim.velda.ai/data/denial-codes.json
+- HCPCS BH codes: https://clearclaim.velda.ai/data/hcpcs-bh.json
 - Public scoring config: https://clearclaim.velda.ai/data/scoring.json
 - Benchmarks: https://clearclaim.velda.ai/data/benchmarks.json
 
@@ -29,3 +53,4 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
 - Directory profiles are real behavioral health billing companies sourced from public vendor websites unless marked sample: true.
 - Metrics and pricing not published on vendor websites are marked "Not publicly disclosed" until vendor-verified.
 - Benchmarks publish only when a cohort has n >= 5 live verified vendors.
+- Denial-code notes are original ClearClaim wording. Official X12 text is at https://x12.org/codes/claim-adjustment-reason-codes.

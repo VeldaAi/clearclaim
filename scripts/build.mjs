@@ -6,6 +6,7 @@ import { validateScoring, validateVendors } from "./validate.mjs";
 import { buildBenchmarks } from "./benchmarks.mjs";
 import { buildNewsletter } from "./newsletter.mjs";
 import { SITE_BASE, SITE_HOST } from "./lib/site.mjs";
+import { generateSite, LASTMOD } from "./generate.mjs";
 
 function runValidate() {
   const result = spawnSync(process.execPath, [path.join(ROOT, "scripts/validate.mjs")], {
@@ -27,7 +28,7 @@ function compileVendors() {
 }
 
 function copyDataFiles() {
-  for (const file of ["scoring.json", "benchmarks.json", "schema.json"]) {
+  for (const file of ["scoring.json", "benchmarks.json", "schema.json", "denial-codes.json", "hcpcs-bh.json", "landings.json"]) {
     const src = path.join(ROOT, "data", file);
     for (const destRoot of ["site/data", "docs/data"]) {
       fs.mkdirSync(path.join(ROOT, destRoot), { recursive: true });
@@ -36,25 +37,24 @@ function copyDataFiles() {
   }
 }
 
-function writeDiscoveryFiles() {
-  const pages = [
-    "index.html",
-    "vendor.html",
-    "compare.html",
-    "match.html",
-    "calculator.html",
-    "toolkit.html",
-    "benchmarks.html",
-    "methodology.html",
-    "newsletter/index.html",
-    "newsletter/welcome.html",
-  ];
+function collectHtmlPages(dir, prefix = "") {
+  const abs = path.join(ROOT, dir);
+  const pages = [];
+  if (!fs.existsSync(abs)) return pages;
+  for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) pages.push(...collectHtmlPages(path.join(dir, entry.name), rel));
+    else if (entry.name.endsWith(".html") && entry.name !== "thanks.html") pages.push(rel);
+  }
+  return pages.sort();
+}
+
+function writeDiscoveryFiles(vendors) {
+  const pages = collectHtmlPages("site");
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
-  .map(
-    (page) => `  <url><loc>${SITE_BASE}/${page}</loc></url>`
-  )
+  .map((page) => `  <url><loc>${SITE_BASE}/${page}</loc><lastmod>${LASTMOD}</lastmod></url>`)
   .join("\n")}
 </urlset>
 `;
@@ -63,6 +63,9 @@ Allow: /
 
 Sitemap: ${SITE_BASE}/sitemap.xml
 `;
+  const vendorLines = vendors
+    .map((vendor) => `- ${vendor.name}: ${SITE_BASE}/vendors/${vendor.slug}.html`)
+    .join("\n");
   const llms = `# ClearClaim
 
 > Independent comparison and matching directory for behavioral health billing companies. Tagline: Compare billing partners with confidence.
@@ -76,15 +79,30 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
 - Directory: ${SITE_BASE}/index.html
 - Match questionnaire: ${SITE_BASE}/match.html
 - Compare vendors: ${SITE_BASE}/compare.html
+- Free tools: ${SITE_BASE}/tools/index.html
+- Denial code lookup: ${SITE_BASE}/tools/denial-codes/index.html
+- HCPCS reference: ${SITE_BASE}/tools/hcpcs-codes/index.html
+- Contract grader: ${SITE_BASE}/tools/contract-grader/index.html
+- RFP generator: ${SITE_BASE}/tools/rfp-generator/index.html
 - Revenue leakage calculator: ${SITE_BASE}/calculator.html
 - Free toolkit: ${SITE_BASE}/toolkit.html
+- For billing companies: ${SITE_BASE}/for-vendors/index.html
+- EMR pages: ${SITE_BASE}/emr/index.html
+- Level-of-care pages: ${SITE_BASE}/levels/index.html
+- State pages: ${SITE_BASE}/states/index.html
 - Benchmarks: ${SITE_BASE}/benchmarks.html
 - Methodology: ${SITE_BASE}/methodology.html
 - Newsletter: ${SITE_BASE}/newsletter/index.html
 
+## Vendor profiles
+
+${vendorLines}
+
 ## Data
 
 - Vendor JSON: ${SITE_BASE}/data/vendors.json
+- Denial codes: ${SITE_BASE}/data/denial-codes.json
+- HCPCS BH codes: ${SITE_BASE}/data/hcpcs-bh.json
 - Public scoring config: ${SITE_BASE}/data/scoring.json
 - Benchmarks: ${SITE_BASE}/data/benchmarks.json
 
@@ -94,6 +112,7 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
 - Directory profiles are real behavioral health billing companies sourced from public vendor websites unless marked sample: true.
 - Metrics and pricing not published on vendor websites are marked "Not publicly disclosed" until vendor-verified.
 - Benchmarks publish only when a cohort has n >= 5 live verified vendors.
+- Denial-code notes are original ClearClaim wording. Official X12 text is at https://x12.org/codes/claim-adjustment-reason-codes.
 `;
 
   for (const destRoot of ["site", "docs"]) {
@@ -119,6 +138,38 @@ function preserveCname() {
   fs.writeFileSync(docsCname, `${SITE_HOST}\n`);
 }
 
+function writeOgPng() {
+  const pngPath = path.join(ROOT, "site/assets/og-image.png");
+  fs.mkdirSync(path.dirname(pngPath), { recursive: true });
+  if (fs.existsSync(pngPath) && fs.statSync(pngPath).size > 10000) return;
+  const py = `
+import struct, zlib
+w, h = 1200, 630
+def chunk(tag, data):
+    return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff)
+rows = []
+for y in range(h):
+    row = bytearray([0])
+    for x in range(w):
+        if x < 24:
+            row += bytes([15, 95, 92])
+        elif 72 <= x <= 160 and 72 <= y <= 160:
+            row += bytes([15, 95, 92])
+        else:
+            row += bytes([244, 239, 228])
+    rows.append(bytes(row))
+raw = b''.join(rows)
+ihdr = struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)
+png = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', ihdr) + chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b'')
+open(${JSON.stringify(pngPath)}, 'wb').write(png)
+`;
+  const result = spawnSync("python3", ["-c", py], { encoding: "utf8" });
+  if (result.status !== 0) {
+    console.error(result.stderr || "Could not write og-image.png");
+    process.exit(1);
+  }
+}
+
 function main() {
   runValidate();
   const vendors = loadVendorFiles().map((entry) => entry.data);
@@ -134,6 +185,8 @@ function main() {
 
   fs.mkdirSync(path.join(ROOT, "site/data"), { recursive: true });
   compileVendors();
+  generateSite(vendors);
+  writeOgPng();
   buildNewsletter(path.join(ROOT, "site"));
   copyDataFiles();
 
@@ -142,7 +195,7 @@ function main() {
   copyDir("site", "docs");
   compileVendors();
   copyDataFiles();
-  writeDiscoveryFiles();
+  writeDiscoveryFiles(vendors);
   preserveCname();
 
   const fuseSrc = path.join(ROOT, "site/js/fuse.min.js");

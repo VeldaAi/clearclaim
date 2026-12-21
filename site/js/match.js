@@ -27,7 +27,7 @@ function renderResults(matches, vendors) {
       return `<article class="vendor-card">
         <p class="eyebrow">Match ${index + 1} · score ${match.score}</p>
         <div class="badge-row">${featuredBadge(vendor)}${sampleBadge(vendor)}</div>
-        <h2><a href="vendor.html?slug=${encodeURIComponent(match.slug)}">${escapeHtml(match.name)}</a></h2>
+        <h2><a href="vendors/${encodeURIComponent(match.slug)}.html">${escapeHtml(match.name)}</a></h2>
         <h3>Why it fits</h3>
         <ul>${reasons || "<li>Partial fit based on the public scoring weights.</li>"}</ul>
         <h3>Watch-outs</h3>
@@ -38,9 +38,28 @@ function renderResults(matches, vendors) {
     .join("");
 }
 
+function applyQuery(form) {
+  const params = new URLSearchParams(window.location.search);
+  for (const name of ["level_of_care", "facility_size", "monthly_volume", "billing_model", "emr"]) {
+    const value = params.get(name);
+    if (value && form[name]) form[name].value = value;
+  }
+  const pains = (params.get("pain_points") || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .slice(0, 2);
+  if (pains.length) {
+    form.querySelectorAll('[name="pain_points"]').forEach((input) => {
+      input.checked = pains.includes(input.value);
+    });
+  }
+}
+
 async function init() {
   const form = document.getElementById("match-form");
   const status = document.getElementById("status");
+  applyQuery(form);
   const painInputs = [...form.querySelectorAll('[name="pain_points"]')];
 
   painInputs.forEach((input) => {

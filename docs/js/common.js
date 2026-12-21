@@ -48,7 +48,21 @@ export const LABELS = {
     days_in_ar: "Days in AR",
     first_pass_acceptance_pct: "First-pass acceptance",
   },
+  pain_points: {
+    denials: "Denial rates",
+    slow_collections: "Slow collections",
+    credentialing: "Credentialing delays",
+    reporting: "Weak reporting",
+    staffing: "Billing staff turnover",
+    payer_mix_complexity: "Complex payer mix",
+    emr_mismatch: "EMR mismatch",
+    contract_lock_in: "Contract lock-in",
+  },
 };
+
+export function vendorProfileHref(slug, base = ".") {
+  return `${base}/vendors/${encodeURIComponent(slug)}.html`;
+}
 
 export const STATE_NAMES = {
   AL: "Alabama",
@@ -265,12 +279,14 @@ export function setStatus(el, message, isError = false) {
 }
 
 export function currentNav() {
-  const file = window.location.pathname.split("/").pop() || "index.html";
+  const path = window.location.pathname.replace(/\/$/, "") || "/index.html";
   document.querySelectorAll(".nav a").forEach((link) => {
     const href = link.getAttribute("href") || "";
-    if (href.endsWith(file) || (file === "" && href.endsWith("index.html"))) {
-      link.setAttribute("aria-current", "page");
-    }
+    const resolved = new URL(href, window.location.href).pathname.replace(/\/$/, "");
+    const section = resolved.replace(/\/index\.html$/, "");
+    const onSection = resolved === path || path === section || path.startsWith(`${section}/`);
+    if (onSection) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
   });
 }
 

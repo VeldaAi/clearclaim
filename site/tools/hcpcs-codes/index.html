@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behavioral health HCPCS reference · ClearClaim</title>
+  <meta name="description" content="CMS HCPCS Level II H-codes and S-codes used in behavioral health and SUD billing, plus a client-side revenue estimator.">
+  <link rel="canonical" href="https://clearclaim.velda.ai/tools/hcpcs-codes/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Behavioral health HCPCS reference · ClearClaim">
+  <meta property="og:description" content="CMS HCPCS H-codes and S-codes with a revenue estimator.">
+  <meta property="og:url" content="https://clearclaim.velda.ai/tools/hcpcs-codes/index.html">
+  <meta property="og:image" content="https://clearclaim.velda.ai/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://clearclaim.velda.ai/assets/og-image.png">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ClearClaim HCPCS revenue estimator","url":"https://clearclaim.velda.ai/tools/hcpcs-codes/index.html"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">Cc</span>
+        <span>
+          <strong>ClearClaim</strong>
+          <em>Compare billing partners with confidence.</em>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html">Directory</a>
+        <a href="../../match.html">Match</a>
+        <a href="../../compare.html">Compare</a>
+        <a href="../index.html" aria-current="page">Free Tools</a>
+        <a href="../../for-vendors/index.html">For Billing Companies</a>
+        <a href="../../methodology.html">Methodology</a>
+        <a href="../../newsletter/index.html">Newsletter</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="page-hero">
+      <p class="eyebrow">CMS public-use codes</p>
+      <h1>HCPCS reference and revenue estimator</h1>
+      <p class="lede">Look up behavioral health H-codes and S-codes, then estimate monthly collections from census, your blended rate, denial rate, and collection rate. CPT descriptors are omitted.</p>
+    </section>
+    <p id="status">Loading HCPCS data…</p>
+    <form id="hcpcs-form" class="panel stack">
+      <label>Code
+        <select name="code" required></select>
+      </label>
+      <label>Daily census
+        <input name="census" type="number" min="0" step="1" value="20" required>
+      </label>
+      <label>Billable days per month
+        <input name="days" type="number" min="0" step="1" value="30" required>
+      </label>
+      <label>Estimated reimbursement rate per day or unit (USD)
+        <input name="rate" type="number" min="0" step="1" value="450" required>
+      </label>
+      <label>Commercial mix (%)
+        <input name="commercial" type="number" min="0" max="100" value="60">
+      </label>
+      <label>Medicaid mix (%)
+        <input name="medicaid" type="number" min="0" max="100" value="30">
+      </label>
+      <label>Medicare mix (%)
+        <input name="medicare" type="number" min="0" max="100" value="10">
+      </label>
+      <label>Denial rate (%)
+        <input name="denial" type="number" min="0" max="100" step="0.1" value="12">
+      </label>
+      <label>Collection rate on paid claims (%)
+        <input name="collection" type="number" min="0" max="100" step="0.1" value="92">
+      </label>
+      <label>Billing fee (% of collections)
+        <input name="fee" type="number" min="0" max="20" step="0.1" value="7">
+      </label>
+      <p class="warning">Do not enter patient names, dates of birth, member IDs, or claim-level details.</p>
+      <button class="button" type="submit">Estimate revenue</button>
+    </form>
+    <section id="hcpcs-output" class="panel" aria-live="polite"></section>
+    <p id="hcpcs-source" class="muted"></p>
+    <h2>Code reference</h2>
+    <div id="code-list" class="note-list"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+    </div>
+  </footer>
+  <script type="module" src="../../js/hcpcs-codes.js"></script>
+</body>
+</html>
