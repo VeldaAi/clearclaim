@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RFP and switching-plan generator · ClearClaim</title>
+  <meta name="description" content="Build a behavioral health billing RFP and a 30/60/90-day switching timeline, then open Match with your selections.">
+  <link rel="canonical" href="https://clearclaim.velda.ai/tools/rfp-generator/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RFP and switching-plan generator · ClearClaim">
+  <meta property="og:description" content="Printable RFP questionnaire and switching plan for treatment centers.">
+  <meta property="og:url" content="https://clearclaim.velda.ai/tools/rfp-generator/index.html">
+  <meta property="og:image" content="https://clearclaim.velda.ai/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://clearclaim.velda.ai/assets/og-image.png">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">Cc</span>
+        <span>
+          <strong>ClearClaim</strong>
+          <em>Compare billing partners with confidence.</em>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html">Directory</a>
+        <a href="../../match.html">Match</a>
+        <a href="../../compare.html">Compare</a>
+        <a href="../index.html" aria-current="page">Free Tools</a>
+        <a href="../../for-vendors/index.html">For Billing Companies</a>
+        <a href="../../methodology.html">Methodology</a>
+        <a href="../../newsletter/index.html">Newsletter</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="page-hero">
+      <p class="eyebrow">Switching kit</p>
+      <h1>RFP and switching-plan generator</h1>
+      <p class="lede">Select levels of care, EMR, claim volume, and pain points. The generator builds a printable RFP and a 30/60/90-day switching plan. Do not enter patient information.</p>
+    </section>
+    <form id="rfp-form" class="panel stack">
+      <fieldset>
+        <legend>Levels of care</legend>
+        <div class="choice-grid">
+          <label class="check"><input type="checkbox" name="levels" value="detox" checked> Detox</label>
+          <label class="check"><input type="checkbox" name="levels" value="residential" checked> Residential</label>
+          <label class="check"><input type="checkbox" name="levels" value="php"> PHP</label>
+          <label class="check"><input type="checkbox" name="levels" value="iop"> IOP</label>
+          <label class="check"><input type="checkbox" name="levels" value="outpatient"> Outpatient</label>
+          <label class="check"><input type="checkbox" name="levels" value="mat"> MAT</label>
+          <label class="check"><input type="checkbox" name="levels" value="dual_diagnosis"> Dual diagnosis</label>
+        </div>
+      </fieldset>
+      <label>EMR
+        <select name="emr">
+          <option value="kipu">Kipu</option>
+          <option value="alleva">Alleva</option>
+          <option value="sunwave">Sunwave</option>
+          <option value="bestnotes">BestNotes</option>
+          <option value="lightning_step">Lightning Step</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Monthly claim volume
+        <select name="volume">
+          <option value="under_200">Under 200</option>
+          <option value="200_800" selected>200–800</option>
+          <option value="800_2500">800–2,500</option>
+          <option value="over_2500">Over 2,500</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Top pain points</legend>
+        <div class="choice-grid">
+          <label class="check"><input type="checkbox" name="pains" value="denials" checked> Denial rates</label>
+          <label class="check"><input type="checkbox" name="pains" value="slow_collections" checked> Slow collections</label>
+          <label class="check"><input type="checkbox" name="pains" value="credentialing"> Credentialing delays</label>
+          <label class="check"><input type="checkbox" name="pains" value="emr_mismatch"> EMR mismatch</label>
+          <label class="check"><input type="checkbox" name="pains" value="contract_lock_in"> Contract lock-in</label>
+        </div>
+      </fieldset>
+      <button class="button" type="submit">Generate RFP and switching plan</button>
+    </form>
+    <section id="rfp-output" class="prose" aria-live="polite"></section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+    </div>
+  </footer>
+  <script type="module" src="../../js/rfp-generator.js"></script>
+</body>
+</html>

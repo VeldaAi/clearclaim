@@ -3,15 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vendor profile · ClearClaim</title>
-  <meta name="description" content="Behavioral health billing vendor profile with verified and vendor-claimed metrics.">
+  <title>Vendor profile · ClearClaim Behavioral Health Billing Directory</title>
+  <meta name="description" content="Behavioral health billing vendor profile. Old slug URLs redirect to a static vendor page.">
   <link rel="canonical" href="https://clearclaim.velda.ai/vendor.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Vendor profile · ClearClaim">
-  <meta property="og:description" content="Behavioral health billing vendor profile with verified and vendor-claimed metrics.">
+  <meta property="og:description" content="Behavioral health billing vendor profile.">
   <meta property="og:url" content="https://clearclaim.velda.ai/vendor.html">
+  <meta property="og:image" content="https://clearclaim.velda.ai/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://clearclaim.velda.ai/assets/og-image.png">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/styles.css">
+  <script>
+    (function () {
+      var slug = new URLSearchParams(window.location.search).get("slug");
+      if (!slug) return;
+      var target = "./vendors/" + encodeURIComponent(slug) + ".html";
+      var canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute("href", "https://clearclaim.velda.ai/vendors/" + encodeURIComponent(slug) + ".html");
+      window.location.replace(target);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,9 +41,8 @@
         <a href="./index.html">Directory</a>
         <a href="./match.html">Match</a>
         <a href="./compare.html">Compare</a>
-        <a href="./calculator.html">Calculator</a>
-        <a href="./toolkit.html">Toolkit</a>
-        <a href="./benchmarks.html">Benchmarks</a>
+        <a href="./tools/index.html">Free Tools</a>
+        <a href="./for-vendors/index.html">For Billing Companies</a>
         <a href="./methodology.html">Methodology</a>
         <a href="./newsletter/index.html">Newsletter</a>
       </nav>
@@ -41,8 +53,23 @@
     <div id="vendor-root"></div>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
+    <div class="wrap footer-grid">
       <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="./index.html">Directory</a>
+        <a href="./match.html">Match</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./tools/index.html">Free Tools</a>
+        <a href="./calculator.html">Calculator</a>
+        <a href="./toolkit.html">Toolkit</a>
+        <a href="./emr/index.html">EMR pages</a>
+        <a href="./levels/index.html">Levels of care</a>
+        <a href="./states/index.html">States</a>
+        <a href="./for-vendors/index.html">For Billing Companies</a>
+        <a href="./benchmarks.html">Benchmarks</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./newsletter/index.html">Newsletter</a>
+      </nav>
     </div>
   </footer>
   <script type="module" src="./js/vendor.js"></script>

@@ -16,7 +16,7 @@ npm test
 python3 -m http.server 4173 --directory site
 ```
 
-Open `http://localhost:4173`. The same files are mirrored in `/docs` so GitHub Pages can publish from `main` `/docs`.
+Open `http://localhost:4173`. The same files are mirrored in `/docs` so GitHub Pages can publish from `main` `/docs`. Static vendor profiles are generated at `/vendors/<slug>.html`. Old `vendor.html?slug=` links redirect there.
 
 The live site is `https://clearclaim.velda.ai`. `docs/CNAME` contains `clearclaim.velda.ai`, and `npm run build` rewrites that file so a clean `/docs` publish keeps the custom domain. Canonical URLs, the sitemap, robots.txt, the newsletter feed, and `llms.txt` all use `https://clearclaim.velda.ai`.
 
@@ -50,6 +50,7 @@ The live site is `https://clearclaim.velda.ai`. `docs/CNAME` contains `clearclai
 2. The site shows a **Featured Partner** badge on the directory, profile, compare table, and match results.
 3. Do not change `featured_boost`. It must stay `0`. Paid placement never boosts match scores.
 4. Read `COMPLIANCE.md` before offering any commission, percent-of-collections, or per-lead fee.
+5. Featured Partner checkout uses `FEATURED_CHECKOUT_URL` in `site/js/config.js`. Leave it empty to fall back to a prefilled email until a Stripe Payment Link is approved.
 
 ### Publish a newsletter post
 
@@ -87,5 +88,7 @@ The live site is `https://clearclaim.velda.ai`. `docs/CNAME` contains `clearclai
 - `/data/scoring.json` — public match weights
 - `/data/benchmarks.json` — generated anonymized benchmarks
 - `/scripts` — validate, build, benchmarks, newsletter, tests
+- `/data/denial-codes.json` — original behavioral health denial-code playbooks
+- `/data/hcpcs-bh.json` — CMS HCPCS Level II behavioral health codes
 - `/site` — source static site
-- `/docs` — GitHub Pages output
+- `/docs` — GitHub Pages output, including generated vendor, tool, and landing pages

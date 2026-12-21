@@ -1,0 +1,238 @@
+{
+  "emrs": [
+    {
+      "slug": "kipu",
+      "emr": "kipu",
+      "name": "Kipu",
+      "title": "Kipu billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Kipu support, plus questions to ask about live integration versus manual export.",
+      "intro": "Kipu is a common EMR in detox, residential, PHP, and IOP programs. A billing company that “works with Kipu” may mean a live integration, a scheduled export, or staff who re-key claims. Those are different operating models.",
+      "tips": [
+        "Ask whether charges flow from Kipu automatically or whether staff export a census file.",
+        "Ask who owns denial workpapers if the billing company leaves.",
+        "Ask how concurrent-review dates in Kipu are matched to authorized days before claims drop.",
+        "Ask whether Kipu user seats, API access, or extra fees sit outside the billing percentage."
+      ]
+    },
+    {
+      "slug": "alleva",
+      "emr": "alleva",
+      "name": "Alleva",
+      "title": "Alleva billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Alleva support, with integration questions for treatment-center operators.",
+      "intro": "Alleva is used by addiction-treatment programs that need clinical documentation and billing in one workflow. Listed support on a vendor website is a starting point, not proof of a live interface.",
+      "tips": [
+        "Ask for a sample of how Alleva encounters become claim lines.",
+        "Ask who fixes a rejected claim: the billing company, the facility, or both.",
+        "Ask how Alleva authorization fields are checked before residential claims go out.",
+        "Ask what happens to historical Alleva billing data if you switch billers."
+      ]
+    },
+    {
+      "slug": "sunwave",
+      "emr": "sunwave",
+      "name": "Sunwave",
+      "title": "Sunwave billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Sunwave support for treatment-center revenue cycle work.",
+      "intro": "Sunwave appears in several ClearClaim profiles that focus on behavioral health and SUD billing. Confirm the actual handoff from the EMR to the claim, including who posts ERAs.",
+      "tips": [
+        "Ask whether Sunwave ERA posting is done by the billing company or left to facility staff.",
+        "Ask how Sunwave attendance is reconciled to IOP or PHP units.",
+        "Ask for the export format you would receive if you ended the contract.",
+        "Ask whether Sunwave support is in-house or subcontracted."
+      ]
+    },
+    {
+      "slug": "bestnotes",
+      "emr": "bestnotes",
+      "name": "BestNotes",
+      "title": "BestNotes billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list BestNotes support, with questions about documentation-to-claim flow.",
+      "intro": "BestNotes is used by behavioral health programs that need clinical notes tied to billing. A vendor that lists BestNotes should be able to describe the note-to-claim path without vague “we integrate with all EMRs” language.",
+      "tips": [
+        "Ask which BestNotes note types are required before a claim is released.",
+        "Ask how missing signatures or late notes hold a claim.",
+        "Ask whether BestNotes reporting is included in weekly billing reports.",
+        "Ask who trains facility staff on the billing fields inside BestNotes."
+      ]
+    },
+    {
+      "slug": "lightning-step",
+      "emr": "lightning_step",
+      "name": "Lightning Step",
+      "title": "Lightning Step billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Lightning Step support for SUD and mental-health programs.",
+      "intro": "Lightning Step is listed by fewer ClearClaim vendors than Kipu. That makes the integration question sharper: either the biller has done the work, or your team will be exporting files.",
+      "tips": [
+        "Ask for a reference facility that bills from Lightning Step with this vendor.",
+        "Ask how Lightning Step levels of care map to H-codes on the claim.",
+        "Ask who monitors clearinghouse rejections.",
+        "Ask whether Lightning Step access continues after a billing contract ends."
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "slug": "detox",
+      "level": "detox",
+      "name": "Detox",
+      "title": "Detox billing companies · ClearClaim",
+      "description": "Billing companies that list detox coverage, plus the authorization, H-code, and denial issues detox programs see most often.",
+      "intro": "Detox billing is short-stay and authorization-heavy. A missed auth, a wrong detox H-code, or a coverage termination on day two can wipe out the stay.",
+      "challenges": [
+        "Authorization must cover every billed detox day, including extensions after concurrent review.",
+        "Acute versus sub-acute detox coding (H0011 versus H0010) has to match the authorized level.",
+        "Eligibility can change during a short stay; admission VOB is not enough.",
+        "Medical-necessity denials arrive quickly because the stay is short."
+      ],
+      "hcpcs": ["H0010", "H0011", "H0001"],
+      "denials": ["co-197", "co-15", "co-50", "co-27"]
+    },
+    {
+      "slug": "residential",
+      "level": "residential",
+      "name": "Residential",
+      "title": "Residential treatment billing companies · ClearClaim",
+      "description": "Billing companies that list residential coverage, with UR, per-diem, and continued-stay billing issues.",
+      "intro": "Residential programs bill per diem over many days. Revenue leaks when continued-stay reviews slip, room and board is mixed into clinical charges, or tail claims sit after discharge.",
+      "challenges": [
+        "Continued-stay authorizations have to be requested before the last approved day.",
+        "H0018, H0019, and H2036 are not interchangeable across payers.",
+        "Room and board may be non-covered even when the clinical per-diem pays.",
+        "Discharge does not end the work: appeals and late remits still need an owner."
+      ],
+      "hcpcs": ["H0018", "H0019", "H2036"],
+      "denials": ["co-197", "co-50", "co-119", "co-29"]
+    },
+    {
+      "slug": "php",
+      "level": "php",
+      "name": "PHP",
+      "title": "PHP billing companies · ClearClaim",
+      "description": "Billing companies that list PHP coverage, with attendance, per-diem, and authorization issues for partial hospitalization.",
+      "intro": "PHP sits between residential and IOP. Payers look at hours, attendance, and whether the billed day meets partial-hospitalization criteria.",
+      "challenges": [
+        "Attendance shortfalls can turn a PHP day into a denied or downcoded claim.",
+        "H0035 and SUD PHP mappings differ by payer.",
+        "Step-downs from residential need a new authorization, not a leftover residential auth.",
+        "Bundled therapies inside a PHP per-diem should not also be billed as separate sessions."
+      ],
+      "hcpcs": ["H0035", "H2012", "S9480"],
+      "denials": ["co-197", "co-97", "co-50", "co-16"]
+    },
+    {
+      "slug": "iop",
+      "level": "iop",
+      "name": "IOP",
+      "title": "IOP billing companies · ClearClaim",
+      "description": "Billing companies that list IOP coverage, with H0015, S9480, attendance, and authorization issues.",
+      "intro": "IOP programs often bill H0015 or S9480. The CMS H0015 descriptor itself talks about hours per day and days per week, so attendance and schedule design are billing issues, not only clinical ones.",
+      "challenges": [
+        "Confirm whether each payer wants H0015, S9480, or another IOP code.",
+        "Track hours and days so the billed program matches the IOP definition the payer uses.",
+        "Group counseling billed on top of an IOP per-diem often bundles and denies.",
+        "Evening IOP schedules still need the same auth and eligibility checks as daytime programs."
+      ],
+      "hcpcs": ["H0015", "S9480", "H0005"],
+      "denials": ["co-197", "co-97", "co-151", "co-16"]
+    },
+    {
+      "slug": "outpatient",
+      "level": "outpatient",
+      "name": "Outpatient mental health",
+      "title": "Outpatient mental health billing companies · ClearClaim",
+      "description": "Billing companies that list outpatient coverage, with eligibility, timed codes, and patient-responsibility issues.",
+      "intro": "Outpatient mental health billing is visit-based. Copays, deductibles, timed units, and credentialing drive more leakage than per-diem UR.",
+      "challenges": [
+        "Timed codes need start and stop times that support the billed units.",
+        "Patient responsibility (deductible, coinsurance, copay) has to be estimated before the visit.",
+        "Rendering clinician enrollment matters as much as the facility NPI.",
+        "Telehealth modifiers and place-of-service codes still cause front-end denials."
+      ],
+      "hcpcs": ["H0004", "H0036", "H2015"],
+      "denials": ["pr-1", "pr-2", "pr-3", "co-4", "co-170"]
+    },
+    {
+      "slug": "mat",
+      "level": "mat",
+      "name": "MAT",
+      "title": "MAT billing companies · ClearClaim",
+      "description": "Billing companies that list MAT coverage, with OTP, methadone, and counseling bundling issues.",
+      "intro": "Medication-assisted treatment billing mixes program licensing, drug administration, and counseling. Few ClearClaim vendors currently list MAT, so the matching set is smaller and should be read carefully.",
+      "challenges": [
+        "H0020 is tied to a licensed program; confirm the payer’s OTP rules.",
+        "Counseling may be bundled into the MAT service or billed separately, depending on the payer.",
+        "Take-home and dosing documentation can trigger records requests.",
+        "Medicaid MAT coverage rules vary by state even when a vendor is nationwide."
+      ],
+      "hcpcs": ["H0020", "H0006", "H0038"],
+      "denials": ["co-197", "co-96", "co-170", "co-226"]
+    },
+    {
+      "slug": "dual-diagnosis",
+      "level": "dual_diagnosis",
+      "name": "Dual diagnosis",
+      "title": "Dual diagnosis billing companies · ClearClaim",
+      "description": "Billing companies that list dual-diagnosis coverage, with coding and medical-necessity issues when mental health and SUD care overlap.",
+      "intro": "Dual-diagnosis programs bill into both mental-health and SUD benefit rules. Denials often come from diagnosis-to-procedure mismatches or from a payer that covers only one side of the chart.",
+      "challenges": [
+        "Primary diagnosis has to support the billed service.",
+        "Some plans carve mental health and SUD to different vendors.",
+        "PHP or IOP coding may follow the mental-health or SUD benefit, not both.",
+        "Medical-necessity letters should describe both conditions when both are being treated."
+      ],
+      "hcpcs": ["H0035", "H0015", "H0004"],
+      "denials": ["co-11", "co-167", "co-50", "co-109"]
+    }
+  ],
+  "states": [
+    {
+      "slug": "florida",
+      "state": "FL",
+      "name": "Florida",
+      "title": "Florida behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Florida coverage or are headquartered in Florida, with operator notes on commercial and Medicaid billing.",
+      "context": "Florida is a large addiction-treatment market. ClearClaim lists vendors headquartered in Florida and nationwide vendors that include Florida in their public coverage. Operators still need to confirm Medicaid managed-care plans, commercial authorization rules, and whether a vendor actually staffs Florida payer follow-up. This page does not invent market-share or denial-rate statistics."
+    },
+    {
+      "slug": "california",
+      "state": "CA",
+      "name": "California",
+      "title": "California behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list California coverage or are headquartered in California.",
+      "context": "California behavioral health billing often splits across commercial plans, Medi-Cal, and county specialty systems. A nationwide listing is not the same as experience with a specific county or Drug Medi-Cal organized delivery system. Ask each vendor which California payer types it actually bills every week. ClearClaim does not publish unverified California denial statistics."
+    },
+    {
+      "slug": "tennessee",
+      "state": "TN",
+      "name": "Tennessee",
+      "title": "Tennessee behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Tennessee coverage or are headquartered in Tennessee.",
+      "context": "Tennessee facilities typically bill a mix of commercial plans and TennCare managed-care organizations. Ask vendors how they handle TennCare authorizations, credentialing, and timely filing. ClearClaim includes vendors headquartered in Tennessee and nationwide vendors that list Tennessee. No fabricated performance metrics are shown."
+    },
+    {
+      "slug": "utah",
+      "state": "UT",
+      "name": "Utah",
+      "title": "Utah behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Utah coverage or are headquartered in Utah.",
+      "context": "Utah operators often work with commercial plans and Utah Medicaid accountable-care arrangements. ClearClaim includes vendors headquartered in Utah and nationwide vendors that list Utah. Confirm Medicaid plan enrollment and authorization workflow rather than relying on a generic “we bill all 50 states” statement."
+    },
+    {
+      "slug": "nevada",
+      "state": "NV",
+      "name": "Nevada",
+      "title": "Nevada behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Nevada coverage or are headquartered in Nevada.",
+      "context": "Nevada treatment programs commonly bill commercial plans and Nevada Medicaid managed care. ClearClaim includes vendors headquartered in Nevada and nationwide vendors that list Nevada. Ask whether the vendor’s staff know Nevada payer portals and appeal timelines. This page does not invent census or reimbursement figures."
+    },
+    {
+      "slug": "delaware",
+      "state": "DE",
+      "name": "Delaware",
+      "title": "Delaware behavioral health billing companies · ClearClaim",
+      "description": "Behavioral health billing companies that list Delaware coverage or are headquartered in Delaware.",
+      "context": "Delaware is a smaller market, so vendor choice is often a nationwide biller plus any firm headquartered in the state. ClearClaim includes vendors headquartered in Delaware and nationwide vendors that list Delaware. Confirm Medicaid and commercial authorization practice for the levels of care you operate."
+    }
+  ]
+}

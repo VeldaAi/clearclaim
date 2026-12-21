@@ -9,6 +9,9 @@ import { validateScoring, validateVendors } from "./validate.mjs";
 import { buildBenchmarks } from "./benchmarks.mjs";
 import { rankMatches, scoreVendor } from "../site/js/score.js";
 import { estimateLeakage } from "../site/js/calculator.js";
+import { estimateHcpcsRevenue } from "../site/js/hcpcs-codes.js";
+import { gradeContract } from "../site/js/contract-grader.js";
+import { FEATURED_CHECKOUT_URL, featuredCheckoutHref } from "../site/js/config.js";
 import {
   formatAutoRenew,
   formatLocation,
@@ -28,6 +31,16 @@ const PAGES = [
   "site/methodology.html",
   "site/newsletter/index.html",
   "site/newsletter/welcome.html",
+  "site/for-vendors/index.html",
+  "site/for-vendors/thanks.html",
+  "site/tools/index.html",
+  "site/tools/denial-codes/index.html",
+  "site/tools/hcpcs-codes/index.html",
+  "site/tools/contract-grader/index.html",
+  "site/tools/rfp-generator/index.html",
+  "site/emr/index.html",
+  "site/levels/index.html",
+  "site/states/index.html",
 ];
 
 const FOOTER = "ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.";
@@ -180,8 +193,11 @@ test("HTML and JS integrity across all pages", () => {
   const commonJs = fs.readFileSync(path.join(ROOT, "site/js/common.js"), "utf8");
   assert.equal(commonJs.includes("Featured Partner"), true);
   assert.equal(directoryJs.includes("featuredBadge"), true);
-  assert.equal(vendorJs.includes("Verified"), true);
-  assert.equal(vendorJs.includes("Vendor-Claimed"), true);
+  assert.equal(vendorJs.includes("vendors/"), true);
+  const sampleVendorPage = fs.readFileSync(path.join(ROOT, "site/vendors/prrs.html"), "utf8");
+  assert.equal(sampleVendorPage.includes("Verified"), true);
+  assert.equal(sampleVendorPage.includes("Vendor-Claimed"), true);
+  assert.equal(sampleVendorPage.includes("Claim this listing"), true);
   assert.equal(fs.existsSync(path.join(ROOT, "site/downloads/clearclaim-scorecard.csv")), true);
   assert.equal(fs.existsSync(path.join(ROOT, "site/feed.xml")), true);
   assert.equal(fs.existsSync(path.join(ROOT, "docs/feed.xml")), true);
@@ -255,4 +271,112 @@ test("calculator math stays client-side and deterministic", () => {
   assert.deepEqual(a, b);
   assert.ok(a.annual > 0);
   assert.ok(a.low < a.high);
+});
+
+test("generated vendor, tool, and landing pages are static, unique, and crawlable", () => {
+  const vendors = readJson("site/data/vendors.json").vendors;
+  const titles = new Set();
+  const canonicals = new Set();
+  for (const vendor of vendors) {
+    const file = path.join(ROOT, `docs/vendors/${vendor.slug}.html`);
+    assert.equal(fs.existsSync(file), true, `missing ${file}`);
+    const html = fs.readFileSync(file, "utf8");
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+    assert.ok(title, `${vendor.slug} missing title`);
+    assert.equal(canonical, `https://clearclaim.velda.ai/vendors/${vendor.slug}.html`);
+    assert.equal(titles.has(title), false, `duplicate title ${title}`);
+    titles.add(title);
+    canonicals.add(canonical);
+    const scripts = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)];
+    assert.ok(scripts.length >= 2, `${vendor.slug} missing JSON-LD`);
+    for (const script of scripts) JSON.parse(script[1]);
+    assert.equal(html.includes("AggregateRating"), false);
+    assert.equal(html.includes("Not publicly disclosed") || html.includes(vendor.name), true);
+    assert.equal(html.includes(`for-vendors/index.html?vendor=${vendor.slug}`), true);
+  }
+
+  for (const page of [
+    "docs/for-vendors/index.html",
+    "docs/for-vendors/thanks.html",
+    "docs/tools/index.html",
+    "docs/tools/denial-codes/index.html",
+    "docs/tools/hcpcs-codes/index.html",
+    "docs/tools/contract-grader/index.html",
+    "docs/tools/rfp-generator/index.html",
+    "docs/emr/kipu.html",
+    "docs/levels/detox.html",
+    "docs/states/florida.html",
+    "docs/vendors/capture-rcm.html",
+  ]) {
+    assert.equal(fs.existsSync(path.join(ROOT, page)), true, `missing ${page}`);
+    const html = fs.readFileSync(path.join(ROOT, page), "utf8");
+    assert.equal(html.includes("https://clearclaim.velda.ai"), true, `${page} missing custom domain`);
+    assert.equal(html.includes(FOOTER), true, `${page} missing footer`);
+  }
+
+  const sitemap = fs.readFileSync(path.join(ROOT, "docs/sitemap.xml"), "utf8");
+  assert.equal(sitemap.includes("<lastmod>"), true);
+  for (const vendor of vendors) {
+    assert.equal(sitemap.includes(`/vendors/${vendor.slug}.html`), true);
+  }
+  for (const loc of [
+    "/for-vendors/index.html",
+    "/tools/index.html",
+    "/tools/denial-codes/index.html",
+    "/tools/hcpcs-codes/index.html",
+    "/emr/kipu.html",
+    "/levels/iop.html",
+    "/states/california.html",
+  ]) {
+    assert.equal(sitemap.includes(loc), true, `sitemap missing ${loc}`);
+  }
+
+  const denial = readJson("data/denial-codes.json");
+  assert.ok(denial.codes.length >= 25);
+  for (const code of ["co-16", "co-18", "co-29", "co-45", "co-50", "co-97", "co-197", "co-204", "pr-1", "pr-2", "pr-3", "oa-23"]) {
+    assert.equal(fs.existsSync(path.join(ROOT, `docs/tools/denial-codes/${code}.html`)), true);
+  }
+  const denialHtml = fs.readFileSync(path.join(ROOT, "docs/tools/denial-codes/co-16.html"), "utf8");
+  assert.equal(denialHtml.includes("https://x12.org/codes/claim-adjustment-reason-codes"), true);
+  assert.equal(denialHtml.includes("Claim/service lacks information or has submission/billing error"), false);
+
+  const hcpcs = readJson("data/hcpcs-bh.json");
+  assert.equal(hcpcs.source.publisher.includes("Centers for Medicare"), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "docs/tools/hcpcs-codes/h0015.html")), true);
+  assert.equal(fs.readFileSync(path.join(ROOT, "docs/tools/hcpcs-codes/h0015.html"), "utf8").includes("CMS"), true);
+
+  const llms = fs.readFileSync(path.join(ROOT, "docs/llms.txt"), "utf8");
+  assert.equal(llms.includes("/tools/denial-codes/index.html"), true);
+  assert.equal(llms.includes("/vendors/prrs.html"), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "docs/assets/og-image.png")), true);
+  assert.equal(fs.readFileSync(path.join(ROOT, "docs/CNAME"), "utf8").trim(), "clearclaim.velda.ai");
+});
+
+test("featured checkout config falls back to email and tools stay deterministic", () => {
+  assert.equal(FEATURED_CHECKOUT_URL, "");
+  assert.equal(featuredCheckoutHref().startsWith("mailto:jason@velda.ai?subject=ClearClaim%20Featured%20Partner"), true);
+  const revenue = estimateHcpcsRevenue({
+    census: 20,
+    days: 30,
+    rate: 450,
+    denialPct: 10,
+    collectionPct: 90,
+    feePct: 7,
+  });
+  assert.equal(revenue.monthlyGross, 270000);
+  const grade = gradeContract({
+    notice: "yes",
+    autorenew: "yes",
+    tail: "unknown",
+    ownership: "no",
+    export: "no",
+    exclusive: "no",
+    gross: "no",
+    addons: "no",
+    sla: "no",
+    increase: "no",
+  });
+  assert.equal(grade.grade, "B");
+  assert.equal(readJson("data/scoring.json").featured_boost, 0);
 });

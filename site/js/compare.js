@@ -50,7 +50,7 @@ function render(vendors, selected) {
   const headers = chosen
     .map(
       (vendor) => `<th>
-        <a href="vendor.html?slug=${encodeURIComponent(vendor.slug)}">${escapeHtml(vendor.name)}</a>
+        <a href="vendors/${encodeURIComponent(vendor.slug)}.html">${escapeHtml(vendor.name)}</a>
         <div class="badge-row">${featuredBadge(vendor)}${sampleBadge(vendor)}</div>
       </th>`
     )

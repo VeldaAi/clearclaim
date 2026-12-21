@@ -1,0 +1,180 @@
+{
+  "source": {
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "file": "January 2027 Alpha-Numeric HCPCS File",
+    "file_name": "HCPC2027_JAN_ANWEB.txt",
+    "updated": "2026-11-24",
+    "url": "https://www.cms.gov/medicare/coding-billing/healthcare-common-procedure-system/quarterly-update",
+    "license_note": "HCPCS Level II H-codes and S-codes in this file are CMS public-use descriptors. CPT (HCPCS Level I) descriptors are omitted because they are AMA copyrighted."
+  },
+  "codes": [
+    {
+      "code": "H0001",
+      "short": "Alcohol and/or drug assess",
+      "long": "Alcohol and/or drug assessment",
+      "unit": "assessment",
+      "levels": ["detox", "residential", "php", "iop", "outpatient", "mat"],
+      "bh_note": "Used when a program bills an alcohol and drug assessment as its own service rather than folding it into an intake bundle. Confirm whether the payer wants this code, a different assessment code, or no separate assessment line."
+    },
+    {
+      "code": "H0004",
+      "short": "Alcohol and/or drug services",
+      "long": "Behavioral health counseling and therapy, per 15 minutes",
+      "unit": "15 minutes",
+      "levels": ["php", "iop", "outpatient", "dual_diagnosis"],
+      "bh_note": "A timed counseling code. Track start and stop times, clinician credentials, and whether the payer wants H0004 or a different counseling code for the same session."
+    },
+    {
+      "code": "H0005",
+      "short": "Alcohol and/or drug services",
+      "long": "Alcohol and/or drug services; group counseling by a clinician",
+      "unit": "session",
+      "levels": ["php", "iop", "outpatient"],
+      "bh_note": "Group counseling billed as a clinician-led service. Document group size rules and whether the payer treats this as a per-session or per-diem component."
+    },
+    {
+      "code": "H0006",
+      "short": "Alcohol and/or drug services",
+      "long": "Alcohol and/or drug services; case management",
+      "unit": "service",
+      "levels": ["outpatient", "mat", "iop"],
+      "bh_note": "Case management for alcohol and drug programs. Payers often require a separate authorization and a note that the work is not already included in a per-diem."
+    },
+    {
+      "code": "H0010",
+      "short": "Alcohol and/or drug services",
+      "long": "Alcohol and/or drug services; sub-acute detoxification (residential addiction program inpatient)",
+      "unit": "day",
+      "levels": ["detox", "residential"],
+      "bh_note": "Residential sub-acute detox. Concurrent review, daily notes, and the distinction from acute detox (H0011) are common denial points."
+    },
+    {
+      "code": "H0011",
+      "short": "Alcohol and/or drug services",
+      "long": "Alcohol and/or drug services; acute detoxification (residential addiction program inpatient)",
+      "unit": "day",
+      "levels": ["detox", "residential"],
+      "bh_note": "Residential acute detox. Match the billed day to the authorized level. A drop from acute to sub-acute without an updated authorization often denies."
+    },
+    {
+      "code": "H0015",
+      "short": "Alcohol and/or drug services",
+      "long": "Alcohol and/or drug services; intensive outpatient (treatment program that operates at least 3 hours/day and at least 3 days/week and is based on an individualized treatment plan), including assessment, counseling; crisis intervention, and activity therapies or education",
+      "unit": "day or program unit",
+      "levels": ["iop"],
+      "bh_note": "IOP programs often live or die on this code. Confirm hours-per-day, days-per-week, and whether the payer wants H0015 or S9480 for the same census day."
+    },
+    {
+      "code": "H0018",
+      "short": "Alcohol and/or drug services",
+      "long": "Behavioral health; short-term residential (non-hospital residential treatment program), without room and board, per diem",
+      "unit": "day",
+      "levels": ["residential"],
+      "bh_note": "Short-term residential per diem without room and board. Watch authorization end dates and whether the payer separately pays room and board."
+    },
+    {
+      "code": "H0019",
+      "short": "Alcohol and/or drug services",
+      "long": "Behavioral health; long-term residential (non-medical, non-acute care in a residential treatment program where stay is typically longer than 30 days), without room and board, per diem",
+      "unit": "day",
+      "levels": ["residential"],
+      "bh_note": "Longer residential stays. Continued-stay reviews and the 30-day framing in the CMS descriptor are frequent UR talking points."
+    },
+    {
+      "code": "H0020",
+      "short": "Alcohol and/or drug services",
+      "long": "Alcohol and/or drug services; methadone administration and/or service (provision of the drug by a licensed program)",
+      "unit": "service",
+      "levels": ["mat"],
+      "bh_note": "OTP/methadone programs. Licensing, take-home rules, and whether counseling is bundled into H0020 vary by payer."
+    },
+    {
+      "code": "H0035",
+      "short": "Mh partial hosp tx under 24h",
+      "long": "Mental health partial hospitalization, treatment, less than 24 hours",
+      "unit": "day",
+      "levels": ["php", "dual_diagnosis"],
+      "bh_note": "Mental health PHP. Dual-diagnosis programs should confirm whether the payer wants H0035 or an SUD-specific PHP code for that census day."
+    },
+    {
+      "code": "H0036",
+      "short": "Comm psy face-face per 15min",
+      "long": "Community psychiatric supportive treatment, face-to-face, per 15 minutes",
+      "unit": "15 minutes",
+      "levels": ["outpatient"],
+      "bh_note": "Timed community support. Face-to-face documentation and unit rounding rules drive most edits."
+    },
+    {
+      "code": "H0038",
+      "short": "Self-help/peer svc per 15min",
+      "long": "Self-help/peer services, per 15 minutes",
+      "unit": "15 minutes",
+      "levels": ["outpatient", "iop", "mat"],
+      "bh_note": "Peer services. Confirm the peer credential the payer recognizes and whether the service can be billed on the same day as clinical counseling."
+    },
+    {
+      "code": "H2011",
+      "short": "Crisis interven svc, 15 min",
+      "long": "Crisis intervention service, per 15 minutes",
+      "unit": "15 minutes",
+      "levels": ["outpatient", "php", "iop"],
+      "bh_note": "Timed crisis work. Notes need the crisis trigger, duration, and why a routine session code was not used."
+    },
+    {
+      "code": "H2012",
+      "short": "Behav hlth day treat, per hr",
+      "long": "Behavioral health day treatment, per hour",
+      "unit": "hour",
+      "levels": ["php", "iop"],
+      "bh_note": "Hourly day treatment. Reconcile billed hours against the schedule and attendance log before claim submission."
+    },
+    {
+      "code": "H2015",
+      "short": "Comp comm supp svc, 15 min",
+      "long": "Comprehensive community support services, per 15 minutes",
+      "unit": "15 minutes",
+      "levels": ["outpatient"],
+      "bh_note": "Community support units. Medicaid plans often cap daily units and require a treatment-plan goal on the note."
+    },
+    {
+      "code": "H2019",
+      "short": "Ther behav svc, per 15 min",
+      "long": "Therapeutic behavioral services, per 15 minutes",
+      "unit": "15 minutes",
+      "levels": ["outpatient", "adolescent"],
+      "bh_note": "Therapeutic behavioral services. Adolescent and specialty programs should confirm medical-necessity criteria before relying on this code."
+    },
+    {
+      "code": "H2034",
+      "short": "A/d halfway house, per diem",
+      "long": "Alcohol and/or drug abuse halfway house services, per diem",
+      "unit": "day",
+      "levels": ["residential", "outpatient"],
+      "bh_note": "Halfway-house per diem. Coverage is uneven; many commercial plans treat this as non-covered residential support."
+    },
+    {
+      "code": "H2036",
+      "short": "A/d tx program, per diem",
+      "long": "Alcohol and/or other drug treatment program, per diem",
+      "unit": "day",
+      "levels": ["residential", "php", "iop"],
+      "bh_note": "A common SUD per-diem. Ask each payer which level of care they map to H2036 versus a more specific detox, residential, or IOP code."
+    },
+    {
+      "code": "S9480",
+      "short": "Intensive outpatient psychia",
+      "long": "Intensive outpatient psychiatric services, per diem",
+      "unit": "day",
+      "levels": ["iop", "php"],
+      "bh_note": "Psychiatric IOP per diem. Some payers want S9480 for mental-health IOP and H0015 for SUD IOP. Do not assume they are interchangeable."
+    },
+    {
+      "code": "S9484",
+      "short": "Crisis intervention per hour",
+      "long": "Crisis intervention mental health services, per hour",
+      "unit": "hour",
+      "levels": ["outpatient", "php"],
+      "bh_note": "Hourly mental-health crisis services. Confirm whether the payer prefers S9484 or the 15-minute H2011 code."
+    }
+  ]
+}
