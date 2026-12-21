@@ -1,7 +1,9 @@
 import {
   escapeHtml,
   featuredBadge,
+  formatAutoRenew,
   formatCoverage,
+  formatExclusivity,
   formatList,
   formatLocation,
   formatMetric,
@@ -14,7 +16,10 @@ import {
   pricingSummary,
   qs,
   sampleBadge,
+  verifiedBadge,
 } from "./common.js";
+
+let lastChosen = [];
 
 function parseSlugs() {
   return (qs("vendors") || "")
@@ -26,6 +31,64 @@ function parseSlugs() {
 
 function cell(vendor, html) {
   return `<td>${html}</td>`;
+}
+
+function comparisonRows() {
+  return [
+    ["Verification", (vendor) => verifiedBadge(vendor)],
+    ["Headquarters", (vendor) => escapeHtml(formatLocation(vendor))],
+    ["Pricing", (vendor) => escapeHtml(pricingSummary(vendor))],
+    ["Model", (vendor) => escapeHtml(label("pricing", vendor.pricing?.model))],
+    ["Levels of care", (vendor) => escapeHtml(formatList(vendor.levels_of_care, "level_of_care"))],
+    ["Services", (vendor) => escapeHtml(formatList(vendor.services, "service"))],
+    ["EMRs", (vendor) => escapeHtml(formatList(vendor.emrs, "emr"))],
+    ["States", (vendor) => escapeHtml(formatCoverage(vendor))],
+    ["Collection rate", (vendor) => `${escapeHtml(formatMetric("collection_rate_pct", vendor.metrics?.collection_rate_pct?.value))} ${metricBadge(vendor.metrics?.collection_rate_pct)}`],
+    ["Denial rate", (vendor) => `${escapeHtml(formatMetric("denial_rate_pct", vendor.metrics?.denial_rate_pct?.value))} ${metricBadge(vendor.metrics?.denial_rate_pct)}`],
+    ["Days in AR", (vendor) => `${escapeHtml(formatMetric("days_in_ar", vendor.metrics?.days_in_ar?.value))} ${metricBadge(vendor.metrics?.days_in_ar)}`],
+    ["Termination notice", (vendor) => escapeHtml(formatNoticeDays(vendor.contract?.termination_notice_days))],
+    ["Auto-renew", (vendor) => escapeHtml(formatAutoRenew(vendor.contract))],
+    ["Tail fees", (vendor) => escapeHtml(formatText(vendor.contract?.tail_fees))],
+    ["Data ownership", (vendor) => escapeHtml(formatText(vendor.contract?.data_ownership))],
+    ["Exclusivity", (vendor) => escapeHtml(formatExclusivity(vendor.contract?.exclusivity))],
+    ["Intro", (vendor) => `<a class="button no-print" href="${introMailto(vendor.name)}">Request Intro</a>`],
+  ];
+}
+
+function csvValue(vendor, title, html) {
+  if (title === "Verification") return vendor.verified ? "Verified" : "Vendor-Claimed";
+  if (title === "Intro") return "";
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function downloadCsv() {
+  if (!lastChosen.length) return;
+  const header = ["Field", ...lastChosen.map((vendor) => vendor.name)];
+  const rows = comparisonRows()
+    .filter(([title]) => title !== "Intro")
+    .map(([title, fn]) => [title, ...lastChosen.map((vendor) => csvValue(vendor, title, fn(vendor)))]);
+  const csv = [header, ...rows]
+    .map((row) => row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(","))
+    .join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "clearclaim-vendor-comparison.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function updatePrintMeta(chosen) {
+  const generated = document.getElementById("print-generated");
+  const vendors = document.getElementById("print-vendors");
+  if (generated) generated.textContent = new Date().toLocaleString("en-US");
+  if (vendors) vendors.textContent = chosen.length ? chosen.map((vendor) => vendor.name).join(", ") : "None selected";
+  const actions = document.getElementById("compare-actions");
+  if (actions) actions.hidden = chosen.length === 0;
 }
 
 function render(vendors, selected) {
@@ -41,6 +104,8 @@ function render(vendors, selected) {
   const chosen = selected
     .map((slug) => vendors.find((vendor) => vendor.slug === slug))
     .filter(Boolean);
+  lastChosen = chosen;
+  updatePrintMeta(chosen);
 
   if (!chosen.length) {
     root.innerHTML = `<p class="empty">Select up to three vendors to compare. The URL updates so you can share the comparison.</p>`;
@@ -51,7 +116,7 @@ function render(vendors, selected) {
     .map(
       (vendor) => `<th>
         <a href="vendors/${encodeURIComponent(vendor.slug)}.html">${escapeHtml(vendor.name)}</a>
-        <div class="badge-row">${featuredBadge(vendor)}${sampleBadge(vendor)}</div>
+        <div class="badge-row">${featuredBadge(vendor)}${sampleBadge(vendor)}${verifiedBadge(vendor)}</div>
       </th>`
     )
     .join("");
@@ -61,22 +126,12 @@ function render(vendors, selected) {
   root.innerHTML = `<div class="table-wrap"><table class="compare-table">
     <thead><tr><th scope="col">Field</th>${headers}</tr></thead>
     <tbody>
-      ${row("Headquarters", (vendor) => escapeHtml(formatLocation(vendor)))}
-      ${row("Pricing", (vendor) => escapeHtml(pricingSummary(vendor)))}
-      ${row("Model", (vendor) => escapeHtml(label("pricing", vendor.pricing?.model)))}
-      ${row("Levels of care", (vendor) => escapeHtml(formatList(vendor.levels_of_care, "level_of_care")))}
-      ${row("EMRs", (vendor) => escapeHtml(formatList(vendor.emrs, "emr")))}
-      ${row("States", (vendor) => escapeHtml(formatCoverage(vendor)))}
-      ${row("Collection rate", (vendor) => `${escapeHtml(formatMetric("collection_rate_pct", vendor.metrics?.collection_rate_pct?.value))} ${metricBadge(vendor.metrics?.collection_rate_pct)}`)}
-      ${row("Denial rate", (vendor) => `${escapeHtml(formatMetric("denial_rate_pct", vendor.metrics?.denial_rate_pct?.value))} ${metricBadge(vendor.metrics?.denial_rate_pct)}`)}
-      ${row("Days in AR", (vendor) => `${escapeHtml(formatMetric("days_in_ar", vendor.metrics?.days_in_ar?.value))} ${metricBadge(vendor.metrics?.days_in_ar)}`)}
-      ${row("Termination notice", (vendor) => escapeHtml(formatNoticeDays(vendor.contract?.termination_notice_days)))}
-      ${row("Tail fees", (vendor) => escapeHtml(formatText(vendor.contract?.tail_fees)))}
-      ${row("Data ownership", (vendor) => escapeHtml(formatText(vendor.contract?.data_ownership)))}
-      ${row("Intro", (vendor) => `<a class="button" href="${introMailto(vendor.name)}">Request Intro</a>`)}
+      ${comparisonRows()
+        .map(([title, fn]) => row(title, fn))
+        .join("")}
     </tbody>
   </table></div>
-  <p class="warning">Request Intro emails jason@velda.ai. Do not include patient information.</p>`;
+  <p class="warning">Request Intro emails jason@velda.ai. Do not include patient information. Fields marked Not publicly disclosed were not published on the vendor website.</p>`;
 }
 
 function syncUrl(slugs) {
@@ -104,6 +159,8 @@ async function init() {
       syncUrl(selected);
       render(vendors, selected);
     });
+    document.getElementById("print-compare")?.addEventListener("click", () => window.print());
+    document.getElementById("download-compare-csv")?.addEventListener("click", downloadCsv);
   } catch (error) {
     status.textContent = "Could not load vendor data.";
     status.classList.add("is-error");

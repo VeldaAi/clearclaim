@@ -12,6 +12,7 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
 - Match questionnaire: https://clearclaim.velda.ai/match.html
 - Compare vendors: https://clearclaim.velda.ai/compare.html
 - Free tools: https://clearclaim.velda.ai/tools/index.html
+- 835 ERA payment-file analyzer: https://clearclaim.velda.ai/tools/835-analyzer/index.html
 - Denial code lookup: https://clearclaim.velda.ai/tools/denial-codes/index.html
 - HCPCS reference: https://clearclaim.velda.ai/tools/hcpcs-codes/index.html
 - Contract grader: https://clearclaim.velda.ai/tools/contract-grader/index.html

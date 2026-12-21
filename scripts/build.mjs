@@ -80,6 +80,7 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
 - Match questionnaire: ${SITE_BASE}/match.html
 - Compare vendors: ${SITE_BASE}/compare.html
 - Free tools: ${SITE_BASE}/tools/index.html
+- 835 ERA payment-file analyzer: ${SITE_BASE}/tools/835-analyzer/index.html
 - Denial code lookup: ${SITE_BASE}/tools/denial-codes/index.html
 - HCPCS reference: ${SITE_BASE}/tools/hcpcs-codes/index.html
 - Contract grader: ${SITE_BASE}/tools/contract-grader/index.html
@@ -201,6 +202,16 @@ function main() {
   const fuseSrc = path.join(ROOT, "site/js/fuse.min.js");
   if (!fs.existsSync(fuseSrc)) {
     console.error("Missing vendored Fuse.js at site/js/fuse.min.js");
+    process.exit(1);
+  }
+  const chartSrc = path.join(ROOT, "site/js/chart.umd.js");
+  if (!fs.existsSync(chartSrc)) {
+    console.error("Missing vendored Chart.js at site/js/chart.umd.js");
+    process.exit(1);
+  }
+  const sample835 = path.join(ROOT, "site/data/sample-bh-835.edi");
+  if (!fs.existsSync(sample835)) {
+    console.error("Missing synthetic 835 sample at site/data/sample-bh-835.edi");
     process.exit(1);
   }
 
