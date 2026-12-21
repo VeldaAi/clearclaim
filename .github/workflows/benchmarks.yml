@@ -1,0 +1,21 @@
+name: Benchmarks
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  benchmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: node scripts/benchmarks.mjs
+      - name: Confirm n>=5 suppression
+        run: node -e "const b=require('./data/benchmarks.json'); if (b.min_cohort_size!==5) process.exit(1); if (b.live_verified_count<5 && b.published) process.exit(1); console.log(b.status, b.live_verified_count);"

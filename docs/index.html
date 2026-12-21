@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearClaim · Compare billing partners with confidence</title>
+  <meta name="description" content="Independent directory of behavioral health billing companies for treatment facility owners and operators.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="alternate" type="application/rss+xml" title="ClearClaim newsletter" href="./feed.xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">Cc</span>
+        <span>
+          <strong>ClearClaim</strong>
+          <em>Compare billing partners with confidence.</em>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" aria-current="page">Directory</a>
+        <a href="./match.html">Match</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./calculator.html">Calculator</a>
+        <a href="./toolkit.html">Toolkit</a>
+        <a href="./benchmarks.html">Benchmarks</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./newsletter/index.html">Newsletter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap hero-grid">
+      <div>
+        <p class="eyebrow">Behavioral health billing directory</p>
+        <h1>Compare billing partners with confidence.</h1>
+        <p class="lede">ClearClaim helps treatment facility owners and operators review billing companies by level of care, EMR, state, pricing, and contract terms. Sample listings are marked. Paid Featured Partner placement never changes match scores.</p>
+      </div>
+      <aside class="panel">
+        <p class="eyebrow">Start here</p>
+        <p>Answer six operational questions and get a ranked shortlist with plain-English fit reasons.</p>
+        <p><a class="button" href="./match.html">Open the match questionnaire</a></p>
+      </aside>
+    </section>
+
+    <section class="wrap">
+      <form class="toolbar filters" id="filters" role="search">
+        <label>Search
+          <input id="search" type="search" name="q" placeholder="Name, EMR, city, or level of care">
+        </label>
+        <label>Level of care
+          <select id="filter-level"><option value="">All levels</option></select>
+        </label>
+        <label>Service
+          <select id="filter-service"><option value="">All services</option></select>
+        </label>
+        <label>EMR
+          <select id="filter-emr"><option value="">All EMRs</option></select>
+        </label>
+        <label>State
+          <select id="filter-state"><option value="">All states</option></select>
+        </label>
+        <label>Pricing model
+          <select id="filter-pricing"><option value="">All models</option></select>
+        </label>
+        <label class="check"><input id="filter-verified" type="checkbox"> Verified vendors only</label>
+      </form>
+      <p id="result-count" class="muted"></p>
+      <p id="status">Loading directory…</p>
+      <div id="vendor-list" class="vendor-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>ClearClaim is an independent comparison service, not legal, medical, or financial advice. Do not submit patient information.</p>
+    </div>
+  </footer>
+  <script src="./js/fuse.min.js"></script>
+  <script type="module" src="./js/directory.js"></script>
+</body>
+</html>

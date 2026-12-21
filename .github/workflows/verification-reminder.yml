@@ -1,0 +1,35 @@
+name: Verification reminder
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: List unverified live vendors
+        id: scan
+        run: |
+          node --input-type=module -e '
+            import { loadVendorFiles } from "./scripts/lib/load.mjs";
+            const vendors = loadVendorFiles().map(v => v.data);
+            const pending = vendors.filter(v => v.sample !== true && v.verified !== true);
+            console.log(pending.map(v => v.slug).join(",") || "none");
+          '
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const pending = `${{ steps.scan.outputs }}` || "see workflow logs";
+            core.info("Weekly verification reminder. Private confirmation stays on email at jason@velda.ai. Never request private emails in public issues.");
+            core.info("Pending live vendors are printed in the previous step. Sample listings stay unverified by design.");

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private verification email
+    url: mailto:jason@velda.ai
+    about: Use email only for private reviewer verification. Never send patient information.
