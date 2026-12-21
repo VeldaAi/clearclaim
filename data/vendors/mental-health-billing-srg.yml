@@ -1,0 +1,146 @@
+slug: mental-health-billing-srg
+name: Mental Health Billing SRG
+sample: false
+tier: standard
+verified: false
+tagline: "Mental health billing for therapists, psychiatrists, ABA and addiction treatment providers"
+summary: >-
+  Mental Health Billing SRG is a specialist mental health billing company for therapists,
+  psychiatrists, psychologists, ABA providers and group practices, with specialty pages
+  for addiction treatment, behavioral health and ABA billing. Its services include
+  eligibility verification, prior authorization, charge entry, claim submission, payment
+  posting, insurance follow-up and AR, denial management, patient billing, credentialing
+  and AR recovery. It publishes a fee of 3.99% of collections with no setup fees and a
+  month-to-month agreement, and says it serves all 50 states.
+website: "https://mentalhealthbillingsrg.com/"
+founded_year: null
+headquarters_city: null
+headquarters_state: null
+levels_of_care:
+  - detox
+  - residential
+  - php
+  - iop
+  - mat
+  - outpatient
+services:
+  - eligibility
+  - prior_auth
+  - claims_submission
+  - payment_posting
+  - denial_management
+  - patient_billing
+  - credentialing
+  - reporting
+  - ehr_integration
+emrs: []
+states:
+  - AL
+  - AK
+  - AZ
+  - AR
+  - CA
+  - CO
+  - CT
+  - DE
+  - DC
+  - FL
+  - GA
+  - HI
+  - ID
+  - IL
+  - IN
+  - IA
+  - KS
+  - KY
+  - LA
+  - ME
+  - MD
+  - MA
+  - MI
+  - MN
+  - MS
+  - MO
+  - MT
+  - NE
+  - NV
+  - NH
+  - NJ
+  - NM
+  - NY
+  - NC
+  - ND
+  - OH
+  - OK
+  - OR
+  - PA
+  - RI
+  - SC
+  - SD
+  - TN
+  - TX
+  - UT
+  - VT
+  - VA
+  - WA
+  - WV
+  - WI
+  - WY
+nationwide: true
+pricing:
+  model: percent_of_collections
+  fee_percent_min: 3.99
+  fee_percent_max: 3.99
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: 0
+  notes: "Published: billing fee is 3.99% of collections; no setup fees; credentialing $200 per insurance; month-to-month, no long-term contract."
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://mentalhealthbillingsrg.com/"
+  - "https://mentalhealthbillingsrg.com/about-us/"
+  - "https://mentalhealthbillingsrg.com/pricing/"
+  - "https://mentalhealthbillingsrg.com/contact-us/"
+  - "https://mentalhealthbillingsrg.com/specialties/addiction-treatment-billing-services/"
+last_updated: "2026-12-20"

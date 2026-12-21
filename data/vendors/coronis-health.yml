@@ -1,0 +1,86 @@
+slug: coronis-health
+name: Coronis Health
+sample: false
+tier: standard
+verified: false
+tagline: Specialty revenue cycle management with a dedicated behavioral health practice
+summary: >-
+  Coronis Health is a specialty-focused revenue cycle management company with a dedicated
+  behavioral health practice and substance abuse treatment center billing services. For
+  behavioral health it lists provider enrollment, credentialing, eligibility verification,
+  prior authorization, level-of-care coding, denial prevention and appeals, AR follow-up,
+  payment posting, underpayment recovery and legacy AR cleanup. Its corporate headquarters
+  is in Jackson, Michigan.
+website: "https://coronishealth.com/"
+founded_year: null
+headquarters_city: Jackson
+headquarters_state: MI
+levels_of_care: []
+services:
+  - credentialing
+  - eligibility
+  - prior_auth
+  - claims_submission
+  - denial_management
+  - payment_posting
+  - reporting
+emrs: []
+states: []
+nationwide: true
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://coronishealth.com/"
+  - "https://coronishealth.com/specialties/behavioral-health/"
+  - "https://coronishealth.com/who-we-serve/substance-abuse/"
+  - "https://coronishealth.com/about/"
+  - "https://coronishealth.com/contact/"
+last_updated: "2026-12-20"

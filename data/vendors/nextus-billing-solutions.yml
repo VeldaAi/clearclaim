@@ -1,0 +1,83 @@
+slug: nextus-billing-solutions
+name: Nextus Billing Solutions
+sample: false
+tier: standard
+verified: false
+tagline: "Behavioral health billing and claims services with VOB, utilization review and credentialing"
+summary: >-
+  Nextus Billing Solutions is a behavioral health billing and claims company offering
+  full-service revenue cycle management, including verification of benefits, utilization
+  review, billing and claims processing, credentialing and contract management, payment
+  negotiations and account management. It uses its own software, Cereus, for revenue cycle
+  visibility, and its testimonials come from addiction treatment and detox providers.
+website: "https://nextusbilling.com/"
+founded_year: null
+headquarters_city: null
+headquarters_state: null
+levels_of_care: []
+services:
+  - credentialing
+  - eligibility
+  - utilization_review_support
+  - claims_submission
+  - reporting
+emrs: []
+states: []
+nationwide: null
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://nextusbilling.com/"
+  - "https://nextusbilling.com/about/"
+  - "https://nextusbilling.com/services/"
+  - "https://nextusbilling.com/boca-raton-behavioral-health-billing/"
+  - "https://nextusbilling.com/philadelphia-behavioral-health-billing/"
+last_updated: "2026-12-20"

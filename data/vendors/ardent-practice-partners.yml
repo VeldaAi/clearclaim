@@ -1,0 +1,87 @@
+slug: ardent-practice-partners
+name: Ardent Practice Partners
+sample: false
+tier: standard
+verified: false
+tagline: Mental health billing services exclusively focused on behavioral health practices
+summary: >-
+  Ardent Practice Partners is exclusively dedicated to revenue cycle management for
+  behavioral health practices and handles the RCM process from credentialing to
+  collections. Its services include credentialing, eligibility and benefits verification,
+  claims submission, charge entry, payment posting, coding and authorization management,
+  denial management with appeals, patient statements, legacy AR cleanup and reporting. It
+  is located in Buena Park, California, serves therapists across the United States, and
+  charges a percentage of collected revenue.
+website: "https://ardentpracticepartners.com/"
+founded_year: null
+headquarters_city: Buena Park
+headquarters_state: CA
+levels_of_care: []
+services:
+  - credentialing
+  - eligibility
+  - claims_submission
+  - payment_posting
+  - prior_auth
+  - denial_management
+  - patient_billing
+  - reporting
+emrs: []
+states: []
+nationwide: true
+pricing:
+  model: percent_of_collections
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: "Published FAQ: 'Ardent charges based on a percentage of collected revenue, with varying levels according to the scope of services you need.' Percentage not published."
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported:
+  - tricare
+  - medicare
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://ardentpracticepartners.com/"
+  - "https://ardentpracticepartners.com/faq/"
+last_updated: "2026-12-20"

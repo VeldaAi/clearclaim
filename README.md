@@ -79,7 +79,7 @@ The live site is `https://clearclaim.velda.ai`. `docs/CNAME` contains `clearclai
 - Search, matching, and the calculator run in the browser from compiled JSON.
 - Benchmarks stay empty until five live verified vendors exist in a cohort.
 - GitHub Pages cannot hide unpublished YAML. Do not commit secrets or PHI.
-- The directory lists 10 real behavioral health billing companies sourced from public vendor websites. Metrics and pricing not published on those sites are marked “Not publicly disclosed” until vendor-verified.
+- The directory lists 35 real behavioral health billing companies sourced from public vendor websites. Metrics and pricing not published on those sites are marked “Not publicly disclosed” until vendor-verified.
 
 ## Repository map
 

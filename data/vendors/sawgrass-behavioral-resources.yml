@@ -1,0 +1,82 @@
+slug: sawgrass-behavioral-resources
+name: Sawgrass Behavioral Resources
+sample: false
+tier: standard
+verified: false
+tagline: "Mental health revenue cycle management, benefits verification and credentialing"
+summary: >-
+  Sawgrass Behavioral Resources, LLC is a mental health revenue cycle management company
+  established in 2017 that files and manages insurance claims for therapists and mental
+  health practices, from private practices to expanding outpatient clinics. Its services
+  include verification of benefits, claim filing and follow-up, insurance credentialing
+  and contracting, payer enrollments and panel updates. It publishes a comprehensive
+  billing fee of 6% of total monthly collections, with an onboarding fee starting at $99,
+  and lists a mailing address in Fort Lauderdale, Florida.
+website: "https://www.sawgrassbehavioral.com/"
+founded_year: 2017
+headquarters_city: Fort Lauderdale
+headquarters_state: FL
+levels_of_care:
+  - outpatient
+services:
+  - eligibility
+  - claims_submission
+  - credentialing
+  - payment_posting
+emrs: []
+states: []
+nationwide: true
+pricing:
+  model: percent_of_collections
+  fee_percent_min: 6
+  fee_percent_max: 6
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: "Published: comprehensive billing service fee is 6% of total monthly collections; minimum requirements apply. Onboarding fee starts at $99."
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://www.sawgrassbehavioral.com/"
+  - "https://www.sawgrassbehavioral.com/contact-us/"
+last_updated: "2026-12-20"

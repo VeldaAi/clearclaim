@@ -29,16 +29,41 @@ ClearClaim helps treatment facility owners and operators compare billing vendors
 
 ## Vendor profiles
 
+- Acme Billing Solutions: https://clearclaim.velda.ai/vendors/acme-billing-solutions.html
+- Aftermath Billing: https://clearclaim.velda.ai/vendors/aftermath-billing.html
+- Ambit Global Solution: https://clearclaim.velda.ai/vendors/ambit-global-solution.html
+- Anchor Point Billing Solutions: https://clearclaim.velda.ai/vendors/anchor-point-billing-solutions.html
+- Ardent Practice Partners: https://clearclaim.velda.ai/vendors/ardent-practice-partners.html
+- Aspen Ridge Medical: https://clearclaim.velda.ai/vendors/aspen-ridge-medical.html
+- BreezyBilling: https://clearclaim.velda.ai/vendors/breezybilling.html
 - Capture RCM (Capture RCM Operations): https://clearclaim.velda.ai/vendors/capture-rcm.html
+- Cascade Therapy Billing: https://clearclaim.velda.ai/vendors/cascade-therapy-billing.html
 - Cipher Billing: https://clearclaim.velda.ai/vendors/cipher-billing.html
+- Coronis Health: https://clearclaim.velda.ai/vendors/coronis-health.html
 - Datapro Billing Service: https://clearclaim.velda.ai/vendors/datapro-billing-service.html
 - Hansei Solutions: https://clearclaim.velda.ai/vendors/hansei-solutions.html
 - Health Revenue Intelligence (HRI): https://clearclaim.velda.ai/vendors/health-revenue-intelligence.html
+- Heart & Soul Billing Solutions: https://clearclaim.velda.ai/vendors/heart-and-soul-billing-solutions.html
 - Integrity Billing Company: https://clearclaim.velda.ai/vendors/integrity-billing-company.html
+- Mental Health Billing SRG: https://clearclaim.velda.ai/vendors/mental-health-billing-srg.html
+- Mental Health Management, Inc.: https://clearclaim.velda.ai/vendors/mental-health-management-inc.html
+- MindEase Billing: https://clearclaim.velda.ai/vendors/mindease-billing.html
+- Mint Billing: https://clearclaim.velda.ai/vendors/mint-billing.html
+- New York Mental Health Billing Service: https://clearclaim.velda.ai/vendors/new-york-mental-health-billing-service.html
+- Nextus Billing Solutions: https://clearclaim.velda.ai/vendors/nextus-billing-solutions.html
+- Prosperity Behavioral Health: https://clearclaim.velda.ai/vendors/prosperity-behavioral-health.html
 - PRRS (Professional Revenue Recovery Solutions, Inc.): https://clearclaim.velda.ai/vendors/prrs.html
+- Psychiatric Billing Associates: https://clearclaim.velda.ai/vendors/psychiatric-billing-associates.html
+- Resilience Billing: https://clearclaim.velda.ai/vendors/resilience-billing.html
 - Revenant Care: https://clearclaim.velda.ai/vendors/revenant-care.html
 - Revenue Logic: https://clearclaim.velda.ai/vendors/revenue-logic.html
+- RevenueCTRL: https://clearclaim.velda.ai/vendors/revenuectrl.html
+- Saints Billing Services: https://clearclaim.velda.ai/vendors/saints-billing-services.html
+- Sawgrass Behavioral Resources: https://clearclaim.velda.ai/vendors/sawgrass-behavioral-resources.html
 - Smart MB Services (Smart Services LLC): https://clearclaim.velda.ai/vendors/smart-mb-services.html
+- Strivant Health: https://clearclaim.velda.ai/vendors/strivant-health.html
+- Therapeutic Billing: https://clearclaim.velda.ai/vendors/therapeutic-billing.html
+- TheraThink: https://clearclaim.velda.ai/vendors/therathink.html
 
 ## Data
 

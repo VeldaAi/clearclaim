@@ -64,7 +64,7 @@ test("valid vendor profiles pass schema validation", () => {
   const result = validateVendors(vendors);
   assert.equal(result.ok, true, result.errors.join("\n"));
   assert.equal(validateScoring().ok, true);
-  assert.equal(vendors.length, 10);
+  assert.equal(vendors.length, 35);
   assert.ok(vendors.every((entry) => entry.data.sample === false));
   assert.ok(vendors.every((entry) => entry.data.tier === "standard"));
   assert.ok(vendors.every((entry) => entry.data.verified === false));
@@ -87,8 +87,8 @@ test("build compiles YAML vendors into JSON for the browser", () => {
   assert.equal(fs.readFileSync(path.join(ROOT, "docs/CNAME"), "utf8").trim(), "clearclaim.velda.ai");
   const site = readJson("site/data/vendors.json");
   const docs = readJson("docs/data/vendors.json");
-  assert.equal(site.count, 10);
-  assert.equal(docs.count, 10);
+  assert.equal(site.count, 35);
+  assert.equal(docs.count, 35);
   assert.equal(site.vendors[0].slug, docs.vendors[0].slug);
   assert.ok(site.vendors.every((vendor) => vendor.tier === "standard"));
   assert.ok(site.vendors.every((vendor) => vendor.sample === false));
@@ -228,6 +228,9 @@ test("HTML and JS integrity across all pages", () => {
   assert.equal(fs.readFileSync(path.join(ROOT, "site/CNAME"), "utf8").trim(), "clearclaim.velda.ai");
   assert.equal(index.includes(`rel="canonical" href="${base}/index.html"`), true);
   assert.equal(index.includes(`property="og:url" content="${base}/index.html"`), true);
+  assert.equal(index.includes("currently lists 35 real behavioral health billing companies"), true);
+  assert.equal(fs.readFileSync(path.join(ROOT, "docs/index.html"), "utf8").includes("currently lists 35 real behavioral health billing companies"), true);
+  assert.equal(fs.readFileSync(path.join(ROOT, "docs/methodology.html"), "utf8").includes("lists 35 real behavioral health billing companies"), true);
 });
 
 test("undisclosed pricing, location, metrics, and contract fields render honestly", () => {
@@ -369,7 +372,18 @@ test("generated vendor, tool, and landing pages are static, unique, and crawlabl
     "docs/emr/kipu.html",
     "docs/levels/detox.html",
     "docs/states/florida.html",
+    "docs/states/michigan.html",
+    "docs/states/illinois.html",
+    "docs/states/georgia.html",
+    "docs/states/washington.html",
+    "docs/states/minnesota.html",
+    "docs/states/colorado.html",
+    "docs/states/virginia.html",
+    "docs/states/oregon.html",
+    "docs/states/new-york.html",
     "docs/vendors/capture-rcm.html",
+    "docs/vendors/aspen-ridge-medical.html",
+    "docs/vendors/new-york-mental-health-billing-service.html",
   ]) {
     assert.equal(fs.existsSync(path.join(ROOT, page)), true, `missing ${page}`);
     const html = fs.readFileSync(path.join(ROOT, page), "utf8");
@@ -391,6 +405,8 @@ test("generated vendor, tool, and landing pages are static, unique, and crawlabl
     "/emr/kipu.html",
     "/levels/iop.html",
     "/states/california.html",
+    "/states/michigan.html",
+    "/states/new-york.html",
   ]) {
     assert.equal(sitemap.includes(loc), true, `sitemap missing ${loc}`);
   }
@@ -413,6 +429,8 @@ test("generated vendor, tool, and landing pages are static, unique, and crawlabl
   assert.equal(llms.includes("/tools/denial-codes/index.html"), true);
   assert.equal(llms.includes("/tools/835-analyzer/index.html"), true);
   assert.equal(llms.includes("/vendors/prrs.html"), true);
+  assert.equal(llms.includes("/vendors/aspen-ridge-medical.html"), true);
+  assert.equal(llms.includes("/vendors/sawgrass-behavioral-resources.html"), true);
   assert.equal(fs.existsSync(path.join(ROOT, "docs/assets/og-image.png")), true);
   assert.equal(fs.readFileSync(path.join(ROOT, "docs/CNAME"), "utf8").trim(), "clearclaim.velda.ai");
 });

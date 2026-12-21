@@ -1,0 +1,84 @@
+slug: mindease-billing
+name: MindEase Billing
+sample: false
+tier: standard
+verified: false
+tagline: Full-service medical billing for mental health practitioners in solo private practice
+summary: >-
+  MindEase Billing provides full-service medical billing to mental health practitioners in
+  solo private practice, primarily psychiatrists and mental health nurse practitioners,
+  and says it was created in 2008 in Oregon. Its 4-Step Service Cycle covers benefit
+  verification, weekly electronic claim submission, correcting insurance payment errors,
+  and reporting and advising, and it also offers consultations. It says it serves clients
+  primarily in Oregon and currently has no openings for groups or agencies.
+website: "https://mindeasebilling.com/"
+founded_year: 2008
+headquarters_city: null
+headquarters_state: OR
+levels_of_care: []
+services:
+  - eligibility
+  - claims_submission
+  - payment_posting
+  - denial_management
+  - reporting
+emrs: []
+states: []
+nationwide: null
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes:
+  - small
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://mindeasebilling.com/"
+  - "https://mindeasebilling.com/medical-billing-shrinks/"
+  - "https://mindeasebilling.com/about/"
+  - "https://mindeasebilling.com/contact/"
+last_updated: "2026-12-20"

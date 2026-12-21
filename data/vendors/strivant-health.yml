@@ -1,0 +1,86 @@
+slug: strivant-health
+name: Strivant Health
+sample: false
+tier: standard
+verified: false
+tagline: "Revenue cycle management for behavioral health and addiction treatment, specializing in MAT"
+summary: >-
+  Strivant Health is a medical revenue cycle management company founded in 1996 as
+  Lonestar MSO and rebranded in 2016, headquartered in Tinley Park, Illinois. It has a
+  dedicated behavioral health and addiction treatment RCM offering and says it specializes
+  in medication-assisted treatment (MAT), with services including patient eligibility and
+  benefit management, billing and collections, coding, claim appeals and reimbursement
+  negotiation, and analytics. It describes itself as technology agnostic and says it
+  serves providers nationwide.
+website: "https://strivanthealth.com/"
+founded_year: 1996
+headquarters_city: Tinley Park
+headquarters_state: IL
+levels_of_care:
+  - mat
+services:
+  - eligibility
+  - claims_submission
+  - denial_management
+  - payment_posting
+  - reporting
+  - ehr_integration
+emrs: []
+states: []
+nationwide: true
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://strivanthealth.com/"
+  - "https://strivanthealth.com/who-we-are/"
+  - "https://strivanthealth.com/behavioral-health-addiction-treatment/"
+  - "https://strivanthealth.com/contact/"
+last_updated: "2026-12-20"

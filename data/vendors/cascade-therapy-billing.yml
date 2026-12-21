@@ -1,0 +1,85 @@
+slug: cascade-therapy-billing
+name: Cascade Therapy Billing
+sample: false
+tier: standard
+verified: false
+tagline: Mental health insurance billing services exclusively for mental health professionals
+summary: >-
+  Cascade Therapy Billing provides billing services exclusively for mental health
+  providers and organizations, including solo practitioners and group practices. Its
+  services include electronic claims processing, daily claims submission and follow-up,
+  denial and underpayment management, rejection and appeals management, payment posting,
+  patient billing and balance reminder calls, and real-time reporting. It publishes flat
+  monthly rates for solo practices from $500 to $1,000 per month depending on client
+  volume, with ARNPs charged at 7%.
+website: "https://www.cascadetherapybilling.com/"
+founded_year: null
+headquarters_city: null
+headquarters_state: null
+levels_of_care: []
+services:
+  - claims_submission
+  - denial_management
+  - payment_posting
+  - patient_billing
+  - reporting
+emrs: []
+states: []
+nationwide: null
+pricing:
+  model: flat_monthly
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: 500
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: "Published: solo practice flat rates $500/mo (<15 clients/week avg), $750/mo (16-20), $1,000/mo (21+); ARNPs charged at 7% (min. $500); group practices quoted individually."
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://www.cascadetherapybilling.com/"
+  - "https://www.cascadetherapybilling.com/services"
+  - "https://www.cascadetherapybilling.com/pricing"
+  - "https://www.cascadetherapybilling.com/about-us"
+  - "https://www.cascadetherapybilling.com/contact"
+last_updated: "2026-12-20"

@@ -1,0 +1,94 @@
+slug: breezybilling
+name: BreezyBilling
+sample: false
+tier: standard
+verified: false
+tagline: US-based billing team built exclusively for behavioral health practices
+summary: >-
+  BreezyBilling provides billing and revenue cycle services exclusively for behavioral
+  health practices, launched in 2017 out of the BreezyNotes software company founded in
+  2015, with a 100% US-based team built in Minnesota. Its services include credentialing,
+  payer contracting, eligibility and verification, claims submission, payment posting,
+  denial management and full RCM, and it works inside EHRs including BreezyNotes,
+  TherapyNotes, SimplePractice, PIMSY and Ritten. It lists specializations including IOP,
+  outpatient behavioral health, psychiatric billing, ABA and Minnesota Medicaid programs,
+  and its footer lists Eden Prairie, MN.
+website: "https://www.breezybilling.com/"
+founded_year: 2017
+headquarters_city: Eden Prairie
+headquarters_state: MN
+levels_of_care:
+  - iop
+  - outpatient
+  - detox
+  - residential
+  - mat
+services:
+  - credentialing
+  - eligibility
+  - prior_auth
+  - claims_submission
+  - payment_posting
+  - denial_management
+  - reporting
+  - ehr_integration
+emrs: []
+states: []
+nationwide: null
+pricing:
+  model: null
+  fee_percent_min: null
+  fee_percent_max: null
+  monthly_flat_usd: null
+  per_claim_usd: null
+  monthly_minimum_usd: null
+  setup_fee_usd: null
+  notes: Not publicly disclosed on the official website.
+facility_sizes: []
+monthly_claim_volume:
+  min: null
+  max: null
+payer_mix_supported: []
+pain_points_addressed: []
+metrics:
+  collection_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  denial_rate_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  days_in_ar:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+  first_pass_acceptance_pct:
+    value: null
+    source: vendor_claimed
+    verified: false
+    verified_by: null
+    verified_date: null
+contract:
+  termination_notice_days: null
+  auto_renew: null
+  auto_renew_term_months: null
+  tail_fees: null
+  data_ownership: null
+  data_export_format: null
+  exclusivity: null
+  red_flags: []
+reviews: []
+source_urls:
+  - "https://www.breezybilling.com/"
+  - "https://www.breezybilling.com/about"
+  - "https://www.breezybilling.com/services/billing"
+  - "https://www.breezybilling.com/services/rcm"
+  - "https://www.breezybilling.com/contact"
+last_updated: "2026-12-20"
