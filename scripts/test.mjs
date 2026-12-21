@@ -9,6 +9,7 @@ import { validateScoring, validateVendors } from "./validate.mjs";
 import { buildBenchmarks } from "./benchmarks.mjs";
 import { rankMatches, scoreVendor } from "../site/js/score.js";
 import { estimateLeakage } from "../site/js/calculator.js";
+import { analyze835, parse835 } from "../site/js/era-835.js";
 import { estimateHcpcsRevenue } from "../site/js/hcpcs-codes.js";
 import { gradeContract } from "../site/js/contract-grader.js";
 import { FEATURED_CHECKOUT_URL, featuredCheckoutHref } from "../site/js/config.js";
@@ -38,6 +39,7 @@ const PAGES = [
   "site/tools/hcpcs-codes/index.html",
   "site/tools/contract-grader/index.html",
   "site/tools/rfp-generator/index.html",
+  "site/tools/835-analyzer/index.html",
   "site/emr/index.html",
   "site/levels/index.html",
   "site/states/index.html",
@@ -271,6 +273,65 @@ test("calculator math stays client-side and deterministic", () => {
   assert.deepEqual(a, b);
   assert.ok(a.annual > 0);
   assert.ok(a.low < a.high);
+  assert.equal(a.monthly, a.annual / 12);
+  assert.ok(a.monthlyCollected > 0);
+});
+
+test("835 parser reads the synthetic behavioral health sample", () => {
+  const sample = fs.readFileSync(path.join(ROOT, "site/data/sample-bh-835.edi"), "utf8");
+  const summary = analyze835(sample);
+  assert.equal(summary.ok, true, summary.error);
+  assert.equal(summary.billed, 36030);
+  assert.equal(summary.paid, 13390);
+  assert.equal(summary.paymentAmount, 13390);
+  assert.equal(summary.contractualWriteOffs, 5700);
+  assert.equal(summary.actionableDenials, 16880);
+  assert.equal(summary.actionableDenialCount, 5);
+  assert.equal(summary.patientResponsibility, 60);
+  assert.equal(summary.claimCount, 10);
+  assert.equal(summary.payerScorecard.length, 2);
+  assert.equal(summary.payerScorecard[0].payer, "SYNTHETIC COMMERCIAL PLAN");
+  assert.equal(summary.payerScorecard[1].payer, "SYNTHETIC MEDICAID MCO");
+  const carcKeys = summary.carcBreakdown.map((row) => row.key);
+  for (const key of ["CO-16", "CO-29", "CO-45", "CO-50", "CO-197", "PR-1", "PR-2"]) {
+    assert.equal(carcKeys.includes(key), true, `missing ${key}`);
+  }
+  const procedures = new Set(summary.claims.flatMap((claim) => claim.services.map((service) => service.procedure)));
+  for (const code of ["H0015", "H0010", "H0018", "90837"]) {
+    assert.equal(procedures.has(code), true, `missing procedure ${code}`);
+  }
+  const newline = analyze835(sample.replaceAll("~", "\n"));
+  assert.equal(newline.ok, true);
+  assert.equal(newline.billed, 36030);
+  assert.equal(newline.paid, 13390);
+});
+
+test("835 parser rejects empty and malformed remittances", () => {
+  assert.equal(analyze835("").ok, false);
+  assert.equal(analyze835("hello world").ok, false);
+  assert.equal(parse835("ISA*00*").ok, false);
+  assert.equal(analyze835("ST*837*0001~CLM*1*100~").ok, false);
+});
+
+test("835 analyzer page stays browser-only and links denial playbooks", () => {
+  const html = fs.readFileSync(path.join(ROOT, "site/tools/835-analyzer/index.html"), "utf8");
+  assert.equal(html.includes("100% Browser-Only — Zero files or PHI are ever uploaded to any server. Works offline."), true);
+  assert.equal(html.includes("Load De-Identified Sample Behavioral Health 835"), true);
+  assert.equal(html.includes("../../js/chart.umd.js"), true);
+  assert.equal(html.includes("https://clearclaim.velda.ai/tools/835-analyzer/index.html"), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "site/js/chart.umd.js")), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "docs/js/chart.umd.js")), true);
+  assert.equal(fs.existsSync(path.join(ROOT, "docs/data/sample-bh-835.edi")), true);
+  const tools = fs.readFileSync(path.join(ROOT, "site/tools/index.html"), "utf8");
+  const home = fs.readFileSync(path.join(ROOT, "site/index.html"), "utf8");
+  assert.equal(tools.includes("./835-analyzer/index.html"), true);
+  assert.equal(home.includes("./tools/835-analyzer/index.html"), true);
+  const compare = fs.readFileSync(path.join(ROOT, "site/compare.html"), "utf8");
+  assert.equal(compare.includes("Print / Save PDF Comparison Report"), true);
+  assert.equal(compare.includes("Download Comparison CSV"), true);
+  const calculator = fs.readFileSync(path.join(ROOT, "site/calculator.html"), "utf8");
+  assert.equal(calculator.includes("chart.umd.js"), true);
+  assert.equal(calculator.includes("Print / Save PDF Audit Report") || fs.readFileSync(path.join(ROOT, "site/js/calculator.js"), "utf8").includes("Print / Save PDF Audit Report"), true);
 });
 
 test("generated vendor, tool, and landing pages are static, unique, and crawlable", () => {
@@ -304,6 +365,7 @@ test("generated vendor, tool, and landing pages are static, unique, and crawlabl
     "docs/tools/hcpcs-codes/index.html",
     "docs/tools/contract-grader/index.html",
     "docs/tools/rfp-generator/index.html",
+    "docs/tools/835-analyzer/index.html",
     "docs/emr/kipu.html",
     "docs/levels/detox.html",
     "docs/states/florida.html",
@@ -325,6 +387,7 @@ test("generated vendor, tool, and landing pages are static, unique, and crawlabl
     "/tools/index.html",
     "/tools/denial-codes/index.html",
     "/tools/hcpcs-codes/index.html",
+    "/tools/835-analyzer/index.html",
     "/emr/kipu.html",
     "/levels/iop.html",
     "/states/california.html",
@@ -348,6 +411,7 @@ test("generated vendor, tool, and landing pages are static, unique, and crawlabl
 
   const llms = fs.readFileSync(path.join(ROOT, "docs/llms.txt"), "utf8");
   assert.equal(llms.includes("/tools/denial-codes/index.html"), true);
+  assert.equal(llms.includes("/tools/835-analyzer/index.html"), true);
   assert.equal(llms.includes("/vendors/prrs.html"), true);
   assert.equal(fs.existsSync(path.join(ROOT, "docs/assets/og-image.png")), true);
   assert.equal(fs.readFileSync(path.join(ROOT, "docs/CNAME"), "utf8").trim(), "clearclaim.velda.ai");

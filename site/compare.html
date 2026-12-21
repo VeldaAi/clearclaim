@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compare vendors · ClearClaim</title>
-  <meta name="description" content="Side-by-side comparison of up to three behavioral health billing companies.">
+  <meta name="description" content="Side-by-side comparison of up to three behavioral health billing companies, with a printable board report and CSV export.">
   <link rel="canonical" href="https://clearclaim.velda.ai/compare.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Compare vendors · ClearClaim">
@@ -18,7 +18,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
-<body>
+<body class="compare-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -41,13 +41,24 @@
     </div>
   </header>
   <main id="main" class="wrap">
+    <div class="print-only print-header">
+      <p class="eyebrow">ClearClaim vendor comparison report</p>
+      <h1>Board-ready billing company comparison</h1>
+      <p>Generated <span id="print-generated"></span></p>
+      <p>Selected vendors: <span id="print-vendors">None selected</span></p>
+      <p>https://clearclaim.velda.ai</p>
+    </div>
     <section class="page-hero">
       <p class="eyebrow">Side by side</p>
       <h1>Compare up to three billing companies</h1>
-      <p class="lede">Share the URL after you pick vendors. Featured Partner badges stay visible and do not change the comparison fields.</p>
+      <p class="lede">Share the URL after you pick vendors. Featured Partner badges stay visible and do not change the comparison fields. Print a board packet or download the matrix as CSV.</p>
     </section>
     <p id="status">Loading vendors…</p>
     <div id="compare-picker" class="toolbar choice-grid"></div>
+    <p id="compare-actions" class="button-row no-print" hidden>
+      <button class="button" type="button" id="print-compare">Print / Save PDF Comparison Report</button>
+      <button class="button button-ghost" type="button" id="download-compare-csv">Download Comparison CSV</button>
+    </p>
     <div id="compare-root"></div>
   </main>
   <footer class="site-footer">

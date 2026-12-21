@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Revenue leakage calculator · ClearClaim</title>
-  <meta name="description" content="Client-side self-audit calculator for behavioral health billing leakage.">
+  <meta name="description" content="Client-side self-audit calculator for behavioral health billing leakage, with live charts and a printable board report.">
   <link rel="canonical" href="https://clearclaim.velda.ai/calculator.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Revenue leakage calculator · ClearClaim">
@@ -17,8 +17,9 @@
   <meta name="twitter:image" content="https://clearclaim.velda.ai/assets/og-image.png">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ClearClaim revenue leakage calculator","url":"https://clearclaim.velda.ai/calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any"}</script>
 </head>
-<body>
+<body class="calc-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -41,23 +42,34 @@
     </div>
   </header>
   <main id="main" class="wrap">
+    <div class="print-only print-header">
+      <p class="eyebrow">ClearClaim board audit report</p>
+      <h1>Revenue leakage self-audit</h1>
+      <p>Generated <span id="print-generated"></span></p>
+      <p id="print-inputs"></p>
+      <p>https://clearclaim.velda.ai/calculator.html</p>
+    </div>
     <section class="page-hero">
       <p class="eyebrow">Self-audit</p>
       <h1>Revenue leakage calculator</h1>
-      <p class="lede">Estimate annual leakage from collection rate, denial rate, and days in AR. The math stays in your browser. Enter facility totals only.</p>
+      <p class="lede">Estimate monthly and annual leakage from collection rate, denial rate, and days in AR. Charts update as you move the sliders. The math stays in your browser. Enter facility totals only.</p>
     </section>
     <form id="calc-form" class="panel stack">
       <label>Monthly billed charges (USD)
         <input name="billed" type="number" min="0" step="100" value="400000" required>
+        <input name="billed-range" type="range" min="0" max="2000000" step="5000" value="400000" aria-label="Monthly billed charges slider">
       </label>
       <label>Collection rate (%)
         <input name="collection" type="number" min="0" max="100" step="0.1" value="88" required>
+        <input name="collection-range" type="range" min="0" max="100" step="0.1" value="88" aria-label="Collection rate slider">
       </label>
       <label>Denial rate (%)
         <input name="denial" type="number" min="0" max="100" step="0.1" value="12" required>
+        <input name="denial-range" type="range" min="0" max="40" step="0.1" value="12" aria-label="Denial rate slider">
       </label>
       <label>Days in AR
         <input name="ar" type="number" min="0" step="1" value="48" required>
+        <input name="ar-range" type="range" min="0" max="120" step="1" value="48" aria-label="Days in AR slider">
       </label>
       <p class="warning">Do not enter patient names, dates of birth, member IDs, or claim-level details.</p>
       <button class="button" type="submit">Estimate leakage</button>
@@ -65,7 +77,7 @@
     <section id="calc-output" class="panel" aria-live="polite"></section>
     <section class="prose">
       <h2>How the estimate works</h2>
-      <p>Annual billed charges equal monthly billed charges times 12. Leakage adds three pieces: the gap between your collection rate and a 95% reference, half of the gap between your denial rate and a 5% reference, and a carrying-cost drag when days in AR exceed 35. The recoverable range is 35% to 70% of that estimate. This is a planning aid, not an audit opinion.</p>
+      <p>Annual billed charges equal monthly billed charges times 12. Leakage adds three pieces: underpayment and VOB gaps from the collection-rate shortfall versus a 95% reference, denial leakage from half the gap between your denial rate and a 5% reference, and A/R aging drag when days in AR exceed 35. The recoverable range is 35% to 70% of that estimate. This is a planning aid, not an audit opinion.</p>
     </section>
   </main>
   <footer class="site-footer">
@@ -88,6 +100,7 @@
       </nav>
     </div>
   </footer>
+  <script src="./js/chart.umd.js"></script>
   <script type="module" src="./js/calculator.js"></script>
 </body>
 </html>

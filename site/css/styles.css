@@ -287,16 +287,71 @@ input[type="search"], input[type="number"], input[type="text"], select, textarea
   text-decoration: none;
   font-size: 0.88rem;
 }
+.privacy-banner {
+  background: #e4f1ef;
+  color: var(--teal-dark);
+  border-left: 4px solid var(--teal);
+  padding: 0.9rem 1rem;
+  margin: 1rem 0 1.4rem;
+}
+.dropzone {
+  border: 2px dashed var(--teal);
+  background: white;
+  padding: 1.4rem;
+  text-align: center;
+}
+.dropzone.is-dragover { background: #e4f1ef; }
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+.kpi-grid, .chart-grid, .feature-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.kpi-card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  padding: 0.9rem 1rem;
+}
+.kpi-card .calc-figure { font-size: 1.6rem; }
+.chart-panel figcaption {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+.chart-frame { position: relative; height: 280px; }
+.print-only { display: none; }
+.print-header {
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+}
+input[type="range"] { width: 100%; }
+.era-output h2, .calc-page h2 { font-family: var(--serif); }
 
 @media (min-width: 760px) {
   .filters { grid-template-columns: repeat(3, 1fr); }
   .meta-grid, .metric-list { grid-template-columns: repeat(2, 1fr); }
   .hero-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 1.5rem; align-items: end; }
-  .tier-grid, .tool-grid { grid-template-columns: repeat(2, 1fr); }
+  .tier-grid, .tool-grid, .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  .chart-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media print {
-  .site-header, .site-footer, .skip-link, .no-print, .nav, form, .toolbar { display: none !important; }
-  body { background: white; }
-  .panel, .vendor-card, .note-card { box-shadow: none; }
+  .site-header, .site-footer, .skip-link, .no-print, .nav, form, .toolbar, .breadcrumbs, .button-row { display: none !important; }
+  body { background: white; color: black; }
+  .panel, .vendor-card, .note-card, .kpi-card { box-shadow: none; }
+  .print-only { display: block !important; }
+  .page-hero { display: none; }
+  .compare-table, .compare-table tr, .kpi-card, .chart-panel, .panel { break-inside: avoid; page-break-inside: avoid; }
+  .compare-table { font-size: 11px; }
+  .chart-frame { height: 240px; }
+  a { color: inherit; text-decoration: none; }
+  .badge-verified { outline: 1px solid #1d5a38; }
+  .badge-claimed { outline: 1px solid #6b4a2b; }
 }
